@@ -17,7 +17,8 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            /* font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; */
+            font-family: Cambria, Georgia, serif;
             background: #fafbfc;
             color: #1a1a1a;
             line-height: 1.6;
@@ -134,9 +135,13 @@
             padding: 2rem 1.5rem;
             text-align: center;
             border: 1px solid #e5e5e5;
-            transition: border-color 0.2s;
+            transition: all 0.3s ease;
         }
-        .pillar-card:hover { border-color: #00bfff; }
+        .pillar-card:hover { 
+            border-color: #00bfff;
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
         .pillar-card .icon-circle { margin: 0 auto 1rem; }
         .pillar-card h4 { font-weight: 600; color: #1a1a1a; margin-bottom: 0.5rem; font-size: 1rem; }
         .pillar-card p  { font-size: 0.875rem; color: #666; line-height: 1.6; }
@@ -200,9 +205,13 @@
             background: #ffffff;
             border-radius: 8px; padding: 1.75rem;
             border: 1px solid #e5e5e5;
-            transition: border-color 0.2s;
+            transition: all 0.3s ease;
         }
-        .sector-card:hover { border-color: #00bfff; }
+        .sector-card:hover { 
+            border-color: #00bfff;
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
         .sector-card h3 { font-weight: 600; color: #1a1a1a; margin-bottom: 0.5rem; font-size: 1rem; }
         .sector-card p  { font-size: 0.875rem; color: #666; line-height: 1.6; }
 
@@ -217,6 +226,11 @@
             border-radius: 8px; padding: 1.75rem;
             border: 1px solid #e5e5e5;
             border-top: 3px solid #00bfff;
+            transition: all 0.3s ease;
+        }
+        .welfare-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
         .welfare-card h4 { font-weight: 600; color: #1a1a1a; margin-bottom: 0.5rem; font-size: 1rem; }
         .welfare-card p  { font-size: 0.85rem; color: #666; line-height: 1.6; }
@@ -263,6 +277,51 @@
         }
         .footer p { color: #666; font-size: 0.85rem; line-height: 1.7; }
 
+        /* ── Animations ── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* ── Scroll Reveal ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* ── Layout ── */
         .container {
             max-width: 1200px;
@@ -277,11 +336,45 @@
         }
 
         /* ── Responsive ── */
-        @media (max-width: 767px) {
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 2.8rem; }
+            .pillars-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+            .welfare-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-inner { padding: 1rem 1.5rem; }
             .navbar-links { display: none; }
+            .hero { padding: 5rem 0 4rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-sub { font-size: 1rem; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .btn-primary, .btn-outline-cyan { justify-content: center; }
+            
+            .section { padding: 4rem 0; }
+            .section-header h2 { font-size: 1.75rem; }
+            
+            .grid-2-col { grid-template-columns: 1fr; gap: 1.5rem; }
+            
+            .pillars-grid { grid-template-columns: 1fr; }
+            .welfare-grid { grid-template-columns: 1fr; }
+            
+            .container { padding: 0 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
             .hero { padding: 4rem 0 3rem; }
-            .hero h1 { font-size: 2rem; }
-            .grid-2-col { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero-eyebrow { font-size: 0.65rem; }
+            .hero-sub { font-size: 0.95rem; }
+            
+            .section { padding: 3rem 0; }
+            .section-header h2 { font-size: 1.5rem; }
+            
+            .pillar-card, .sector-card, .welfare-card, .track-card { padding: 1.5rem; }
+            
+            .cta-section { padding: 4rem 0; }
+            .cta-section h2 { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -307,15 +400,15 @@
 {{-- 1. HERO --}}
 <section class="hero">
     <div class="container">
-        <p class="hero-eyebrow">Forum for Onagi Development</p>
-        <h1>
+        <p class="hero-eyebrow animate-fade-in-up">Forum for Onagi Development</p>
+        <h1 class="animate-fade-in-up delay-100">
             Progressive, Inclusive &amp; Resilient:<br>
             <span>Building the Onagi Community</span> of Tomorrow.
         </h1>
-        <p class="hero-sub">
+        <p class="hero-sub animate-fade-in-up delay-200">
             A socio-economic empowerment movement dedicated to mobilizing our collective resources for shared prosperity.
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions animate-fade-in-up delay-300">
             <a href="#about" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;">
                 <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
                 Become a Member
@@ -331,12 +424,12 @@
 {{-- 2. ABOUT FOD --}}
 <section id="about" class="section">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
             <span class="section-label">Who We Are</span>
             <h2>About FOD: Identity &amp; Purpose</h2>
         </div>
 
-        <div class="grid-2-col" style="margin-bottom:3rem;">
+        <div class="grid-2-col reveal" style="margin-bottom:3rem;">
             <div style="padding:2rem;background:var(--color-white);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--color-emerald);">
                 <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
                     <div class="icon-circle icon-circle-emerald">
@@ -361,8 +454,8 @@
             </div>
         </div>
 
-        <h3 style="font-size:1.25rem;font-weight:700;color:var(--color-midnight);text-align:center;margin-bottom:1.75rem;">The 5 Pillars of the Movement</h3>
-        <div class="pillars-grid">
+        <h3 style="font-size:1.25rem;font-weight:700;color:var(--color-midnight);text-align:center;margin-bottom:1.75rem;" class="reveal">The 5 Pillars of the Movement</h3>
+        <div class="pillars-grid reveal">
             @foreach([
                 ['wheat',        'Food',       'Ensuring food security and agricultural transformation.',   'icon-circle-emerald'],
                 ['shirt',        'Clothing',   'Dignified living standards for all members.',               'icon-circle-royal'],
@@ -385,13 +478,13 @@
 {{-- 3. PARTNERSHIP --}}
 <section id="partnership" class="section section-dark">
     <div class="container">
-        <div class="section-header section-header-dark">
+        <div class="section-header section-header-dark reveal">
             <span class="section-label section-label-cyan">The Institutional Engine</span>
             <h2>FOD &amp; Rilakin International</h2>
             <p style="color:#94a3b8;">Two complementary entities working in tandem — one governing, one growing.</p>
         </div>
 
-        <div class="grid-2-col">
+        <div class="grid-2-col reveal">
             <div class="partner-card">
                 <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
                     <div class="icon-circle icon-circle-royal">
@@ -412,7 +505,7 @@
             </div>
         </div>
 
-        <div class="transparency-note">
+        <div class="transparency-note reveal">
             <div style="display:flex;align-items:flex-start;gap:.75rem;">
                 <i data-lucide="shield-check" style="width:20px;height:20px;color:var(--color-cyan);flex-shrink:0;margin-top:2px;"></i>
                 <p><strong>Transparency Note:</strong> FOD is transitioning to a formal legal entity (Society / Company Limited by Guarantee) to ensure institutional safety, asset protection, and long-term sustainability for all members.</p>
@@ -424,13 +517,13 @@
 {{-- 4. DUAL-TRACK MODEL --}}
 <section id="model" class="section">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
             <span class="section-label">How Participation Works</span>
             <h2>The Dual-Track Capital Model</h2>
             <p>Two clear pathways to participate — choose the level that suits your goals and capacity.</p>
         </div>
 
-        <div class="grid-2-col" style="margin-bottom:2rem;">
+        <div class="grid-2-col reveal" style="margin-bottom:2rem;">
             <div class="track-card track-card-royal">
                 <span class="track-badge track-badge-royal">Track 1</span>
                 <h3>
@@ -463,7 +556,7 @@
             </div>
         </div>
 
-        <div class="disclaimer">
+        <div class="disclaimer reveal">
             <i data-lucide="alert-triangle" style="width:18px;height:18px;"></i>
             <p><strong>Compliance Disclaimer:</strong> This is not a share certificate. It confers no ownership, voting rights, or equity interest in Rilakin International Limited unless explicitly issued under Track 1 terms.</p>
         </div>
@@ -473,13 +566,13 @@
 {{-- 5. SECTORAL FOCUS --}}
 <section id="sectors" class="section section-alt">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
             <span class="section-label">Priority Areas</span>
             <h2>Sectoral Focus Areas</h2>
             <p>Targeted investment in sectors with the highest potential for community-wide impact.</p>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-md);">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;" class="reveal">
             @foreach([
                 ['sprout',      'icon-circle-emerald', 'Agricultural Transformation', 'Modernizing value chains in Sorghum, Cassava, Dairy, and Poultry for sustainable food security and income.'],
                 ['monitor',     'icon-circle-cyan',    'ICT &amp; Data',              'Leveraging the <strong>www.onagi.net</strong> platform for market information, member connectivity, and digital commerce.'],
@@ -501,13 +594,13 @@
 {{-- 6. WELFARE FRAMEWORK --}}
 <section id="welfare" class="section">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
             <span class="section-label">Mutual Solidarity</span>
             <h2>Members' Welfare Framework</h2>
             <p>The Members' Welfare Fund is a <strong>mutual solidarity mechanism — not charity</strong>. Every contributing member is both a benefactor and a potential beneficiary.</p>
         </div>
 
-        <div class="welfare-grid">
+        <div class="welfare-grid reveal">
             @foreach([
                 ['dove',          'icon-circle-royal',   'Bereavement Support', 'Financial assistance during the loss of a member or immediate family.'],
                 ['heart-pulse',   'icon-circle-amber',   'Serious Illness',     'Support for members facing critical medical situations.'],
@@ -528,7 +621,7 @@
 
 {{-- CTA --}}
 <section class="cta-section">
-    <div class="container">
+    <div class="container reveal">
         <h2>Ready to Join the Movement?</h2>
         <p>Be part of a community building prosperity together — one contribution at a time.</p>
         <a href="#" class="btn-white">
@@ -547,6 +640,26 @@
     </div>
 </footer>
 
-<script>lucide.createIcons();</script>
+<script>
+    lucide.createIcons();
+    
+    // Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.reveal');
+    
+    const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        const elementVisible = 100;
+        
+        revealElements.forEach((reveal) => {
+            const elementTop = reveal.getBoundingClientRect().top;
+            if (elementTop < windowHeight - elementVisible) {
+                reveal.classList.add('active');
+            }
+        });
+    };
+    
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+</script>
 </body>
 </html>
