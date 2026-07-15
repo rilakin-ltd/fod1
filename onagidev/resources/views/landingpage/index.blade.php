@@ -133,54 +133,42 @@
         .hero {
             background: var(--color-midnight);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 8rem 0 6rem;
             position: relative;
             overflow: hidden;
         }
-        .hero-slider {
+        .hero-slide {
             position: absolute;
             inset: 0;
-            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 10rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
             z-index: 0;
         }
-        .hero-slider-track {
-            display: flex;
-            height: 100%;
-            width: max-content;
-            animation: heroSlide 36s linear infinite;
-            will-change: transform;
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
         }
-        .hero-slide {
-            width: 100vw;
-            height: 100%;
-            flex-shrink: 0;
+        .hero-slide-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
         }
-        .hero-slide img {
+        .hero-slide-bg img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
-        @keyframes heroSlide {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-        .hero-overlay {
+        .hero-slide-overlay {
             position: absolute;
             inset: 0;
             background: rgba(15, 23, 42, 0.72);
-            z-index: 1;
-            pointer-events: none;
         }
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 2;
-        }
-        .hero-grid {
+        .hero-slide .hero-grid {
             position: absolute;
             inset: 0;
             background-image:
@@ -189,16 +177,21 @@
             background-size: 64px 64px;
             opacity: 0.35;
         }
-        .hero .container {
+        .hero-slide .container {
             position: relative;
-            z-index: 3;
+            z-index: 2;
+            width: 100%;
         }
         .hero-content {
-            position: relative;
-            z-index: 1;
             text-align: center;
-            max-width: 920px;
+            max-width: 880px;
             margin: 0 auto;
+        }
+        .hero-content.is-visible .hero-eyebrow,
+        .hero-content.is-visible .hero-heading,
+        .hero-content.is-visible .hero-sub {
+            opacity: 1;
+            transform: translateY(0);
         }
         .hero-eyebrow {
             display: inline-flex;
@@ -207,50 +200,80 @@
             color: var(--color-emerald);
             font-weight: 600;
             text-transform: uppercase;
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             letter-spacing: 0.2em;
             margin-bottom: 1.75rem;
             padding: 0.5rem 1rem;
             border-radius: var(--radius-sm);
             background: rgba(0, 168, 89, 0.12);
             border: 1px solid rgba(0, 168, 89, 0.25);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
         }
         .hero-eyebrow-dot {
             width: 6px; height: 6px;
             border-radius: 2px;
             background: var(--color-emerald);
         }
-        .hero h1 {
-            font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+        .hero-heading {
+            font-size: clamp(2.25rem, 5vw, 3.75rem);
             font-weight: 800;
             color: var(--color-white);
-            line-height: 1.08;
+            line-height: 1.15;
             margin-bottom: 1.5rem;
-        }
-        .hero h1 .accent-text {
-            color: var(--color-cyan);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
         }
         .hero-sub {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1.25rem;
             line-height: 1.75;
-            max-width: 580px;
-            margin: 0 auto 2.75rem;
+            max-width: 700px;
+            margin: 0 auto;
             font-weight: 400;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease 0.45s, transform 0.6s ease 0.45s;
         }
-        .hero-actions {
+        .hero-indicators {
+            position: absolute;
+            bottom: 7.5rem;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 4rem;
+            gap: 0.625rem;
+            z-index: 5;
+        }
+        .hero-indicator {
+            width: 32px;
+            height: 4px;
+            border-radius: 2px;
+            border: none;
+            background: rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.3s ease, width 0.3s ease;
+        }
+        .hero-indicator.active {
+            background: var(--color-cyan);
+            width: 48px;
+        }
+        .hero-stats-wrap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 5;
+            padding-bottom: 2.5rem;
         }
         .hero-stats {
             display: flex;
             justify-content: center;
             gap: 3rem;
             flex-wrap: wrap;
-            padding-top: 2.5rem;
+            padding-top: 2rem;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
         .hero-stat {
@@ -809,9 +832,8 @@
         @media (max-width: 768px) {
             .navbar-inner { padding: 1rem 1.5rem; }
             .navbar-links { display: none; }
-            .hero { padding: 7rem 0 4rem; min-height: auto; }
-            .hero-actions { flex-direction: column; align-items: stretch; }
-            .btn-primary, .btn-outline-cyan { justify-content: center; }
+            .hero-slide { padding: 7rem 0 11rem; }
+            .hero-indicators { bottom: 8.5rem; }
             .hero-stats { gap: 1.5rem; }
             .section { padding: 5rem 0; }
             .grid-2-col { grid-template-columns: 1fr; }
@@ -820,10 +842,11 @@
         }
 
         @media (max-width: 480px) {
-            .hero { padding: 6rem 0 3.5rem; }
-            .hero-eyebrow { font-size: 0.6rem; }
-            .hero-sub { font-size: 1rem; }
+            .hero-slide { padding: 6rem 0 12rem; }
+            .hero-eyebrow { font-size: 0.7rem; }
+            .hero-sub { font-size: 1.125rem; }
             .hero-stats { flex-direction: column; gap: 1.25rem; }
+            .hero-indicators { bottom: 9.5rem; }
             .section { padding: 4rem 0; }
             .pillar-card, .sector-card, .welfare-card, .track-card, .about-card { padding: 1.75rem; }
             .cta-section { padding: 4.5rem 0; }
@@ -854,62 +877,78 @@
 
 {{-- 1. HERO --}}
 @php
-    $heroImages = [
-        'landingpage/imgs/brian-kungu-rmvuk5sWP7c-unsplash.jpg',
-        'landingpage/imgs/patrick-mcgregor-mSK1a8akc5I-unsplash.jpg',
-        'landingpage/imgs/enguerrand-photography-SDvOI6ovbAI-unsplash.jpg',
+    $heroSlides = [
+        [
+            'image' => 'landingpage/imgs/brian-kungu-rmvuk5sWP7c-unsplash.jpg',
+            'label' => 'The Vision',
+            'heading' => 'Building a Progressive, Inclusive, and Resilient Community.',
+            'body' => 'FOD is a community-led movement driving Onagi socioeconomic empowerment through strategic introspection and shared prosperity.',
+        ],
+        [
+            'image' => 'landingpage/imgs/patrick-mcgregor-mSK1a8akc5I-unsplash.jpg',
+            'label' => 'The Action',
+            'heading' => 'Buy Nyanza, Build Nyanza: A Rallying Call for Economic Empowerment',
+            'body' => 'We are transforming our local economy by modernizing value chains and driving sustainable wealth creation through our FOD-Rilakin partnership.',
+        ],
+        [
+            'image' => 'landingpage/imgs/enguerrand-photography-SDvOI6ovbAI-unsplash.jpg',
+            'label' => 'The Solidarity',
+            'heading' => 'Solidarity for a Resilient Future',
+            'body' => 'Join a community dedicated to mutual support. Our Welfare Fund and empowerment model ensure every member stands with dignity and purpose.',
+        ],
+        [
+            'image' => 'landingpage/imgs/omar-U0mR2l1wodc-unsplash.jpg',
+            'label' => 'The Innovation Approach',
+            'heading' => 'Empowered by Technology',
+            'body' => 'We harness this digital platform and modern ICT solutions to connect our professionals, access global market data, and drive innovation across our community and counties.',
+        ],
     ];
 @endphp
-<section class="hero">
-    <div class="hero-slider" aria-hidden="true">
-        <div class="hero-slider-track">
-            @foreach(array_merge($heroImages, $heroImages) as $image)
-            <div class="hero-slide">
-                <img src="{{ asset($image) }}" alt="">
+<section class="hero" id="heroCarousel">
+    @foreach($heroSlides as $index => $slide)
+    <div class="hero-slide{{ $index === 0 ? ' active' : '' }}" data-slide="{{ $index }}">
+        <div class="hero-slide-bg" aria-hidden="true">
+            <img src="{{ asset($slide['image']) }}" alt="">
+            <div class="hero-slide-overlay"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content{{ $index === 0 ? ' is-visible' : '' }}">
+                <p class="hero-eyebrow">
+                    <span class="hero-eyebrow-dot"></span>
+                    {{ $slide['label'] }}
+                </p>
+                <h1 class="hero-heading">{{ $slide['heading'] }}</h1>
+                <p class="hero-sub">{{ $slide['body'] }}</p>
             </div>
-            @endforeach
         </div>
     </div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="hero-bg">
-        <div class="hero-grid"></div>
+    @endforeach
+
+    <div class="hero-indicators" aria-label="Hero slides">
+        @foreach($heroSlides as $index => $slide)
+        <button
+            type="button"
+            class="hero-indicator{{ $index === 0 ? ' active' : '' }}"
+            data-slide-to="{{ $index }}"
+            aria-label="Go to slide {{ $index + 1 }}: {{ $slide['label'] }}"
+        ></button>
+        @endforeach
     </div>
-    <div class="container">
-        <div class="hero-content">
-            <p class="hero-eyebrow animate-fade-in-up">
-                <span class="hero-eyebrow-dot"></span>
-                Forum for Onagi Development
-            </p>
-            <h1 class="animate-fade-in-up delay-100">
-                Progressive, Inclusive &amp; Resilient:<br>
-                <span class="accent-text">Building the Onagi Community</span> of Tomorrow.
-            </h1>
-            <p class="hero-sub animate-fade-in-up delay-200">
-                A socio-economic empowerment movement dedicated to mobilizing our collective resources for shared prosperity.
-            </p>
-            <div class="hero-actions animate-fade-in-up delay-300">
-                <a href="#about" class="btn-primary">
-                    <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
-                    Become a Member
-                </a>
-                <a href="#model" class="btn-outline-cyan">
-                    <i data-lucide="bar-chart-2" style="width:16px;height:16px;"></i>
-                    Understand Our Model
-                </a>
+
+    <div class="container hero-stats-wrap">
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value"><span>5</span></div>
+                <div class="hero-stat-label">Core Pillars</div>
             </div>
-            <div class="hero-stats animate-fade-in-up delay-400">
-                <div class="hero-stat">
-                    <div class="hero-stat-value"><span>5</span></div>
-                    <div class="hero-stat-label">Core Pillars</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-value"><span>2</span></div>
-                    <div class="hero-stat-label">Participation Tracks</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-value"><span>4</span></div>
-                    <div class="hero-stat-label">Priority Sectors</div>
-                </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value"><span>2</span></div>
+                <div class="hero-stat-label">Participation Tracks</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value"><span>4</span></div>
+                <div class="hero-stat-label">Priority Sectors</div>
             </div>
         </div>
     </div>
@@ -1152,6 +1191,50 @@
     };
     window.addEventListener('scroll', onScroll);
     onScroll();
+
+    // Hero carousel
+    const heroCarousel = document.getElementById('heroCarousel');
+    if (heroCarousel) {
+        const slides = heroCarousel.querySelectorAll('.hero-slide');
+        const indicators = heroCarousel.querySelectorAll('.hero-indicator');
+        const slideInterval = 6000;
+        let currentSlide = 0;
+        let slideTimer;
+
+        const showSlide = (index) => {
+            slides.forEach((slide, i) => {
+                const isActive = i === index;
+                slide.classList.toggle('active', isActive);
+                const content = slide.querySelector('.hero-content');
+                if (content) {
+                    content.classList.toggle('is-visible', isActive);
+                }
+            });
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+        };
+
+        const nextSlide = () => {
+            showSlide((currentSlide + 1) % slides.length);
+        };
+
+        const startAutoplay = () => {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(nextSlide, slideInterval);
+        };
+
+        indicators.forEach((indicator) => {
+            indicator.addEventListener('click', () => {
+                showSlide(Number(indicator.dataset.slideTo));
+                startAutoplay();
+            });
+        });
+
+        showSlide(0);
+        startAutoplay();
+    }
 
     // Scroll Reveal Animation
     const revealElements = document.querySelectorAll('.reveal');
