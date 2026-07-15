@@ -385,7 +385,7 @@
     <div class="navbar-inner">
         <a href="#" class="navbar-brand">
             <i data-lucide="shield" style="width:20px;height:20px;"></i>
-            FOD &amp; Rilakin
+            Forum for Onagi Development
         </a>
         <div class="navbar-links">
             <a href="#about">About</a>
