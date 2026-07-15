@@ -137,11 +137,48 @@
             align-items: center;
             padding: 8rem 0 6rem;
             position: relative;
+            overflow: hidden;
+        }
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .hero-slider-track {
+            display: flex;
+            height: 100%;
+            width: max-content;
+            animation: heroSlide 36s linear infinite;
+            will-change: transform;
+        }
+        .hero-slide {
+            width: 100vw;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        @keyframes heroSlide {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 1;
+            pointer-events: none;
         }
         .hero-bg {
             position: absolute;
             inset: 0;
             pointer-events: none;
+            z-index: 2;
         }
         .hero-grid {
             position: absolute;
@@ -150,7 +187,11 @@
                 linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
             background-size: 64px 64px;
-            opacity: 0.5;
+            opacity: 0.35;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 3;
         }
         .hero-content {
             position: relative;
@@ -812,7 +853,24 @@
 </nav>
 
 {{-- 1. HERO --}}
+@php
+    $heroImages = [
+        'landingpage/imgs/brian-kungu-rmvuk5sWP7c-unsplash.jpg',
+        'landingpage/imgs/patrick-mcgregor-mSK1a8akc5I-unsplash.jpg',
+        'landingpage/imgs/enguerrand-photography-SDvOI6ovbAI-unsplash.jpg',
+    ];
+@endphp
 <section class="hero">
+    <div class="hero-slider" aria-hidden="true">
+        <div class="hero-slider-track">
+            @foreach(array_merge($heroImages, $heroImages) as $image)
+            <div class="hero-slide">
+                <img src="{{ asset($image) }}" alt="">
+            </div>
+            @endforeach
+        </div>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-bg">
         <div class="hero-grid"></div>
     </div>
