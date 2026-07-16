@@ -1,4 +1,4 @@
-<nav class="navbar{{ !empty($navbarScrolled) ? ' scrolled' : '' }}" id="navbar">
+<nav class="navbar{{ !empty($navbarScrolled) ? ' scrolled' : '' }}" id="navbar" aria-label="Main navigation" role="navigation">
     <div class="navbar-inner">
         <a href="{{ url('/') }}" class="navbar-brand">
             <span class="navbar-brand-icon">

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-KE">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Who We Are – FOD</title>
+    @include('landingpage.partials.seo-head', ['seoPage' => $seoPage ?? 'about'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -469,6 +469,20 @@
             transform: translateY(0);
         }
 
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 1rem;
+            z-index: 10000;
+            padding: 0.75rem 1rem;
+            background: var(--color-cyan);
+            color: var(--color-midnight);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+        }
+        .skip-link:focus { top: 1rem; }
+
         @media (max-width: 768px) {
             .navbar-links { display: none; }
             .grid-2-col { grid-template-columns: 1fr; }
@@ -480,7 +494,11 @@
 </head>
 <body>
 
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
 @include('landingpage.partials.navbar', ['navbarScrolled' => true])
+
+<main id="main-content">
 
 <header class="page-hero">
     <div class="container">
@@ -676,6 +694,8 @@
         </div>
     </div>
 </section>
+
+</main>
 
 @include('landingpage.partials.footer')
 
