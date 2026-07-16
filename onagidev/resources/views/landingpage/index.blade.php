@@ -645,6 +645,221 @@
         .sector-card h3 { font-weight: 700; color: var(--color-midnight); margin-bottom: 0.625rem; font-size: 1.05rem; }
         .sector-card p  { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; }
 
+        /* ── Vision & genesis ── */
+        .vision-banner {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: var(--color-midnight);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .vision-quote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 800;
+            color: var(--color-white);
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+        }
+        .vision-caption {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+        }
+        .info-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-midnight);
+            margin-bottom: 0.75rem;
+        }
+        .info-card p {
+            color: var(--color-text-muted);
+            line-height: 1.75;
+            font-size: 0.95rem;
+        }
+        .info-card strong { color: var(--color-midnight); }
+
+        /* ── Strategy ── */
+        .issues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .issue-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+        .issue-card-icon {
+            width: 40px; height: 40px;
+            border-radius: var(--radius-sm);
+            background: rgba(0, 168, 89, 0.1);
+            color: var(--color-emerald);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .issue-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-midnight);
+            margin-bottom: 0.5rem;
+        }
+        .issue-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+        .issue-card strong { color: var(--color-midnight); }
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+        .strategy-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            border: 1px solid var(--color-border);
+            border-top: 3px solid var(--color-cyan);
+            box-shadow: var(--shadow-sm);
+        }
+        .strategy-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-midnight);
+            margin-bottom: 0.625rem;
+        }
+        .strategy-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* ── Sector clusters ── */
+        .sectors-clusters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+        .sector-cluster-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.75rem;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .sector-cluster-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+        .sector-cluster-card h3 {
+            font-weight: 700;
+            color: var(--color-midnight);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .sector-cluster-card p {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            line-height: 1.65;
+        }
+        .priority-badge {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .priority-high { background: rgba(0, 168, 89, 0.12); color: var(--color-emerald); }
+        .priority-mid  { background: rgba(45, 90, 160, 0.12); color: var(--color-royal); }
+        .priority-low  { background: rgba(0, 191, 255, 0.12); color: #0099cc; }
+        .priority-emerging { background: #f1f5f9; color: var(--color-text-muted); }
+
+        .highlight-box {
+            background: rgba(0, 191, 255, 0.06);
+            border: 1px solid rgba(0, 191, 255, 0.15);
+            border-left: 3px solid var(--color-cyan);
+            padding: 1.5rem 1.75rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-top: 2rem;
+        }
+        .highlight-box p {
+            color: var(--color-text-muted);
+            line-height: 1.75;
+            font-size: 0.975rem;
+            margin: 0;
+        }
+        .highlight-box strong { color: var(--color-midnight); }
+
+        /* ── Counties ── */
+        .county-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+        .county-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+        .county-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--color-midnight);
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-cyan);
+        }
+        .county-card h4 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-emerald);
+            margin-bottom: 0.625rem;
+        }
+        .county-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .county-list:last-child { margin-bottom: 0; }
+        .county-list li {
+            position: relative;
+            padding-left: 1.125rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.65;
+        }
+        .county-list li::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0.55em;
+            width: 6px; height: 6px;
+            border-radius: 2px;
+            background: var(--color-cyan);
+        }
+        .county-list-compact li { font-size: 0.85rem; }
+
         /* ── Welfare cards ── */
         .welfare-grid {
             display: grid;
@@ -838,6 +1053,7 @@
             .section { padding: 5rem 0; }
             .grid-2-col { grid-template-columns: 1fr; }
             .pillars-grid, .welfare-grid { grid-template-columns: 1fr; }
+            .issues-grid, .strategy-grid, .sectors-clusters-grid, .county-grid { grid-template-columns: 1fr; }
             .container { padding: 0 1.5rem; }
         }
 
@@ -856,24 +1072,7 @@
 <body>
 
 {{-- NAVBAR --}}
-<nav class="navbar" id="navbar">
-    <div class="navbar-inner">
-        <a href="#" class="navbar-brand">
-            <span class="navbar-brand-icon">
-                <i data-lucide="shield" style="width:18px;height:18px;"></i>
-            </span>
-            Forum for Onagi Development
-        </a>
-        <div class="navbar-links">
-            <a href="#about">About</a>
-            <a href="#partnership">Partnership</a>
-            <a href="#model">Model</a>
-            <a href="#sectors">Sectors</a>
-            <a href="#welfare">Welfare</a>
-            <a href="#about" class="navbar-cta">Join FOD</a>
-        </div>
-    </div>
-</nav>
+@include('landingpage.partials.navbar')
 
 {{-- 1. HERO --}}
 @php
@@ -947,66 +1146,21 @@
                 <div class="hero-stat-label">Participation Tracks</div>
             </div>
             <div class="hero-stat">
-                <div class="hero-stat-value"><span>4</span></div>
-                <div class="hero-stat-label">Priority Sectors</div>
+                <div class="hero-stat-value"><span>11</span></div>
+                <div class="hero-stat-label">Sector Clusters</div>
             </div>
         </div>
     </div>
 </section>
 
 {{-- 2. ABOUT FOD --}}
-<section id="about" class="section">
-    <div class="container">
-        <div class="section-header reveal">
-            <span class="section-label">Who We Are</span>
-            <h2>About FOD: Identity &amp; Purpose</h2>
-        </div>
+@include('landingpage.partials.about-summary')
 
-        <div class="grid-2-col reveal" style="margin-bottom:3.5rem;">
-            <div class="about-card about-card-emerald">
-                <div class="about-card-header">
-                    <div class="icon-circle icon-circle-emerald">
-                        <i data-lucide="map-pin" style="width:22px;height:22px;"></i>
-                    </div>
-                    <h3>Our Origin</h3>
-                </div>
-                <p>
-                    FOD was founded at the historic <strong>2017 Galamoro meeting at Enigma Resort, Kisumu</strong> — a gathering that laid the foundation for a non-political forum focused on critical discussion, economic empowerment, and social transformation of the Onagi community.
-                </p>
-            </div>
-            <div class="about-card about-card-royal">
-                <div class="about-card-header">
-                    <div class="icon-circle icon-circle-royal">
-                        <i data-lucide="target" style="width:22px;height:22px;"></i>
-                    </div>
-                    <h3>Our Mission</h3>
-                </div>
-                <p>
-                    To serve as a non-political platform that drives critical discourse, mobilizes collective resources, and catalyzes economic and social transformation for every member of the Onagi community — at home and in the diaspora.
-                </p>
-            </div>
-        </div>
+{{-- VISION, GENESIS & ONAGI FIRST --}}
+@include('landingpage.partials.vision-genesis')
 
-        <h3 class="section-subtitle reveal">The 5 Pillars of the Movement</h3>
-        <div class="pillars-grid reveal">
-            @foreach([
-                ['wheat',        'Food',       'Ensuring food security and agricultural transformation.',   'icon-circle-emerald'],
-                ['shirt',        'Clothing',   'Dignified living standards for all members.',               'icon-circle-royal'],
-                ['home',         'Shelter',    'Access to affordable and decent housing.',                  'icon-circle-cyan'],
-                ['heart-pulse',  'Healthcare', 'Community health and wellness programs.',                   'icon-circle-amber'],
-                ['graduation-cap','Education', 'Bursaries, scholarships, and skills development.',         'icon-circle-emerald'],
-            ] as [$icon, $title, $desc, $iconClass])
-            <div class="pillar-card">
-                <div class="icon-circle {{ $iconClass }}">
-                    <i data-lucide="{{ $icon }}" style="width:22px;height:22px;"></i>
-                </div>
-                <h4>{{ $title }}</h4>
-                <p>{{ $desc }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+{{-- STRATEGIC CHALLENGES & RESPONSES --}}
+@include('landingpage.partials.strategy-content')
 
 {{-- 3. PARTNERSHIP --}}
 <section id="partnership" class="section section-dark">
@@ -1096,33 +1250,11 @@
     </div>
 </section>
 
-{{-- 5. SECTORAL FOCUS --}}
-<section id="sectors" class="section section-alt">
-    <div class="container">
-        <div class="section-header reveal">
-            <span class="section-label">Priority Areas</span>
-            <h2>Sectoral Focus Areas</h2>
-            <p>Targeted investment in sectors with the highest potential for community-wide impact.</p>
-        </div>
+{{-- 5. SECTOR CLUSTERS --}}
+@include('landingpage.partials.sectors-clusters')
 
-        <div class="sectors-grid reveal">
-            @foreach([
-                ['sprout',      'icon-circle-emerald', 'Agricultural Transformation', 'Modernizing value chains in Sorghum, Cassava, Dairy, and Poultry for sustainable food security and income.'],
-                ['monitor',     'icon-circle-cyan',    'ICT &amp; Data',              'Leveraging the <strong>www.onagi.net</strong> platform for market information, member connectivity, and digital commerce.'],
-                ['briefcase',   'icon-circle-royal',   'Entrepreneurship',            'Reviving collapsed economic enterprises and providing business incubation support for community members.'],
-                ['brain',       'icon-circle-amber',   'Behavioral Change',           'Using the IPC Framework to instill positive mindsets, reduce dependency, and build a culture of enterprise.'],
-            ] as [$icon, $iconClass, $title, $desc])
-            <div class="sector-card">
-                <div class="icon-circle {{ $iconClass }}">
-                    <i data-lucide="{{ $icon }}" style="width:22px;height:22px;"></i>
-                </div>
-                <h3>{!! $title !!}</h3>
-                <p>{!! $desc !!}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+{{-- COUNTY OPPORTUNITIES --}}
+@include('landingpage.partials.county-opportunities')
 
 {{-- 6. WELFARE FRAMEWORK --}}
 <section id="welfare" class="section">
@@ -1165,21 +1297,7 @@
 </section>
 
 {{-- FOOTER --}}
-<footer class="footer">
-    <div class="container">
-        <div class="footer-inner">
-            <div class="footer-brand">
-                <span class="footer-brand-icon">
-                    <i data-lucide="shield" style="width:16px;height:16px;"></i>
-                </span>
-                FOD &amp; Rilakin International
-            </div>
-            <div class="footer-divider"></div>
-            <p>&copy; {{ date('Y') }} Forum for Onagi Development (FOD) &amp; Rilakin International Limited. All rights reserved.</p>
-            <p class="footer-legal">This website does not constitute a share offer. Participation is subject to FOD membership terms and applicable Kenyan law.</p>
-        </div>
-    </div>
-</footer>
+@include('landingpage.partials.footer')
 
 <script>
     lucide.createIcons();
