@@ -1168,7 +1168,7 @@
         <div class="section-header section-header-dark reveal">
             <span class="section-label section-label-cyan">The Institutional Engine</span>
             <h2>FOD &amp; Rilakin International</h2>
-            <p style="color:rgba(255,255,255,0.55);">Two complementary entities working in tandem — one governing, one growing.</p>
+            <p style="color:rgba(255,255,255,0.55);">Two complementary entities working in tandem, one governing, one growing.</p>
         </div>
 
         <div class="grid-2-col reveal">
@@ -1177,9 +1177,9 @@
                     <div class="icon-circle icon-circle-royal">
                         <i data-lucide="landmark" style="width:22px;height:22px;"></i>
                     </div>
-                    <h3 style="color:var(--color-cyan);">FOD</h3>
+                    <h3 style="color:var(--color-cyan);">Forum for Onagi Development (FOD)</h3>
                 </div>
-                <p>Provides <strong>community governance</strong> and manages the <strong>Members' Welfare Fund</strong>. FOD is the democratic heart of the movement — setting direction, ensuring accountability, and protecting member interests.</p>
+                <p>Provides <strong>community governance</strong> and manages the <strong>Members' Welfare Fund</strong>. FOD is the democratic heart of the movement, setting direction, ensuring accountability, and protecting member interests.</p>
             </div>
             <div class="partner-card">
                 <div style="display:flex;align-items:center;gap:.875rem;margin-bottom:1.125rem;">
@@ -1192,12 +1192,7 @@
             </div>
         </div>
 
-        <div class="transparency-note reveal">
-            <div style="display:flex;align-items:flex-start;gap:.875rem;">
-                <i data-lucide="shield-check" style="width:20px;height:20px;color:var(--color-cyan);flex-shrink:0;margin-top:2px;"></i>
-                <p><strong>Transparency Note:</strong> FOD is transitioning to a formal legal entity (Society / Company Limited by Guarantee) to ensure institutional safety, asset protection, and long-term sustainability for all members.</p>
-            </div>
-        </div>
+        
     </div>
 </section>
 
@@ -1207,7 +1202,7 @@
         <div class="section-header reveal">
             <span class="section-label">How Participation Works</span>
             <h2>The Dual-Track Capital Model</h2>
-            <p>Two clear pathways to participate — choose the level that suits your goals and capacity.</p>
+            <p>Two clear pathways to participate, choose the level that suits your goals and capacity.</p>
         </div>
 
         <div class="grid-2-col reveal" style="margin-bottom:2rem;">
@@ -1234,7 +1229,7 @@
                         Subscription (Kitty)
                     </div>
                 </h3>
-                <p>Contribute to the <strong>Members' Kitty</strong> without equity risk. Governed by the Law of Contract Act — a safe, accessible entry point for all members.</p>
+                <p>Contribute to the <strong>Members' Kitty</strong> without equity risk. Governed by the Law of Contract Act, a safe, accessible entry point for all members.</p>
                 <ul class="track-list">
                     <li><i data-lucide="check-circle" style="width:16px;height:16px;"></i> No equity risk</li>
                     <li><i data-lucide="check-circle" style="width:16px;height:16px;"></i> Access to welfare benefits</li>
@@ -1243,10 +1238,10 @@
             </div>
         </div>
 
-        <div class="disclaimer reveal">
+        <!-- <div class="disclaimer reveal">
             <i data-lucide="alert-triangle" style="width:18px;height:18px;"></i>
             <p><strong>Compliance Disclaimer:</strong> This is not a share certificate. It confers no ownership, voting rights, or equity interest in Rilakin International Limited unless explicitly issued under Track 1 terms.</p>
-        </div>
+        </div> -->
     </div>
 </section>
 
@@ -1262,7 +1257,7 @@
         <div class="section-header reveal">
             <span class="section-label">Mutual Solidarity</span>
             <h2>Members' Welfare Framework</h2>
-            <p>The Members' Welfare Fund is a <strong>mutual solidarity mechanism — not charity</strong>. Every contributing member is both a benefactor and a potential beneficiary.</p>
+            <p>The Members' Welfare Fund is a <strong>mutual solidarity mechanism, not charity</strong>. Every contributing member is both a benefactor and a potential beneficiary.</p>
         </div>
 
         <div class="welfare-grid reveal">
@@ -1285,7 +1280,7 @@
 </section>
 
 {{-- CTA --}}
-<section class="cta-section">
+<!-- <section class="cta-section">
     <div class="container reveal">
         <h2>Ready to Join the Movement?</h2>
         <p>Be part of a community building prosperity together — one contribution at a time.</p>
@@ -1294,7 +1289,7 @@
             Join the Movement
         </a>
     </div>
-</section>
+</section> -->
 
 {{-- FOOTER --}}
 @include('landingpage.partials.footer')

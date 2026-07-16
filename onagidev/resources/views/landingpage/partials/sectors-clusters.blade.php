@@ -3,8 +3,8 @@
         ['sprout',         'icon-circle-emerald', 15, 'Agriculture / Livestock / Fisheries', 'Agricultural modernization, value chains in Sorghum, Cassava, Dairy, Poultry, and fisheries across all four counties.'],
         ['factory',        'icon-circle-royal',   11, 'Trade, Industry &amp; Spatial Planning', 'Reviving collapsed enterprises, manufacturing hubs, motorbike assembly, textile revival, breweries, and spatial economic planning.'],
         ['camera',         'icon-circle-amber',   11, 'Culture, Heritage, Tourism &amp; Behavior Change', 'IPC framework for positive mindset, youth mentorship, tourism marketing, attitude transformation, and preserving Onagi cultural heritage.'],
-        ['landmark',       'icon-circle-cyan',     7, 'Finance, Banking &amp; Cooperatives', 'SACCO formation, MFI growth, cooperative societies, and the SACCO → MFI → community bank pathway for resource mobilization.'],
-        ['monitor',        'icon-circle-cyan',     7, 'ICT &amp; Data Management', 'The www.onagi.net platform, digital villages, market information systems, and regional ICT connectivity.'],
+        ['landmark',       'icon-circle-cyan',     7, 'Finance, Banking &amp; Cooperatives', 'SACCO formation, MFI growth, cooperative societies, and the SACCO > MFI > community bank pathway for resource mobilization.'],
+        ['monitor',        'icon-circle-cyan',     7, 'ICT &amp; Data Management', 'The www.onagidev.net platform, digital villages, market information systems, and regional ICT connectivity.'],
         ['droplets',       'icon-circle-cyan',     2, 'Water, Forestry &amp; Wildlife', 'Strategic water partnerships, agroforestry, natural resource management, and environmental conservation.'],
         ['zap',            'icon-circle-amber',    2, 'Energy', 'Waste-to-energy projects, renewable energy, and energy solutions for productive sectors.'],
         ['heart-pulse',    'icon-circle-royal',    2, 'Health Beyond Welfare', 'Specialist hospitals, regional health ICT, improving doctor-patient ratios (1:40,000), and health infrastructure investment.'],
@@ -38,7 +38,7 @@
             @endforeach
         </div>
         <div class="highlight-box reveal">
-            <p><strong>Finance pathway:</strong> The Galamoro report envisions a progression from SACCO formation → Micro Finance Institution (MFI) → community bank, creating a regional financial facility to support entrepreneurship and bankable projects.</p>
+            <p><strong>Finance pathway:</strong> The Galamoro report envisions a progression from SACCO formation > Micro Finance Institution (MFI) > community bank, creating a regional financial facility to support entrepreneurship and bankable projects.</p>
         </div>
     </div>
 </section>

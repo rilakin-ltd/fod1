@@ -488,7 +488,7 @@
         <h1>Progressive, Inclusive, and Resilient</h1>
         <div class="page-hero-intro">
             <p>
-                The Forum for Onagi Development (FOD) is a community-oriented socioeconomic empowerment movement founded to galvanize the Onagi people—a vibrant sub-group of the Luo community—across Siaya, Kisumu, Migori, Homa Bay counties, and the global diaspora.
+                The Forum for Onagi Development (FOD) is a community-oriented socioeconomic empowerment movement founded to galvanize the Onagi people, a vibrant sub-group of the Luo community, across Siaya, Kisumu, Migori, Homa Bay counties, and the global diaspora.
             </p>
             <p>
                 We are a non-political forum dedicated exclusively to community development, social transformation, and long-term economic resilience.
@@ -614,7 +614,7 @@
         </ul>
         <div class="highlight-box reveal">
             <p>
-                We complement this with a focus on <strong>Behavior Change Management</strong>—using the IPC framework to foster a positive mindset, reduce dependency, and encourage entrepreneurship.
+                We complement this with a focus on <strong>Behavior Change Management</strong>, using the IPC framework to foster a positive mindset, reduce dependency, and encourage entrepreneurship.
             </p>
         </div>
     </div>

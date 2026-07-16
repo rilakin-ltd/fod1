@@ -7,12 +7,12 @@
         </div>
         <div class="vision-banner reveal">
             <p class="vision-quote">"Progressive, Inclusive and Resilient Community"</p>
-            <p class="vision-caption">Official shared vision — Forum for Onagi Development (Galamoro, 2017)</p>
+          
         </div>
         <div class="grid-2-col reveal" style="margin-top:2rem;">
             <div class="info-card">
                 <h3><i data-lucide="flag" style="width:18px;height:18px;vertical-align:-3px;margin-right:.4rem;color:var(--color-emerald);"></i> Onagi First</h3>
-                <p>Our rallying call to prioritize Onagi community interests in every initiative — putting our people, resources, and opportunities first as we build shared prosperity.</p>
+                <p>Our rallying call to prioritize Onagi community interests in every initiative, putting our people, resources, and opportunities first as we build shared prosperity.</p>
             </div>
             <div class="info-card">
                 <h3><i data-lucide="sprout" style="width:18px;height:18px;vertical-align:-3px;margin-right:.4rem;color:var(--color-cyan);"></i> Genesis of the Movement</h3>
