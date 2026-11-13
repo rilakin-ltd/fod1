@@ -95,11 +95,11 @@
             gap: 0.625rem;
         }
         .navbar-brand-icon {
-            width: 36px; height: 36px;
-            border-radius: var(--radius-sm);
-            background: var(--color-cyan);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--color-midnight);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: inherit;
+            flex-shrink: 0;
         }
         .navbar-links {
             display: flex;
@@ -249,19 +249,29 @@
             margin-bottom: 2.25rem;
         }
 
+        .plain-icon {
+            color: var(--color-text-muted);
+            stroke: currentColor;
+        }
         .icon-circle {
-            width: 52px; height: 52px;
-            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
             flex-shrink: 0;
+            background: none;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            color: var(--color-text-muted);
         }
-        .icon-circle-emerald { background: #ecfdf5; color: var(--color-emerald); }
-        .icon-circle-royal   { background: #eff6ff; color: var(--color-royal); }
-        .icon-circle-cyan    { background: #ecfeff; color: var(--color-cyan); }
-        .icon-circle-amber   { background: #fffbeb; color: var(--color-amber); }
+        .icon-circle-emerald,
+        .icon-circle-royal,
+        .icon-circle-cyan,
+        .icon-circle-amber {
+            background: none;
+            color: var(--color-text-muted);
+        }
 
         .pillars-grid {
             display: grid;
@@ -358,7 +368,7 @@
             box-shadow: var(--shadow-sm);
         }
         .detail-list li i {
-            color: var(--color-emerald);
+            color: var(--color-text-muted);
             flex-shrink: 0;
             margin-top: 2px;
         }
@@ -437,11 +447,11 @@
             font-size: 1.1rem;
         }
         .footer-brand-icon {
-            width: 32px; height: 32px;
-            border-radius: var(--radius-sm);
-            background: var(--color-cyan);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--color-midnight);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.85);
+            flex-shrink: 0;
         }
         .footer-divider {
             width: 48px; height: 2px;

@@ -94,11 +94,11 @@
         }
         .navbar.scrolled .navbar-brand { color: var(--color-midnight); }
         .navbar-brand-icon {
-            width: 36px; height: 36px;
-            border-radius: var(--radius-sm);
-            background: var(--color-cyan);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--color-midnight);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: inherit;
+            flex-shrink: 0;
         }
         .navbar-links {
             display: flex;
@@ -476,21 +476,30 @@
             margin-bottom: 2.25rem;
         }
 
-        /* ── Icon circle ── */
+        /* ── Icons ── */
+        .plain-icon {
+            color: var(--color-text-muted);
+            stroke: currentColor;
+        }
         .icon-circle {
-            width: 52px; height: 52px;
-            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
             flex-shrink: 0;
-            transition: transform 0.3s ease;
+            background: none;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            color: var(--color-text-muted);
         }
-        .icon-circle-emerald { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: var(--color-emerald); }
-        .icon-circle-royal   { background: linear-gradient(135deg, #eff6ff, #dbeafe); color: var(--color-royal); }
-        .icon-circle-cyan    { background: linear-gradient(135deg, #ecfeff, #cffafe); color: var(--color-cyan); }
-        .icon-circle-amber   { background: linear-gradient(135deg, #fffbeb, #fef3c7); color: var(--color-amber); }
+        .icon-circle-emerald,
+        .icon-circle-royal,
+        .icon-circle-cyan,
+        .icon-circle-amber {
+            background: none;
+            color: var(--color-text-muted);
+        }
 
         /* ── Pillar cards ── */
         .pillars-grid {
@@ -526,8 +535,7 @@
             box-shadow: var(--shadow-lg);
         }
         .pillar-card:hover::after { opacity: 1; }
-        .pillar-card:hover .icon-circle { transform: scale(1.08); }
-        .pillar-card .icon-circle { margin: 0 auto 1.25rem; }
+        .pillar-card .icon-circle { margin: 0 auto 1rem; }
         .pillar-card h4 { font-weight: 700; color: var(--color-midnight); margin-bottom: 0.5rem; font-size: 1.05rem; }
         .pillar-card p  { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.65; }
 
@@ -607,7 +615,7 @@
             color: var(--color-text);
             padding: 0.4rem 0;
         }
-        .track-list li i { color: var(--color-emerald); flex-shrink: 0; }
+        .track-list li i { color: var(--color-text-muted); flex-shrink: 0; }
 
         .disclaimer {
             background: linear-gradient(135deg, #fffbeb, #fef9c3);
@@ -619,7 +627,7 @@
             align-items: flex-start;
             margin-top: 2.5rem;
         }
-        .disclaimer i { color: var(--color-amber); flex-shrink: 0; margin-top: 2px; }
+        .disclaimer i { color: var(--color-text-muted); flex-shrink: 0; margin-top: 2px; }
         .disclaimer p { font-size: 0.875rem; color: #92400e; line-height: 1.65; margin: 0; }
 
         /* ── Sector cards ── */
@@ -641,7 +649,6 @@
             box-shadow: var(--shadow-lg);
             border-color: rgba(0, 191, 255, 0.2);
         }
-        .sector-card:hover .icon-circle { transform: scale(1.08) rotate(-3deg); }
         .sector-card h3 { font-weight: 700; color: var(--color-midnight); margin-bottom: 0.625rem; font-size: 1.05rem; }
         .sector-card p  { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; }
 
@@ -698,14 +705,13 @@
             padding: 1.75rem;
             border: 1px solid var(--color-border);
             box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: 0.875rem;
+            align-items: flex-start;
         }
         .issue-card-icon {
-            width: 40px; height: 40px;
-            border-radius: var(--radius-sm);
-            background: rgba(0, 168, 89, 0.1);
-            color: var(--color-emerald);
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 1rem;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
         }
         .issue-card h4 {
             font-size: 1rem;
@@ -891,7 +897,6 @@
             transform: translateY(-8px);
             box-shadow: var(--shadow-lg);
         }
-        .welfare-card:hover .icon-circle { transform: scale(1.08); }
         .welfare-card h4 { font-weight: 700; color: var(--color-midnight); margin-bottom: 0.5rem; font-size: 1.05rem; }
         .welfare-card p  { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; }
 
@@ -970,11 +975,11 @@
             font-size: 1.1rem;
         }
         .footer-brand-icon {
-            width: 32px; height: 32px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, var(--color-cyan), var(--color-emerald));
-            display: flex; align-items: center; justify-content: center;
-            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.85);
+            flex-shrink: 0;
         }
         .footer-divider {
             width: 48px; height: 2px;
@@ -1126,7 +1131,7 @@
     @foreach($heroSlides as $index => $slide)
     <div class="hero-slide{{ $index === 0 ? ' active' : '' }}" data-slide="{{ $index }}">
         <div class="hero-slide-bg" aria-hidden="true">
-            <img src="{{ asset($slide['image']) }}" alt="{{ $slide['heading'] }} — {{ $slide['label'] }}, Forum for Onagi Development" width="1920" height="1080" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" @if($index === 0) fetchpriority="high" @endif>
+            <img src="{{ asset($slide['image']) }}" alt="{{ $slide['heading'] }}, {{ $slide['label'] }}, Forum for Onagi Development" width="1920" height="1080" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" @if($index === 0) fetchpriority="high" @endif>
             <div class="hero-slide-overlay"></div>
             <div class="hero-grid"></div>
         </div>
@@ -1229,7 +1234,7 @@
                 <span class="track-badge track-badge-royal">Track 1</span>
                 <h3>
                     <div style="display:flex;align-items:center;gap:.5rem;">
-                        <i data-lucide="trending-up" style="width:20px;height:20px;color:var(--color-royal);"></i>
+                        <i data-lucide="trending-up" class="plain-icon" style="width:20px;height:20px;"></i>
                         Equity Participation
                     </div>
                 </h3>
@@ -1244,7 +1249,7 @@
                 <span class="track-badge track-badge-emerald">Track 2</span>
                 <h3>
                     <div style="display:flex;align-items:center;gap:.5rem;">
-                        <i data-lucide="piggy-bank" style="width:20px;height:20px;color:var(--color-emerald);"></i>
+                        <i data-lucide="piggy-bank" class="plain-icon" style="width:20px;height:20px;"></i>
                         Subscription (Kitty)
                     </div>
                 </h3>
@@ -1302,7 +1307,7 @@
 <!-- <section class="cta-section">
     <div class="container reveal">
         <h2>Ready to Join the Movement?</h2>
-        <p>Be part of a community building prosperity together — one contribution at a time.</p>
+        <p>Be part of a community building prosperity together, one contribution at a time.</p>
         <a href="#" class="btn-white">
             <i data-lucide="users" style="width:18px;height:18px;"></i>
             Join the Movement

@@ -16,11 +16,11 @@
                 ['handshake', 'Professional Engagement', 'Build professional consensus before political engagement. Form expert clusters pooling intellectual and financial capital, with diaspora membership.'],
             ] as [$icon, $title, $remedy])
             <div class="issue-card">
-                <div class="issue-card-icon">
-                    <i data-lucide="{{ $icon }}" style="width:20px;height:20px;"></i>
-                </div>
+                <i data-lucide="{{ $icon }}" class="plain-icon issue-card-icon" style="width:20px;height:20px;"></i>
+                <div>
                 <h4>{{ $title }}</h4>
                 <p><strong>Proposed Solution:</strong> {{ $remedy }}</p>
+                </div>
             </div>
             @endforeach
         </div>

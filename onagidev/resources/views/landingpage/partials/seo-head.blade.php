@@ -114,14 +114,14 @@
 <meta property="og:type" content="{{ $ogType }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:image" content="{{ $ogImage }}">
-<meta property="og:image:alt" content="{{ $siteName }} — community socioeconomic empowerment in Nyanza, Kenya">
+<meta property="og:image:alt" content="{{ $siteName }}: community socioeconomic empowerment in Nyanza, Kenya">
 <meta property="og:locale" content="{{ $seoConfig['locale'] }}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
-<meta name="twitter:image:alt" content="{{ $siteName }} — community socioeconomic empowerment in Nyanza, Kenya">
+<meta name="twitter:image:alt" content="{{ $siteName }}: community socioeconomic empowerment in Nyanza, Kenya">
 
 @if($pageKey === 'home')
 <link rel="preload" as="image" href="{{ asset($page['image'] ?? $seoConfig['default_image']) }}" fetchpriority="high">

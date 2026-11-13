@@ -61,7 +61,7 @@
                 <h3><i data-lucide="map-pin" style="width:18px;height:18px;"></i> Homa Bay County</h3>
                 <h4>Galamoro Breakout Priorities</h4>
                 <ul class="county-list">
-                    <li>County chapter representation to be strengthened — Homa Bay was not represented at the first Galamoro</li>
+                    <li>County chapter representation to be strengthened: Homa Bay was not represented at the first Galamoro</li>
                     <li>Priority engagement across agriculture, fisheries, and cultural transformation aligned with regional strategy</li>
                 </ul>
                 <h4>Agricultural Opportunities (LREB)</h4>
