@@ -83,6 +83,7 @@
             padding: 1.125rem 2rem;
             max-width: 1280px;
             margin: 0 auto;
+            gap: 1rem;
         }
         .navbar-brand {
             font-family: var(--font-display);
@@ -492,15 +493,8 @@
             border-radius: var(--radius-sm);
         }
         .skip-link:focus { top: 1rem; }
-
-        @media (max-width: 768px) {
-            .navbar-links { display: none; }
-            .grid-2-col { grid-template-columns: 1fr; }
-            .section { padding: 4.5rem 0; }
-            .page-hero { padding: 8rem 0 4rem; }
-            .container { padding: 0 1.5rem; }
-        }
     </style>
+    @include('landingpage.partials.responsive')
 </head>
 <body>
 

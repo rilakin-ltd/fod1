@@ -80,6 +80,7 @@
             padding: 1.125rem 2rem;
             max-width: 1280px;
             margin: 0 auto;
+            gap: 1rem;
         }
         .navbar-brand {
             font-family: var(--font-display);
@@ -1057,38 +1058,8 @@
             grid-template-columns: 1fr 1fr;
             gap: 1.5rem;
         }
-
-        /* ── Responsive ── */
-        @media (max-width: 1024px) {
-            .pillars-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-            .welfare-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-            .hero-stats { gap: 2rem; }
-        }
-
-        @media (max-width: 768px) {
-            .navbar-inner { padding: 1rem 1.5rem; }
-            .navbar-links { display: none; }
-            .hero-slide { padding: 7rem 0 11rem; }
-            .hero-indicators { bottom: 8.5rem; }
-            .hero-stats { gap: 1.5rem; }
-            .section { padding: 5rem 0; }
-            .grid-2-col { grid-template-columns: 1fr; }
-            .pillars-grid, .welfare-grid { grid-template-columns: 1fr; }
-            .issues-grid, .strategy-grid, .sectors-clusters-grid, .county-grid { grid-template-columns: 1fr; }
-            .container { padding: 0 1.5rem; }
-        }
-
-        @media (max-width: 480px) {
-            .hero-slide { padding: 6rem 0 12rem; }
-            .hero-eyebrow { font-size: 0.7rem; }
-            .hero-sub { font-size: 1.125rem; }
-            .hero-stats { flex-direction: column; gap: 1.25rem; }
-            .hero-indicators { bottom: 9.5rem; }
-            .section { padding: 4rem 0; }
-            .pillar-card, .sector-card, .welfare-card, .track-card, .about-card { padding: 1.75rem; }
-            .cta-section { padding: 4.5rem 0; }
-        }
     </style>
+    @include('landingpage.partials.responsive')
 </head>
 <body>
 

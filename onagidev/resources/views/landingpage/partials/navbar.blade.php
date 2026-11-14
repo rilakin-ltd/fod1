@@ -1,10 +1,11 @@
 <nav class="navbar{{ !empty($navbarScrolled) ? ' scrolled' : '' }}" id="navbar" aria-label="Main navigation" role="navigation">
     <div class="navbar-inner">
         <a href="{{ url('/') }}" class="navbar-brand">
-            <span class="navbar-brand-icon">
+            <span class="navbar-brand-icon" aria-hidden="true">
                 <i data-lucide="shield" style="width:18px;height:18px;"></i>
             </span>
-            Forum for Onagi Development
+            <span class="navbar-brand-text navbar-brand-text--full">Forum for Onagi Development</span>
+            <span class="navbar-brand-text navbar-brand-text--short">FOD</span>
         </a>
 
         <div class="navbar-links" id="navbarLinks">
@@ -166,8 +167,9 @@
         color: #0f172a;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
         .navbar-toggle { display: flex; }
+        .navbar-links { display: none; }
     }
 
     body.mobile-menu-open { overflow: hidden; }
@@ -214,7 +216,7 @@
         });
 
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 768 && menu.classList.contains('is-open')) closeMenu();
+            if (window.innerWidth > 900 && menu.classList.contains('is-open')) closeMenu();
         });
     })();
 </script>
