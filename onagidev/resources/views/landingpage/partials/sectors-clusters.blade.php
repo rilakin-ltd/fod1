@@ -21,7 +21,7 @@
             <h2>Sector &amp; Theme Clusters</h2>
             <p>Eleven sector clusters identified at the Galamoro inaugural meeting, ranked by member priority scores from wall discussions.</p>
         </div>
-        <div class="sectors-clusters-grid reveal">
+        <div class="sectors-clusters-grid reveal reveal-stagger">
             @foreach($sectorClusters as [$icon, $iconClass, $score, $title, $desc])
             <div class="sector-cluster-card">
                 @if($score > 0)

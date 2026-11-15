@@ -5,7 +5,7 @@
             <h2>About FOD: Identity &amp; Purpose</h2>
         </div>
 
-        <div class="grid-2-col reveal" style="margin-bottom:3.5rem;">
+        <div class="grid-2-col reveal reveal-stagger" style="margin-bottom:3.5rem;">
             <div class="about-card about-card-emerald">
                 <div class="about-card-header">
                     <div class="icon-circle icon-circle-emerald">
@@ -31,7 +31,7 @@
         </div>
 
         <h3 class="section-subtitle reveal">The 5 Pillars of the Movement</h3>
-        <div class="pillars-grid reveal">
+        <div class="pillars-grid reveal reveal-stagger">
             @foreach([
                 ['wheat',        'Food',       'Ensuring food security and agricultural transformation.',   'icon-circle-emerald'],
                 ['shirt',        'Clothing',   'Dignified living standards for all members.',               'icon-circle-royal'],

@@ -545,7 +545,7 @@
             <h2>The FOD-Rilakin Partnership</h2>
             <p>A unique feature of our movement is the deliberate separation of Community Governance (FOD) and Commercial Investment (Rilakin).</p>
         </div>
-        <div class="grid-2-col reveal">
+        <div class="grid-2-col reveal reveal-stagger">
             <div class="partner-card">
                 <div style="display:flex;align-items:center;gap:.875rem;margin-bottom:1.125rem;">
                     <div class="icon-circle icon-circle-royal">
@@ -575,7 +575,7 @@
             <h2>The Dual-Track Capital Model</h2>
             <p>To ensure both inclusivity and investment stability, we operate a dual-track system.</p>
         </div>
-        <div class="grid-2-col reveal">
+        <div class="grid-2-col reveal reveal-stagger">
             <div class="track-card track-card-royal">
                 <span class="track-badge track-badge-royal">Track 1</span>
                 <h3>Equity Shareholding</h3>
@@ -597,7 +597,7 @@
             <h2>Our Pillars of Development</h2>
             <p>Everything we do is focused on five fundamental pillars to improve the quality of life for all Onagi.</p>
         </div>
-        <ul class="detail-list reveal">
+        <ul class="detail-list reveal reveal-stagger">
             <li>
                 <i data-lucide="wheat" style="width:20px;height:20px;"></i>
                 <div>
@@ -649,7 +649,7 @@
             <h2>Governance &amp; Accountability</h2>
             <p>We believe in transparency. FOD is governed by a clear hierarchy to ensure your contributions and ideas are safe.</p>
         </div>
-        <ul class="detail-list reveal">
+        <ul class="detail-list reveal reveal-stagger">
             <li>
                 <i data-lucide="users" style="width:20px;height:20px;"></i>
                 <div>
@@ -682,7 +682,7 @@
             <h2>Our Roadmap</h2>
             <p>We are currently in a transition toward formal legal registration to protect our community assets and enhance our ability to enter into contracts.</p>
         </div>
-        <div class="roadmap-grid reveal">
+        <div class="roadmap-grid reveal reveal-stagger">
             <div class="roadmap-card">
                 <h4>Immediate</h4>
                 <p>Formal registration as a Society under the Societies Act.</p>
@@ -705,17 +705,7 @@
 
 <script>
     lucide.createIcons();
-
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealOnScroll = () => {
-        revealElements.forEach((el) => {
-            if (el.getBoundingClientRect().top < window.innerHeight - 80) {
-                el.classList.add('active');
-            }
-        });
-    };
-    window.addEventListener('scroll', revealOnScroll);
-    window.addEventListener('load', revealOnScroll);
 </script>
+@include('landingpage.partials.site-animations')
 </body>
 </html>

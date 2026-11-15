@@ -9,7 +9,7 @@
             <p class="vision-quote">"Progressive, Inclusive and Resilient Community"</p>
           
         </div>
-        <div class="grid-2-col reveal" style="margin-top:2rem;">
+        <div class="grid-2-col reveal reveal-stagger" style="margin-top:2rem;">
             <div class="info-card">
                 <h3><i data-lucide="flag" style="width:18px;height:18px;vertical-align:-3px;margin-right:.4rem;" class="plain-icon"></i> Onagi First</h3>
                 <p>Our rallying call to prioritize Onagi community interests in every initiative, putting our people, resources, and opportunities first as we build shared prosperity.</p>

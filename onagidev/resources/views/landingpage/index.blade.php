@@ -1133,15 +1133,15 @@
     <div class="container hero-stats-wrap">
         <div class="hero-stats">
             <div class="hero-stat">
-                <div class="hero-stat-value"><span>5</span></div>
+                <div class="hero-stat-value"><span class="js-count" data-count="5">0</span></div>
                 <div class="hero-stat-label">Core Pillars</div>
             </div>
             <div class="hero-stat">
-                <div class="hero-stat-value"><span>2</span></div>
+                <div class="hero-stat-value"><span class="js-count" data-count="2">0</span></div>
                 <div class="hero-stat-label">Participation Tracks</div>
             </div>
             <div class="hero-stat">
-                <div class="hero-stat-value"><span>11</span></div>
+                <div class="hero-stat-value"><span class="js-count" data-count="11">0</span></div>
                 <div class="hero-stat-label">Sector Clusters</div>
             </div>
         </div>
@@ -1166,7 +1166,7 @@
             <p style="color:rgba(255,255,255,0.55);">Two complementary entities working in tandem, one governing, one growing.</p>
         </div>
 
-        <div class="grid-2-col reveal">
+        <div class="grid-2-col reveal reveal-stagger">
             <div class="partner-card">
                 <div style="display:flex;align-items:center;gap:.875rem;margin-bottom:1.125rem;">
                     <div class="icon-circle icon-circle-royal">
@@ -1200,7 +1200,7 @@
             <p>Two clear pathways to participate, choose the level that suits your goals and capacity.</p>
         </div>
 
-        <div class="grid-2-col reveal" style="margin-bottom:2rem;">
+        <div class="grid-2-col reveal reveal-stagger" style="margin-bottom:2rem;">
             <div class="track-card track-card-royal">
                 <span class="track-badge track-badge-royal">Track 1</span>
                 <h3>
@@ -1255,7 +1255,7 @@
             <p>The Members' Welfare Fund is a <strong>mutual solidarity mechanism, not charity</strong>. Every contributing member is both a benefactor and a potential beneficiary.</p>
         </div>
 
-        <div class="welfare-grid reveal">
+        <div class="welfare-grid reveal reveal-stagger">
             @foreach([
                 ['dove',          'icon-circle-royal',   'Bereavement Support', 'Financial assistance during the loss of a member or immediate family.'],
                 ['heart-pulse',   'icon-circle-amber',   'Serious Illness',     'Support for members facing critical medical situations.'],
@@ -1293,72 +1293,7 @@
 
 <script>
     lucide.createIcons();
-
-    // Navbar scroll effect
-    const navbar = document.getElementById('navbar');
-    const onScroll = () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 60);
-    };
-    window.addEventListener('scroll', onScroll);
-    onScroll();
-
-    // Hero carousel
-    const heroCarousel = document.getElementById('heroCarousel');
-    if (heroCarousel) {
-        const slides = heroCarousel.querySelectorAll('.hero-slide');
-        const indicators = heroCarousel.querySelectorAll('.hero-indicator');
-        const slideInterval = 6000;
-        let currentSlide = 0;
-        let slideTimer;
-
-        const showSlide = (index) => {
-            slides.forEach((slide, i) => {
-                const isActive = i === index;
-                slide.classList.toggle('active', isActive);
-                const content = slide.querySelector('.hero-content');
-                if (content) {
-                    content.classList.toggle('is-visible', isActive);
-                }
-            });
-            indicators.forEach((indicator, i) => {
-                indicator.classList.toggle('active', i === index);
-            });
-            currentSlide = index;
-        };
-
-        const nextSlide = () => {
-            showSlide((currentSlide + 1) % slides.length);
-        };
-
-        const startAutoplay = () => {
-            clearInterval(slideTimer);
-            slideTimer = setInterval(nextSlide, slideInterval);
-        };
-
-        indicators.forEach((indicator) => {
-            indicator.addEventListener('click', () => {
-                showSlide(Number(indicator.dataset.slideTo));
-                startAutoplay();
-            });
-        });
-
-        showSlide(0);
-        startAutoplay();
-    }
-
-    // Scroll Reveal Animation
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        revealElements.forEach((reveal) => {
-            const elementTop = reveal.getBoundingClientRect().top;
-            if (elementTop < windowHeight - 80) {
-                reveal.classList.add('active');
-            }
-        });
-    };
-    window.addEventListener('scroll', revealOnScroll);
-    window.addEventListener('load', revealOnScroll);
 </script>
+@include('landingpage.partials.site-animations')
 </body>
 </html>

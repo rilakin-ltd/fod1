@@ -6,7 +6,7 @@
             <p>Our approach is grounded in the issues identified at the Galamoro inaugural meeting and the remedies agreed by members.</p>
         </div>
 
-        <div class="issues-grid reveal">
+        <div class="issues-grid reveal reveal-stagger">
             @foreach([
                 ['trending-down', 'Underdevelopment', 'Set and focus on short, medium, and long-term objectives, putting Onagi community interests first.'],
                 ['user-x', 'Negative Profiling', 'Address youth behaviour, define the role of professionals in behaviour change, tame appetite for public resources, and cultivate virtuous value systems.'],
@@ -26,7 +26,7 @@
         </div>
 
         <h3 class="section-subtitle reveal" style="margin-top:3.5rem;">Economic &amp; Regional Strategy</h3>
-        <div class="strategy-grid reveal">
+        <div class="strategy-grid reveal reveal-stagger">
             <div class="strategy-card">
                 <h4>Import Substitution &amp; Export Promotion</h4>
                 <p>A dual economic approach, reducing imports into the region while producing surplus for export beyond Nyanza, to grow local cash flow and build resilient local economies.</p>

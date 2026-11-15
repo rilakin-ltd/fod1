@@ -6,7 +6,7 @@
             <p>Breakout findings from the Galamoro meeting and Lake Region Economic Blueprint agricultural opportunity maps across our four core counties.</p>
         </div>
 
-        <div class="county-grid reveal">
+        <div class="county-grid reveal reveal-stagger">
             <div class="county-card">
                 <h3><i data-lucide="map-pin" style="width:18px;height:18px;"></i> Kisumu County</h3>
                 <h4>Galamoro Breakout Priorities</h4>
