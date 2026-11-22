@@ -435,17 +435,7 @@
             border: 1px solid var(--color-border);
             box-shadow: var(--shadow-md);
             transition: transform 0.35s ease, box-shadow 0.35s ease;
-            position: relative;
-            overflow: hidden;
         }
-        .about-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 4px; height: 100%;
-        }
-        .about-card-emerald::before { background: linear-gradient(180deg, var(--color-emerald), var(--color-emerald-light)); }
-        .about-card-royal::before { background: linear-gradient(180deg, var(--color-royal), var(--color-cyan)); }
         .about-card:hover {
             transform: translateY(-6px);
             box-shadow: var(--shadow-lg);
@@ -561,9 +551,8 @@
         .transparency-note {
             background: rgba(0, 191, 255, 0.06);
             border: 1px solid rgba(0, 191, 255, 0.15);
-            border-left: 3px solid var(--color-cyan);
             padding: 1.5rem 1.75rem;
-            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            border-radius: var(--radius-md);
             margin-top: 2.5rem;
         }
         .transparency-note p { color: rgba(255, 255, 255, 0.55); font-size: 0.925rem; line-height: 1.7; }
@@ -577,17 +566,7 @@
             border: 1px solid var(--color-border);
             box-shadow: var(--shadow-md);
             transition: all 0.35s ease;
-            position: relative;
-            overflow: hidden;
         }
-        .track-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 4px;
-        }
-        .track-card-royal::before  { background: linear-gradient(90deg, var(--color-royal), var(--color-cyan)); }
-        .track-card-emerald::before { background: linear-gradient(90deg, var(--color-emerald), var(--color-emerald-light)); }
         .track-card:hover {
             transform: translateY(-6px);
             box-shadow: var(--shadow-lg);
@@ -736,7 +715,6 @@
             border-radius: var(--radius-lg);
             padding: 1.75rem;
             border: 1px solid var(--color-border);
-            border-top: 3px solid var(--color-cyan);
             box-shadow: var(--shadow-sm);
         }
         .strategy-card h4 {
@@ -799,9 +777,8 @@
         .highlight-box {
             background: rgba(0, 191, 255, 0.06);
             border: 1px solid rgba(0, 191, 255, 0.15);
-            border-left: 3px solid var(--color-cyan);
             padding: 1.5rem 1.75rem;
-            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            border-radius: var(--radius-md);
             margin-top: 2rem;
         }
         .highlight-box p {
@@ -880,20 +857,7 @@
             border: 1px solid var(--color-border);
             transition: all 0.35s ease;
             box-shadow: var(--shadow-sm);
-            position: relative;
-            overflow: hidden;
         }
-        .welfare-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--color-cyan), var(--color-emerald));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.35s ease;
-        }
-        .welfare-card:hover::before { transform: scaleX(1); }
         .welfare-card:hover {
             transform: translateY(-8px);
             box-shadow: var(--shadow-lg);
