@@ -23,20 +23,25 @@
             <a href="{{ url('/#counties') }}">Counties</a>
             <a href="{{ url('/#welfare') }}">Welfare</a>
             <a href="{{ $marketplaceHref }}" class="navbar-marketplace-link">Marketplace</a>
+            <a href="{{ route('marketplace.login') }}" class="navbar-sign-in-link">Sign in</a>
+            <span class="navbar-theme-in-links">@include('partials.theme-toggle')</span>
         </div>
 
-        <button
-            type="button"
-            class="navbar-toggle"
-            id="navbarToggle"
-            aria-label="Open menu"
-            aria-expanded="false"
-            aria-controls="mobileMenu"
-        >
-            <span class="navbar-toggle-bar"></span>
-            <span class="navbar-toggle-bar"></span>
-            <span class="navbar-toggle-bar"></span>
-        </button>
+        <div class="navbar-end">
+            <span class="navbar-theme-mobile">@include('partials.theme-toggle')</span>
+            <button
+                type="button"
+                class="navbar-toggle"
+                id="navbarToggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="mobileMenu"
+            >
+                <span class="navbar-toggle-bar"></span>
+                <span class="navbar-toggle-bar"></span>
+                <span class="navbar-toggle-bar"></span>
+            </button>
+        </div>
     </div>
 </nav>
 
@@ -59,11 +64,41 @@
             <a href="{{ url('/#counties') }}">Counties</a>
             <a href="{{ url('/#welfare') }}">Welfare</a>
             <a href="{{ $marketplaceHref }}">Marketplace</a>
+            <a href="{{ route('marketplace.login') }}">Sign in</a>
         </nav>
+        <div class="mobile-menu-theme">
+            @include('partials.theme-toggle')
+        </div>
     </div>
 </div>
 
 <style>
+    .navbar-end {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    .navbar-theme-mobile { display: inline-flex; }
+    .navbar-theme-in-links { display: none; align-items: center; }
+    @media (min-width: 901px) {
+        .navbar-theme-mobile { display: none; }
+        .navbar-theme-in-links { display: inline-flex; }
+    }
+    .navbar-sign-in-link {
+        font-weight: 600;
+    }
+    .mobile-menu-theme {
+        display: flex;
+        justify-content: center;
+        padding-top: 0.75rem;
+        margin-top: 0.75rem;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme='dark'] .mobile-menu-theme {
+        border-top-color: var(--color-border);
+    }
     .navbar-toggle {
         display: none;
         flex-direction: column;

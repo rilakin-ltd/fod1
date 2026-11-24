@@ -5,6 +5,7 @@
     $canonical = $canonicalUrl ?? url()->current();
 @endphp
 <meta charset="UTF-8">
+@include('partials.theme-init')
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
@@ -17,3 +18,4 @@
 @include('partials.brand-font')
 <meta name="theme-color" content="#1B4332">
 @include('marketplace.partials.styles')
+@include('partials.theme-styles')

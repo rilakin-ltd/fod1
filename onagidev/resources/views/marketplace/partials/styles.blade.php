@@ -679,7 +679,7 @@
         position: relative;
         display: flex;
         align-items: center;
-        background: #eef2f0;
+        background: var(--mp-input-bg, #eef2f0);
         border-radius: 10px;
         margin-bottom: 0.75rem;
         border: 1px solid transparent;

@@ -2,6 +2,7 @@
 <html lang="en-KE">
 <head>
     <meta charset="utf-8">
+    @include('partials.theme-init')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('landingpage.partials.seo-head', ['seoPage' => $seoPage ?? 'home'])
     @include('partials.brand-font')
@@ -991,6 +992,7 @@
         }
     </style>
     @include('landingpage.partials.responsive')
+    @include('partials.theme-styles')
 </head>
 <body>
 
@@ -1226,5 +1228,6 @@
     lucide.createIcons();
 </script>
 @include('landingpage.partials.site-animations')
+@include('partials.theme-script')
 </body>
 </html>

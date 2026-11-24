@@ -20,6 +20,7 @@
         }
     </script>
     @include('marketplace.partials.password-toggle-script')
+    @include('partials.theme-script')
     @stack('scripts')
 </body>
 </html>
