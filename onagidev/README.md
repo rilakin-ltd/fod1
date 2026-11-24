@@ -94,6 +94,14 @@ Run once for uploads:
 php artisan storage:link
 ```
 
+### Phase 3 (communication)
+
+- Product-linked enquiries: one conversation per buyer + listing
+- Inbox for buyers and sellers (`/inbox`, thread replies, archive)
+- Unread counts in header and mobile nav
+- Saved/favourite listings (`/saved`)
+- Logged-in buyers see seller phone when the seller allows public phone display; WhatsApp when configured
+
 ## Security Vulnerabilities
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.

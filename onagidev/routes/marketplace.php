@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Marketplace\AccountController;
+use App\Http\Controllers\Marketplace\EnquiryController;
+use App\Http\Controllers\Marketplace\FavouriteController;
+use App\Http\Controllers\Marketplace\InboxController;
 use App\Http\Controllers\Marketplace\Admin\ListingModerationController;
 use App\Http\Controllers\Marketplace\Auth\LoginController;
 use App\Http\Controllers\Marketplace\Auth\RegisterController;
@@ -40,6 +43,16 @@ Route::name('marketplace.')->group(function () {
         Route::get('/seller/onboarding', [SellerOnboardingController::class, 'create'])->name('seller.onboarding');
         Route::post('/seller/onboarding', [SellerOnboardingController::class, 'store'])->name('seller.onboarding.store');
         Route::get('/sell', SellController::class)->name('sell');
+
+        Route::get('/saved', [FavouriteController::class, 'index'])->name('saved.index');
+        Route::post('/favourites/{listing}', [FavouriteController::class, 'toggle'])->name('favourites.toggle');
+
+        Route::get('/inbox', [InboxController::class, 'index'])->name('inbox.index');
+        Route::get('/inbox/{conversation}', [InboxController::class, 'show'])->name('inbox.show');
+        Route::post('/inbox/{conversation}/messages', [InboxController::class, 'storeMessage'])->name('inbox.messages.store');
+        Route::post('/inbox/{conversation}/archive', [InboxController::class, 'archive'])->name('inbox.archive');
+
+        Route::post('/products/{slug}/enquiry', [EnquiryController::class, 'store'])->name('products.enquiry');
 
         Route::middleware('seller.active')->prefix('seller')->name('seller.')->group(function () {
             Route::get('/listings', [SellerListingController::class, 'index'])->name('listings.index');

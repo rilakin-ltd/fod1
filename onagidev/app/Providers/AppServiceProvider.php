@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Models\Listing;
 use App\Policies\ListingPolicy;
+use App\Support\Marketplace\InboxStats;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,5 +25,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(Listing::class, ListingPolicy::class);
+
+        View::composer(['marketplace.partials.header', 'marketplace.partials.mobile-nav'], function ($view) {
+            $user = auth()->user();
+            $view->with('inboxUnreadCount', $user ? InboxStats::unreadCount($user) : 0);
+        });
     }
 }

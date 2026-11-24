@@ -91,6 +91,25 @@ class Listing extends Model
         return $this->hasMany(ListingImage::class)->orderBy('sort_order');
     }
 
+    public function conversations(): HasMany
+    {
+        return $this->hasMany(Conversation::class);
+    }
+
+    public function favourites(): HasMany
+    {
+        return $this->hasMany(ListingFavourite::class);
+    }
+
+    public function isFavouritedBy(?User $user): bool
+    {
+        if (! $user) {
+            return false;
+        }
+
+        return $this->favourites()->where('user_id', $user->id)->exists();
+    }
+
     public function coverImage(): ?ListingImage
     {
         return $this->images->firstWhere('is_cover', true) ?? $this->images->first();

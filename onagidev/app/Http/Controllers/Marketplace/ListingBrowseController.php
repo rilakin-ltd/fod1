@@ -61,7 +61,7 @@ class ListingBrowseController extends Controller
     public function show(string $slug): View
     {
         $listing = Listing::query()
-            ->with(['category', 'county', 'sellerProfile.county', 'images'])
+            ->with(['category', 'county', 'sellerProfile.county', 'sellerProfile.user', 'images'])
             ->where('slug', $slug)
             ->publicCatalog()
             ->first();
@@ -72,8 +72,18 @@ class ListingBrowseController extends Controller
 
         $listing->increment('views_count');
 
+        $user = auth()->user();
+        $listing->loadMissing('sellerProfile.user');
+        $isOwner = $user && $listing->sellerProfile?->user_id === $user->id;
+        $sellerPhone = ($user && $listing->sellerProfile?->show_public_phone)
+            ? $listing->sellerProfile->user?->phone
+            : null;
+
         return view('marketplace.browse.product-show', [
             'listing' => $listing,
+            'isOwner' => $isOwner,
+            'isFavourited' => $listing->isFavouritedBy($user),
+            'sellerPhone' => $sellerPhone,
         ]);
     }
 

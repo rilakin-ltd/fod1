@@ -21,6 +21,10 @@
 
         <div class="mp-header-actions">
             @auth
+                <a href="{{ route('marketplace.saved.index') }}" class="mp-btn mp-btn-outline">Saved</a>
+                <a href="{{ route('marketplace.inbox.index') }}" class="mp-btn mp-btn-outline">
+                    Inbox@if (!empty($inboxUnreadCount) && $inboxUnreadCount > 0) ({{ $inboxUnreadCount }})@endif
+                </a>
                 <a href="{{ route('marketplace.account') }}" class="mp-btn mp-btn-outline">Account</a>
             @else
                 <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Sign in</a>

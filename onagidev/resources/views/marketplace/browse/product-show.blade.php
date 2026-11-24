@@ -13,6 +13,10 @@
                 {{ $listing->title }}
             </p>
 
+            @if (session('status'))
+                <div class="mp-alert mp-alert-success">{{ session('status') }}</div>
+            @endif
+
             <div class="mp-detail">
                 <div>
                     @if ($listing->images->isNotEmpty())
@@ -44,17 +48,54 @@
                         <a href="{{ route('marketplace.shops.show', $listing->sellerProfile->slug) }}">{{ $listing->sellerProfile->display_name }}</a>
                     </p>
                     <p style="font-size:0.875rem;color:var(--mp-muted);margin-bottom:1.25rem;">{{ $listing->sellerProfile->seller_type->label() }}</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                        <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-primary">Send enquiry</a>
-                        @if ($listing->sellerProfile->show_public_phone && auth()->user()?->id)
-                            <span class="mp-btn mp-btn-outline">Phone on file</span>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;">
+                        @auth
+                            @unless ($isOwner)
+                                <form method="post" action="{{ route('marketplace.favourites.toggle', $listing) }}">
+                                    @csrf
+                                    <button type="submit" class="mp-btn mp-btn-outline">
+                                        {{ $isFavourited ? 'Saved' : 'Save product' }}
+                                    </button>
+                                </form>
+                            @endunless
                         @else
-                            <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Show phone</a>
-                        @endif
+                            <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Save product</a>
+                        @endauth
+
                         @if ($listing->sellerProfile->whatsapp)
                             <a href="https://wa.me/{{ preg_replace('/\D+/', '', $listing->sellerProfile->whatsapp) }}" class="mp-btn mp-btn-outline" target="_blank" rel="noopener">WhatsApp</a>
                         @endif
+
+                        @auth
+                            @if ($sellerPhone)
+                                <a href="tel:{{ $sellerPhone }}" class="mp-btn mp-btn-outline">{{ $sellerPhone }}</a>
+                            @endif
+                        @else
+                            <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Sign in to show phone</a>
+                        @endauth
                     </div>
+
+                    @auth
+                        @if ($isOwner)
+                            <p style="color:var(--mp-muted);font-size:0.9rem;">This is your listing.</p>
+                        @else
+                            <form method="post" action="{{ route('marketplace.products.enquiry', $listing->slug) }}" class="mp-form-card">
+                                @csrf
+                                <h2 style="font-size:1rem;font-weight:800;margin-bottom:0.75rem;color:var(--mp-midnight);">Send enquiry</h2>
+                                <div class="mp-field">
+                                    <label for="body">Message to seller</label>
+                                    <textarea id="body" name="body" class="mp-input" rows="4" required placeholder="Is this item still available?">{{ old('body') }}</textarea>
+                                    @error('body')<p class="mp-field-error">{{ $message }}</p>@enderror
+                                    @error('message')<p class="mp-field-error">{{ $message }}</p>@enderror
+                                </div>
+                                <button type="submit" class="mp-btn mp-btn-primary">Send enquiry</button>
+                            </form>
+                        @endif
+                    @else
+                        <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-primary">Sign in to send enquiry</a>
+                    @endauth
+
                     <div class="mp-safety">
                         Verify the seller and inspect the product before making payment. Transactions are arranged directly between buyers and sellers.
                     </div>

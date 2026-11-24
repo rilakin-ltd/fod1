@@ -441,6 +441,39 @@
         color: #166534;
     }
 
+    .mp-inbox-list { display: grid; gap: 0.5rem; }
+    .mp-inbox-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.1rem;
+        background: var(--mp-white);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius-lg);
+        text-decoration: none;
+        color: inherit;
+    }
+    .mp-inbox-row:hover { text-decoration: none; border-color: rgba(0,168,89,0.35); }
+    .mp-thread { display: grid; gap: 0.65rem; margin: 1rem 0; }
+    .mp-thread-bubble {
+        max-width: 88%;
+        padding: 0.85rem 1rem;
+        border-radius: var(--mp-radius-lg);
+        border: 1px solid var(--mp-border);
+        background: var(--mp-white);
+    }
+    .mp-thread-bubble.is-mine {
+        margin-left: auto;
+        background: #ecfdf5;
+        border-color: #bbf7d0;
+    }
+    .mp-thread-meta {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--mp-muted);
+        margin-top: 0.45rem;
+    }
+
     .mp-filter-bar {
         display: grid;
         gap: 0.5rem;
