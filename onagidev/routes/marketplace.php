@@ -5,6 +5,7 @@ use App\Http\Controllers\Marketplace\EnquiryController;
 use App\Http\Controllers\Marketplace\FavouriteController;
 use App\Http\Controllers\Marketplace\InboxController;
 use App\Http\Controllers\Marketplace\Admin\ListingModerationController;
+use App\Http\Controllers\Marketplace\Auth\GoogleAuthController;
 use App\Http\Controllers\Marketplace\Auth\LoginController;
 use App\Http\Controllers\Marketplace\Auth\RegisterController;
 use App\Http\Controllers\Marketplace\HomeController;
@@ -35,6 +36,8 @@ Route::name('marketplace.')->group(function () {
         Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
         Route::get('/login', [LoginController::class, 'create'])->name('login');
         Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+        Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
+        Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
     });
 
     Route::middleware('auth')->group(function () {

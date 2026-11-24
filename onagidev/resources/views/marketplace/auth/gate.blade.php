@@ -62,6 +62,8 @@
                         <button type="submit" class="mp-btn mp-btn-primary mp-btn-block mp-btn-pill">Sign in</button>
                     </form>
 
+                    @include('marketplace.partials.auth-google', ['label' => 'Sign in with Google'])
+
                     <p class="mp-auth-switch mp-auth-switch--mobile">
                         No account?
                         <button type="button" class="mp-auth-link-btn" data-auth-switch="register">Sign up</button>
@@ -141,6 +143,8 @@
 
                         <button type="submit" class="mp-btn mp-btn-primary mp-btn-block mp-btn-pill">Sign up</button>
                     </form>
+
+                    @include('marketplace.partials.auth-google', ['label' => 'Sign up with Google'])
 
                     <p class="mp-auth-switch mp-auth-switch--mobile">
                         Have an account?
