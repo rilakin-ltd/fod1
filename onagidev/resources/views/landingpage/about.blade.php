@@ -4,29 +4,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('landingpage.partials.seo-head', ['seoPage' => $seoPage ?? 'about'])
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    @include('partials.brand-font')
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
     <style>
         :root {
-            --color-midnight: #0f172a;
-            --color-emerald: #00a859;
-            --color-emerald-light: #34d399;
-            --color-royal: #2d5aa0;
-            --color-cyan: #00bfff;
-            --color-amber: #f59e0b;
-            --color-cloud: #f8fafc;
+            --color-midnight: #081C15;
+            --color-midnight-soft: #0B3D2E;
+            --color-emerald: #1B4332;
+            --color-emerald-light: #2D6A4F;
+            --color-royal: #1B4332;
+            --color-cyan: #2D6A4F;
+            --color-amber: #1B4332;
+            --color-cloud: #ffffff;
             --color-white: #ffffff;
-            --color-text: #334155;
-            --color-text-muted: #64748b;
-            --color-border: rgba(15, 23, 42, 0.08);
-            --color-border-light: rgba(255, 255, 255, 0.1);
-            --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-            --font-body: 'Inter', system-ui, sans-serif;
+            --color-text: #1B4332;
+            --color-text-muted: #4a6358;
+            --color-border: rgba(27, 67, 50, 0.14);
+            --color-border-light: rgba(255, 255, 255, 0.12);
+            --font-display: 'Merriweather', Georgia, serif;
+            --font-body: 'Merriweather', Georgia, serif;
             --radius-sm: 8px;
             --radius-md: 14px;
             --radius-lg: 20px;
@@ -122,7 +121,7 @@
             border-radius: var(--radius-sm);
             font-weight: 600 !important;
         }
-        .navbar-cta:hover { background: #0099cc; }
+        .navbar-cta:hover { background: var(--color-emerald-light); }
 
         /* Page hero */
         .page-hero {
@@ -150,7 +149,7 @@
 
         /* Sections */
         .section { padding: 6rem 0; }
-        .section-alt { background: #f1f5f9; }
+        .section-alt { background: #f7f9f8; }
         .section-dark {
             background: var(--color-midnight);
             position: relative;
@@ -169,13 +168,13 @@
             margin-bottom: 0.875rem;
             padding: 0.375rem 0.875rem;
             border-radius: var(--radius-sm);
-            background: rgba(0, 168, 89, 0.08);
-            border: 1px solid rgba(0, 168, 89, 0.15);
+            background: rgba(27, 67, 50, 0.08);
+            border: 1px solid rgba(27, 67, 50, 0.15);
         }
         .section-label-light {
-            color: var(--color-cyan);
-            background: rgba(0, 191, 255, 0.1);
-            border-color: rgba(0, 191, 255, 0.2);
+            color: var(--color-white);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.18);
         }
         .section-label::before {
             content: '';

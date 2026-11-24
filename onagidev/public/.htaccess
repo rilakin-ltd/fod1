@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # XAMPP subdirectory install (adjust if your public path differs)
+    RewriteBase /fod1/onagidev/public/
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

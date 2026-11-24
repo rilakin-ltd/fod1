@@ -222,7 +222,7 @@
         }
         .navbar-brand::after {
             content: "FOD";
-            font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+            font-family: var(--font-display, 'Merriweather', Georgia, serif);
             font-weight: 700;
         }
 

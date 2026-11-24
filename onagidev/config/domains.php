@@ -14,7 +14,8 @@ return [
     |
     */
 
-    'routing_enabled' => env('DOMAIN_ROUTING', true),
+    // Default off in local/testing so XAMPP can use /marketplace without vhosts.
+    'routing_enabled' => env('DOMAIN_ROUTING', env('APP_ENV') === 'production'),
 
     'landing' => env('LANDING_DOMAIN', 'www.onagidev.net'),
 

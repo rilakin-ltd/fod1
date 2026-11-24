@@ -6,7 +6,7 @@ return [
     'site_name_short' => 'FOD',
     'site_url' => env('LANDING_URL', 'https://www.onagidev.net'),
     'locale' => 'en_KE',
-    'theme_color' => '#0f172a',
+    'theme_color' => '#1B4332',
     'default_image' => 'landingpage/imgs/brian-kungu-rmvuk5sWP7c-unsplash.jpg',
 
     'organization' => [

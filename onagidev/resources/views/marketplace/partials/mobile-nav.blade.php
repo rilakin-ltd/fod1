@@ -16,7 +16,10 @@
     </a>
     <a href="{{ auth()->check() ? route('marketplace.inbox.index') : route('marketplace.login') }}" class="{{ str_contains($routeName, 'inbox') ? 'is-active' : '' }}">
         <i data-lucide="inbox" style="width:20px;height:20px;"></i>
-        Inbox@if (auth()->check() && !empty($inboxUnreadCount) && $inboxUnreadCount > 0)·{{ $inboxUnreadCount }}@endif
+        Inbox
+        @if (auth()->check() && !empty($inboxUnreadCount) && $inboxUnreadCount > 0)
+            ·{{ $inboxUnreadCount }}
+        @endif
     </a>
     <a href="{{ auth()->check() ? route('marketplace.account') : route('marketplace.login') }}" class="{{ str_contains($routeName, 'account') ? 'is-active' : '' }}">
         <i data-lucide="user" style="width:20px;height:20px;"></i>
