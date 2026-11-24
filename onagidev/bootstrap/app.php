@@ -3,10 +3,27 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
+        using: function () {
+            if (config('domains.routing_enabled')) {
+                Route::middleware('web')
+                    ->domain(config('domains.landing'))
+                    ->group(base_path('routes/landing.php'));
+
+                Route::middleware('web')
+                    ->domain(config('domains.marketplace'))
+                    ->group(base_path('routes/marketplace.php'));
+            } else {
+                Route::middleware('web')->group(base_path('routes/landing.php'));
+
+                Route::middleware('web')
+                    ->prefix(trim(config('domains.marketplace_path_prefix', 'marketplace'), '/'))
+                    ->group(base_path('routes/marketplace.php'));
+            }
+        },
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )

@@ -1,3 +1,8 @@
+@php
+    $marketplaceHref = config('domains.routing_enabled')
+        ? rtrim(config('domains.marketplace_url'), '/')
+        : url(trim(config('domains.marketplace_path_prefix', 'marketplace'), '/'));
+@endphp
 <nav class="navbar{{ !empty($navbarScrolled) ? ' scrolled' : '' }}" id="navbar" aria-label="Main navigation" role="navigation">
     <div class="navbar-inner">
         <a href="{{ url('/') }}" class="navbar-brand">
@@ -17,6 +22,7 @@
             <a href="{{ url('/#sectors') }}">Sectors</a>
             <a href="{{ url('/#counties') }}">Counties</a>
             <a href="{{ url('/#welfare') }}">Welfare</a>
+            <a href="{{ $marketplaceHref }}" class="navbar-marketplace-link">Marketplace</a>
         </div>
 
         <button
@@ -52,6 +58,7 @@
             <a href="{{ url('/#sectors') }}">Sectors</a>
             <a href="{{ url('/#counties') }}">Counties</a>
             <a href="{{ url('/#welfare') }}">Welfare</a>
+            <a href="{{ $marketplaceHref }}">Marketplace</a>
         </nav>
     </div>
 </div>

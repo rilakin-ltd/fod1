@@ -4,7 +4,7 @@ return [
 
     'site_name' => 'Forum for Onagi Development',
     'site_name_short' => 'FOD',
-    'site_url' => 'https://www.onagidev.net',
+    'site_url' => env('LANDING_URL', 'https://www.onagidev.net'),
     'locale' => 'en_KE',
     'theme_color' => '#0f172a',
     'default_image' => 'landingpage/imgs/brian-kungu-rmvuk5sWP7c-unsplash.jpg',

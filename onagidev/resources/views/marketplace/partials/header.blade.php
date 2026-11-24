@@ -1,0 +1,30 @@
+<header class="mp-header">
+    <div class="mp-container mp-header-inner">
+        <a href="{{ route('marketplace.home') }}" class="mp-brand">
+            <strong>{{ config('marketplace.short_name') }}</strong>
+            <span>{{ config('marketplace.organization.parent_short') }} Marketplace</span>
+        </a>
+
+        <div class="mp-header-search">
+            <form action="{{ route('marketplace.products.index') }}" method="get" role="search">
+                <input
+                    type="search"
+                    name="q"
+                    class="mp-input"
+                    placeholder="What are you looking for?"
+                    value="{{ request('q') }}"
+                    aria-label="Search products"
+                >
+                <button type="submit" class="mp-btn mp-btn-primary">Search</button>
+            </form>
+        </div>
+
+        <div class="mp-header-actions">
+            <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Sign in</a>
+            <a href="{{ route('marketplace.sell') }}" class="mp-btn mp-btn-primary">
+                <i data-lucide="plus" style="width:16px;height:16px;"></i>
+                Post product
+            </a>
+        </div>
+    </div>
+</header>

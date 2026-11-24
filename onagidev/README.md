@@ -50,6 +50,24 @@ Thank you for considering contributing to the Laravel framework! The contributio
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
+## FOD landing vs FODM marketplace
+
+This app serves two surfaces from one Laravel codebase:
+
+| Surface | Production domain | Views | Routes |
+|--------|-------------------|-------|--------|
+| FOD landing | `www.onagidev.net` | `resources/views/landingpage/` | `routes/landing.php` |
+| FODM marketplace | `onagidev.net` | `resources/views/marketplace/` | `routes/marketplace.php` |
+
+Configure in `.env` (see `.env.example`):
+
+- **Production:** `DOMAIN_ROUTING=true`, `LANDING_DOMAIN`, `MARKETPLACE_DOMAIN`, `LANDING_URL`, `MARKETPLACE_URL`
+- **Local (single host / XAMPP):** `DOMAIN_ROUTING=false` — landing at `/`, marketplace at `/marketplace`
+
+Marketplace config: `config/marketplace.php`. Domain URLs: `config/domains.php`.
+
+Controllers live under `app/Http/Controllers/Marketplace/`. Sample listings use `App\Services\Marketplace\DemoCatalog` until Phase 2 database work.
+
 ## Security Vulnerabilities
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
