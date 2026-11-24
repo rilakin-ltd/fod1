@@ -1,10 +1,25 @@
 <style>
-    /* Base: prevent horizontal scroll */
+    /* Base: prevent horizontal scroll; sticky footer */
     html {
         overflow-x: clip;
+        height: 100%;
+        background: var(--color-cloud, #ffffff);
     }
     body {
         overflow-x: clip;
+        min-height: 100%;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: var(--color-cloud, #ffffff);
+    }
+    #main-content {
+        flex: 1 0 auto;
+        background: var(--color-cloud, #ffffff);
+    }
+    .footer {
+        flex-shrink: 0;
+        margin-top: auto;
     }
     img {
         max-width: 100%;

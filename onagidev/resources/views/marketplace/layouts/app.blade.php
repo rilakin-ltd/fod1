@@ -19,6 +19,7 @@
             lucide.createIcons();
         }
     </script>
+    @include('marketplace.partials.password-toggle-script')
     @stack('scripts')
 </body>
 </html>

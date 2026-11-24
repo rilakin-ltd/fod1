@@ -387,7 +387,7 @@
         /* ── Sections ── */
         .section { padding: 6.5rem 0; }
         .section-alt {
-            background: #f7f9f8;
+            background: var(--color-cloud);
         }
         .section-dark {
             background: var(--color-midnight);
@@ -571,7 +571,7 @@
         .track-list li i { color: var(--color-text-muted); flex-shrink: 0; }
 
         .disclaimer {
-            background: #f7f9f8;
+            background: var(--color-cloud);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
             padding: 1.25rem 1.5rem;

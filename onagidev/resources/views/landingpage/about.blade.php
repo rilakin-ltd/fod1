@@ -149,7 +149,7 @@
 
         /* Sections */
         .section { padding: 6rem 0; }
-        .section-alt { background: #f7f9f8; }
+        .section-alt { background: var(--color-cloud); }
         .section-dark {
             background: var(--color-midnight);
             position: relative;
