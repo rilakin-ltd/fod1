@@ -14,7 +14,7 @@
                 {{ $category['name'] }}
             </p>
 
-            @if (count($listings) === 0)
+            @if ($listings->isEmpty())
                 <div class="mp-empty">No published listings in this category yet.</div>
             @else
                 <div class="mp-listings">
@@ -22,6 +22,7 @@
                         @include('marketplace.partials.listing-card', ['listing' => $listing])
                     @endforeach
                 </div>
+                <div style="margin-top:1.5rem;">{{ $listings->links() }}</div>
             @endif
         </div>
     </section>

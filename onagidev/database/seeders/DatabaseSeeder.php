@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             MarketplaceCategorySeeder::class,
             MarketplaceSettingsSeeder::class,
             MarketplaceAdminSeeder::class,
+            DemoListingSeeder::class,
         ]);
     }
 }

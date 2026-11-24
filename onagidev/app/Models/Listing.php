@@ -1,0 +1,141 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\ListingCondition;
+use App\Enums\ListingModerationStatus;
+use App\Enums\ListingStatus;
+use App\Enums\PriceType;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class Listing extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = [
+        'seller_profile_id',
+        'category_id',
+        'county_id',
+        'town',
+        'title',
+        'slug',
+        'description',
+        'price',
+        'price_type',
+        'condition',
+        'status',
+        'moderation_status',
+        'rejection_reason',
+        'views_count',
+        'published_at',
+        'expires_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'price' => 'decimal:2',
+            'price_type' => PriceType::class,
+            'condition' => ListingCondition::class,
+            'status' => ListingStatus::class,
+            'moderation_status' => ListingModerationStatus::class,
+            'published_at' => 'datetime',
+            'expires_at' => 'datetime',
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Listing $listing) {
+            if (empty($listing->slug)) {
+                $listing->slug = static::uniqueSlug(Str::slug($listing->title));
+            }
+        });
+    }
+
+    public static function uniqueSlug(string $base): string
+    {
+        $slug = $base ?: 'listing';
+        $i = 1;
+        while (static::withTrashed()->where('slug', $slug)->exists()) {
+            $slug = $base . '-' . $i;
+            $i++;
+        }
+
+        return $slug;
+    }
+
+    public function sellerProfile(): BelongsTo
+    {
+        return $this->belongsTo(SellerProfile::class);
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function county(): BelongsTo
+    {
+        return $this->belongsTo(County::class);
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ListingImage::class)->orderBy('sort_order');
+    }
+
+    public function coverImage(): ?ListingImage
+    {
+        return $this->images->firstWhere('is_cover', true) ?? $this->images->first();
+    }
+
+    public function coverUrl(): ?string
+    {
+        $cover = $this->coverImage();
+
+        return $cover ? Storage::disk('public')->url($cover->path) : null;
+    }
+
+    public function formattedPrice(): string
+    {
+        $symbol = config('marketplace.currency_symbol', 'KSh');
+
+        return match ($this->price_type) {
+            PriceType::Contact => 'Contact for price',
+            PriceType::Negotiable => $this->price !== null
+                ? $symbol . ' ' . number_format((float) $this->price) . ' · Negotiable'
+                : 'Negotiable',
+            default => $this->price !== null
+                ? $symbol . ' ' . number_format((float) $this->price)
+                : $symbol . ' —',
+        };
+    }
+
+    /**
+     * @param  Builder<Listing>  $query
+     */
+    public function scopePublicCatalog(Builder $query): Builder
+    {
+        return $query
+            ->where('status', ListingStatus::Published)
+            ->where('moderation_status', ListingModerationStatus::Approved)
+            ->where(function (Builder $q) {
+                $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
+            });
+    }
+
+    /**
+     * @param  Builder<Listing>  $query
+     */
+    public function scopeRecentPublic(Builder $query): Builder
+    {
+        return $query->publicCatalog()->latest('published_at');
+    }
+}

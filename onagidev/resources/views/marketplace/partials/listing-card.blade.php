@@ -1,25 +1,21 @@
 @php
-    $symbol = config('marketplace.currency_symbol');
-    $priceLabel = match ($listing['price_type'] ?? 'fixed') {
-        'negotiable' => 'Negotiable',
-        'contact' => 'Contact for price',
-        default => $symbol . ' ' . number_format($listing['price']),
-    };
+    /** @var \App\Models\Listing $listing */
+    $cover = $listing->coverUrl();
 @endphp
 <article class="mp-listing-card">
-    <a href="{{ route('marketplace.products.show', $listing['slug']) }}" class="mp-listing-card-link">
+    <a href="{{ route('marketplace.products.show', $listing->slug) }}" class="mp-listing-card-link">
         <div class="mp-listing-card-media">
-            @if (!empty($listing['image']))
-                <img src="{{ $listing['image'] }}" alt="">
+            @if ($cover)
+                <img src="{{ $cover }}" alt="">
             @else
                 <span>No image</span>
             @endif
         </div>
         <div class="mp-listing-card-body">
-            <h3>{{ $listing['title'] }}</h3>
-            <p class="mp-listing-card-price">{{ $priceLabel }}</p>
-            <p class="mp-listing-card-meta">{{ $listing['county'] }} · {{ ucfirst($listing['condition']) }}</p>
-            <p class="mp-listing-card-seller">{{ $listing['shop_name'] }}</p>
+            <h3>{{ $listing->title }}</h3>
+            <p class="mp-listing-card-price">{{ $listing->formattedPrice() }}</p>
+            <p class="mp-listing-card-meta">{{ $listing->county?->name }} · {{ $listing->condition->label() }}</p>
+            <p class="mp-listing-card-seller">{{ $listing->sellerProfile?->display_name }}</p>
         </div>
     </a>
 </article>

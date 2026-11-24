@@ -66,7 +66,7 @@ Configure in `.env` (see `.env.example`):
 
 Marketplace config: `config/marketplace.php`. Domain URLs: `config/domains.php`.
 
-Controllers live under `app/Http/Controllers/Marketplace/`. Sample listings use `App\Services\Marketplace\DemoCatalog` until Phase 2 database work.
+Controllers live under `app/Http/Controllers/Marketplace/`.
 
 ### Phase 1 (foundation)
 
@@ -80,6 +80,19 @@ php artisan db:seed
 This seeds all 47 Kenyan counties, marketplace categories, platform settings, and an admin user (`admin@onagidev.net` / `password` — change in production).
 
 Marketplace auth: register, login, account, and seller onboarding (`/seller/onboarding`) with real `seller_profiles` and public shop URLs at `/shops/{slug}`.
+
+### Phase 2 (listings)
+
+- `listings` + `listing_images` tables, public catalog, search/filters on `/products`
+- Seller listing CRUD: `/seller/listings` (draft, submit, images, mark sold)
+- Admin moderation: `/admin/listings/pending` (admin account only)
+- Demo data: `seller@onagidev.net` / `password` with sample published listings
+
+Run once for uploads:
+
+```bash
+php artisan storage:link
+```
 
 ## Security Vulnerabilities
 

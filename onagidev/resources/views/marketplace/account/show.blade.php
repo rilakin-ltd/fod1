@@ -40,6 +40,12 @@
                 </div>
             @endif
 
+            @if ($user->isAdmin())
+                <p style="margin-top:1rem;">
+                    <a href="{{ route('marketplace.admin.listings.pending') }}">Moderate pending listings</a>
+                </p>
+            @endif
+
             <form method="post" action="{{ route('marketplace.logout') }}" style="margin-top:1.5rem;">
                 @csrf
                 <button type="submit" class="mp-btn mp-btn-outline">Sign out</button>

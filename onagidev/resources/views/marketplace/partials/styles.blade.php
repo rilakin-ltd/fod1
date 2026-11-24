@@ -440,4 +440,16 @@
         border: 1px solid #bbf7d0;
         color: #166534;
     }
+
+    .mp-filter-bar {
+        display: grid;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    @media (min-width: 768px) {
+        .mp-filter-bar {
+            grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+            align-items: center;
+        }
+    }
 </style>

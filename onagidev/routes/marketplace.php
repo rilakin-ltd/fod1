@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\Marketplace\AccountController;
+use App\Http\Controllers\Marketplace\Admin\ListingModerationController;
 use App\Http\Controllers\Marketplace\Auth\LoginController;
 use App\Http\Controllers\Marketplace\Auth\RegisterController;
 use App\Http\Controllers\Marketplace\HomeController;
 use App\Http\Controllers\Marketplace\ListingBrowseController;
 use App\Http\Controllers\Marketplace\PageController;
 use App\Http\Controllers\Marketplace\SellController;
+use App\Http\Controllers\Marketplace\Seller\ListingController as SellerListingController;
 use App\Http\Controllers\Marketplace\SellerOnboardingController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,5 +40,23 @@ Route::name('marketplace.')->group(function () {
         Route::get('/seller/onboarding', [SellerOnboardingController::class, 'create'])->name('seller.onboarding');
         Route::post('/seller/onboarding', [SellerOnboardingController::class, 'store'])->name('seller.onboarding.store');
         Route::get('/sell', SellController::class)->name('sell');
+
+        Route::middleware('seller.active')->prefix('seller')->name('seller.')->group(function () {
+            Route::get('/listings', [SellerListingController::class, 'index'])->name('listings.index');
+            Route::get('/listings/create', [SellerListingController::class, 'create'])->name('listings.create');
+            Route::post('/listings', [SellerListingController::class, 'store'])->name('listings.store');
+            Route::get('/listings/{listing}/edit', [SellerListingController::class, 'edit'])->name('listings.edit');
+            Route::put('/listings/{listing}', [SellerListingController::class, 'update'])->name('listings.update');
+            Route::delete('/listings/{listing}', [SellerListingController::class, 'destroy'])->name('listings.destroy');
+            Route::post('/listings/{listing}/submit', [SellerListingController::class, 'submit'])->name('listings.submit');
+            Route::post('/listings/{listing}/sold', [SellerListingController::class, 'markSold'])->name('listings.sold');
+            Route::delete('/listings/{listing}/images/{image}', [SellerListingController::class, 'destroyImage'])->name('listings.images.destroy');
+        });
+
+        Route::prefix('admin')->name('admin.')->group(function () {
+            Route::get('/listings/pending', [ListingModerationController::class, 'index'])->name('listings.pending');
+            Route::post('/listings/{listing}/approve', [ListingModerationController::class, 'approve'])->name('listings.approve');
+            Route::post('/listings/{listing}/reject', [ListingModerationController::class, 'reject'])->name('listings.reject');
+        });
     });
 });

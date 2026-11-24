@@ -48,11 +48,15 @@
                 <h2>Recently listed products</h2>
                 <a href="{{ route('marketplace.products.index') }}">View all</a>
             </div>
-            <div class="mp-listings">
-                @foreach ($recentListings as $listing)
-                    @include('marketplace.partials.listing-card', ['listing' => $listing])
-                @endforeach
-            </div>
+            @if ($recentListings->isEmpty())
+                <div class="mp-empty">No published listings yet. Be the first seller to post a product.</div>
+            @else
+                <div class="mp-listings">
+                    @foreach ($recentListings as $listing)
+                        @include('marketplace.partials.listing-card', ['listing' => $listing])
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
 

@@ -1,25 +1,32 @@
 @extends('marketplace.layouts.app')
 
 @php
-    $pageTitle = $shop['name'];
+    $pageTitle = $shop->display_name;
 @endphp
 
 @section('content')
     <section class="mp-section">
         <div class="mp-container">
-            <h1 class="mp-page-title">{{ $shop['name'] }}</h1>
+            <h1 class="mp-page-title">{{ $shop->display_name }}</h1>
             <p class="mp-breadcrumb">
                 <a href="{{ route('marketplace.home') }}">Home</a> /
                 <a href="{{ route('marketplace.shops.index') }}">Shops</a> /
-                {{ $shop['name'] }}
+                {{ $shop->display_name }}
             </p>
-            <p style="color:var(--mp-muted);margin-bottom:1.5rem;">{{ $shop['county'] }}, Kenya · {{ $shop['listings_count'] }} active listing(s)</p>
+            <p style="color:var(--mp-muted);margin-bottom:0.75rem;">{{ $shop->town }}, {{ $shop->county?->name }}, Kenya</p>
+            @if ($shop->description)
+                <p style="margin-bottom:1.5rem;line-height:1.75;max-width:720px;">{{ $shop->description }}</p>
+            @endif
 
-            <div class="mp-listings">
-                @foreach ($listings as $listing)
-                    @include('marketplace.partials.listing-card', ['listing' => $listing])
-                @endforeach
-            </div>
+            @if ($listings->isEmpty())
+                <div class="mp-empty">This shop has no published listings yet.</div>
+            @else
+                <div class="mp-listings">
+                    @foreach ($listings as $listing)
+                        @include('marketplace.partials.listing-card', ['listing' => $listing])
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
 @endsection

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Marketplace;
 
 use App\Http\Controllers\Controller;
-use App\Services\Marketplace\DemoCatalog;
+use App\Models\Listing;
 use App\Support\Marketplace\CategoryCatalog;
 
 class HomeController extends Controller
@@ -11,7 +11,7 @@ class HomeController extends Controller
     public function index()
     {
         return view('marketplace.home', [
-            'recentListings' => DemoCatalog::listings(),
+            'recentListings' => Listing::query()->recentPublic()->limit(8)->get(),
             'categories' => CategoryCatalog::rootsForViews(),
         ]);
     }

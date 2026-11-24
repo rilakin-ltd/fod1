@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers\Marketplace;
 
-use App\Http\Controllers\Controller;
+use App\Enums\ListingCondition;
+use App\Enums\ListingModerationStatus;
+use App\Enums\ListingStatus;
 use App\Enums\SellerStatus;
+use App\Http\Controllers\Controller;
 use App\Models\County;
+use App\Models\Listing;
 use App\Models\SellerProfile;
-use App\Services\Marketplace\DemoCatalog;
 use App\Support\Marketplace\CategoryCatalog;
+use App\Support\Marketplace\PublicListingQuery;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -16,20 +20,14 @@ class ListingBrowseController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = strtolower(trim((string) $request->query('q', '')));
-        $listings = DemoCatalog::listings();
-
-        if ($query !== '') {
-            $listings = array_values(array_filter($listings, function (array $listing) use ($query) {
-                return str_contains(strtolower($listing['title']), $query)
-                    || str_contains(strtolower($listing['county']), $query)
-                    || str_contains(strtolower($listing['shop_name']), $query);
-            }));
-        }
+        $listings = PublicListingQuery::fromRequest($request)->paginate(24)->withQueryString();
 
         return view('marketplace.browse.products-index', [
             'listings' => $listings,
             'query' => $request->query('q', ''),
+            'counties' => County::query()->active()->ordered()->get(),
+            'conditions' => ListingCondition::cases(),
+            'filters' => $request->only(['category', 'county_id', 'condition', 'sort']),
         ]);
     }
 
@@ -40,7 +38,7 @@ class ListingBrowseController extends Controller
         ]);
     }
 
-    public function category(string $slug): View
+    public function category(string $slug, Request $request): View
     {
         $dbCategory = CategoryCatalog::findBySlug($slug);
         $category = $dbCategory
@@ -51,18 +49,28 @@ class ListingBrowseController extends Controller
             throw new NotFoundHttpException();
         }
 
+        $request->merge(['category' => $slug]);
+        $listings = PublicListingQuery::fromRequest($request)->paginate(24)->withQueryString();
+
         return view('marketplace.browse.category-show', [
             'category' => $category,
-            'listings' => DemoCatalog::listingsForCategory($slug),
+            'listings' => $listings,
         ]);
     }
 
     public function show(string $slug): View
     {
-        $listing = DemoCatalog::findListing($slug);
+        $listing = Listing::query()
+            ->with(['category', 'county', 'sellerProfile.county', 'images'])
+            ->where('slug', $slug)
+            ->publicCatalog()
+            ->first();
+
         if (! $listing) {
             throw new NotFoundHttpException();
         }
+
+        $listing->increment('views_count');
 
         return view('marketplace.browse.product-show', [
             'listing' => $listing,
@@ -73,22 +81,13 @@ class ListingBrowseController extends Controller
     {
         $shops = SellerProfile::query()
             ->with('county')
+            ->withCount(['listings as published_listings_count' => function ($query) {
+                $query->where('status', ListingStatus::Published)
+                    ->where('moderation_status', ListingModerationStatus::Approved);
+            }])
             ->where('status', SellerStatus::Active)
             ->orderBy('display_name')
-            ->get()
-            ->map(fn (SellerProfile $profile) => [
-                'slug' => $profile->slug,
-                'name' => $profile->display_name,
-                'county' => $profile->county?->name ?? '',
-                'listings_count' => DemoCatalog::listingsForShop($profile->slug) !== []
-                    ? count(DemoCatalog::listingsForShop($profile->slug))
-                    : 0,
-                'verified' => $profile->verified_at !== null,
-            ]);
-
-        if ($shops->isEmpty()) {
-            $shops = collect(DemoCatalog::shops());
-        }
+            ->get();
 
         return view('marketplace.browse.shops-index', [
             'shops' => $shops,
@@ -97,51 +96,39 @@ class ListingBrowseController extends Controller
 
     public function shop(string $slug): View
     {
-        $profile = SellerProfile::query()->with('county')->where('slug', $slug)->first();
-        if ($profile) {
-            $listings = DemoCatalog::listingsForShop($slug);
+        $profile = SellerProfile::query()
+            ->with('county')
+            ->where('slug', $slug)
+            ->where('status', SellerStatus::Active)
+            ->firstOrFail();
 
-            return view('marketplace.browse.shop-show', [
-                'shop' => [
-                    'slug' => $profile->slug,
-                    'name' => $profile->display_name,
-                    'county' => $profile->county?->name ?? '',
-                    'listings_count' => count($listings),
-                    'verified' => $profile->verified_at !== null,
-                    'description' => $profile->description,
-                ],
-                'listings' => $listings,
-                'isDbShop' => true,
-            ]);
-        }
-
-        $shop = DemoCatalog::findShop($slug);
-        if (! $shop) {
-            throw new NotFoundHttpException();
-        }
+        $listings = Listing::query()
+            ->publicCatalog()
+            ->with(['category', 'county', 'sellerProfile', 'images'])
+            ->where('seller_profile_id', $profile->id)
+            ->latest('published_at')
+            ->get();
 
         return view('marketplace.browse.shop-show', [
-            'shop' => $shop,
-            'listings' => DemoCatalog::listingsForShop($slug),
-            'isDbShop' => false,
+            'shop' => $profile,
+            'listings' => $listings,
         ]);
     }
 
     public function locations(): View
     {
-        $demoCounts = [];
-        foreach (DemoCatalog::listings() as $listing) {
-            $county = $listing['county'];
-            $demoCounts[$county] = ($demoCounts[$county] ?? 0) + 1;
-        }
+        $counts = Listing::query()
+            ->publicCatalog()
+            ->selectRaw('county_id, COUNT(*) as total')
+            ->groupBy('county_id')
+            ->pluck('total', 'county_id');
 
-        $counties = County::query()->active()->ordered()->get()->map(function (County $county) use ($demoCounts) {
-            return [
-                'name' => $county->name,
-                'slug' => $county->slug,
-                'listings_count' => $demoCounts[$county->name] ?? 0,
-            ];
-        });
+        $counties = County::query()->active()->ordered()->get()->map(fn (County $county) => [
+            'name' => $county->name,
+            'slug' => $county->slug,
+            'id' => $county->id,
+            'listings_count' => (int) ($counts[$county->id] ?? 0),
+        ]);
 
         return view('marketplace.browse.locations-index', [
             'counties' => $counties,

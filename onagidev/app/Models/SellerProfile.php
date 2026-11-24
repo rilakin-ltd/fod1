@@ -6,6 +6,7 @@ use App\Enums\SellerStatus;
 use App\Enums\SellerType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class SellerProfile extends Model
@@ -66,6 +67,19 @@ class SellerProfile extends Model
     public function county(): BelongsTo
     {
         return $this->belongsTo(County::class);
+    }
+
+    public function listings(): HasMany
+    {
+        return $this->hasMany(Listing::class);
+    }
+
+    public function activePublishedListingsCount(): int
+    {
+        return $this->listings()
+            ->where('status', \App\Enums\ListingStatus::Published)
+            ->where('moderation_status', \App\Enums\ListingModerationStatus::Approved)
+            ->count();
     }
 
     public function isActive(): bool
