@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\SellerStatus;
+use App\Enums\SellerType;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
+
+class SellerProfile extends Model
+{
+    protected $fillable = [
+        'user_id',
+        'slug',
+        'seller_type',
+        'display_name',
+        'county_id',
+        'town',
+        'description',
+        'whatsapp',
+        'website',
+        'show_public_email',
+        'show_public_phone',
+        'status',
+        'verified_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'seller_type' => SellerType::class,
+            'status' => SellerStatus::class,
+            'show_public_email' => 'boolean',
+            'show_public_phone' => 'boolean',
+            'verified_at' => 'datetime',
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (SellerProfile $profile) {
+            if (empty($profile->slug)) {
+                $profile->slug = static::uniqueSlug(Str::slug($profile->display_name));
+            }
+        });
+    }
+
+    public static function uniqueSlug(string $base): string
+    {
+        $slug = $base ?: 'shop';
+        $i = 1;
+        while (static::query()->where('slug', $slug)->exists()) {
+            $slug = $base . '-' . $i;
+            $i++;
+        }
+
+        return $slug;
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function county(): BelongsTo
+    {
+        return $this->belongsTo(County::class);
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === SellerStatus::Active;
+    }
+}

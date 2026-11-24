@@ -68,6 +68,19 @@ Marketplace config: `config/marketplace.php`. Domain URLs: `config/domains.php`.
 
 Controllers live under `app/Http/Controllers/Marketplace/`. Sample listings use `App\Services\Marketplace\DemoCatalog` until Phase 2 database work.
 
+### Phase 1 (foundation)
+
+After configuring `.env` and database:
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+This seeds all 47 Kenyan counties, marketplace categories, platform settings, and an admin user (`admin@onagidev.net` / `password` — change in production).
+
+Marketplace auth: register, login, account, and seller onboarding (`/seller/onboarding`) with real `seller_profiles` and public shop URLs at `/shops/{slug}`.
+
 ## Security Vulnerabilities
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.

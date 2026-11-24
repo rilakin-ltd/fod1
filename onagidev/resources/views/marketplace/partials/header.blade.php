@@ -20,7 +20,11 @@
         </div>
 
         <div class="mp-header-actions">
-            <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Sign in</a>
+            @auth
+                <a href="{{ route('marketplace.account') }}" class="mp-btn mp-btn-outline">Account</a>
+            @else
+                <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Sign in</a>
+            @endauth
             <a href="{{ route('marketplace.sell') }}" class="mp-btn mp-btn-primary">
                 <i data-lucide="plus" style="width:16px;height:16px;"></i>
                 Post product

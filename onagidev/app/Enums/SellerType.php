@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Enums;
+
+enum SellerType: string
+{
+    case Individual = 'individual';
+    case RetailShop = 'retail_shop';
+    case Wholesaler = 'wholesaler';
+    case Manufacturer = 'manufacturer';
+    case Distributor = 'distributor';
+    case Farmer = 'farmer';
+    case Organisation = 'organisation';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Individual => 'Individual',
+            self::RetailShop => 'Retail shop',
+            self::Wholesaler => 'Wholesaler',
+            self::Manufacturer => 'Manufacturer',
+            self::Distributor => 'Distributor',
+            self::Farmer => 'Farmer or producer',
+            self::Organisation => 'Organisation',
+        };
+    }
+
+    /**
+     * @return list<array{value: string, label: string}>
+     */
+    public static function options(): array
+    {
+        return array_map(
+            fn (self $type) => ['value' => $type->value, 'label' => $type->label()],
+            self::cases()
+        );
+    }
+}

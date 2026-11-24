@@ -1,0 +1,76 @@
+@extends('marketplace.layouts.app')
+
+@php
+    $pageTitle = 'Seller onboarding';
+@endphp
+
+@section('content')
+    <section class="mp-section">
+        <div class="mp-container mp-auth-wrap" style="max-width:640px;">
+            <h1 class="mp-page-title">Set up your seller profile</h1>
+            <p class="mp-breadcrumb">This creates your public shop on FODM.</p>
+
+            <form method="post" action="{{ route('marketplace.seller.onboarding.store') }}" class="mp-form-card">
+                @csrf
+                <div class="mp-field">
+                    <label for="seller_type">Seller type</label>
+                    <select id="seller_type" name="seller_type" class="mp-input" required>
+                        <option value="">Select type</option>
+                        @foreach ($sellerTypes as $type)
+                            <option value="{{ $type['value'] }}" @selected(old('seller_type') === $type['value'])>{{ $type['label'] }}</option>
+                        @endforeach
+                    </select>
+                    @error('seller_type')<p class="mp-field-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="mp-field">
+                    <label for="display_name">Business or seller name</label>
+                    <input id="display_name" name="display_name" type="text" class="mp-input" value="{{ old('display_name') }}" required>
+                    @error('display_name')<p class="mp-field-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="mp-field">
+                    <label for="county_id">County</label>
+                    <select id="county_id" name="county_id" class="mp-input" required>
+                        <option value="">Select county</option>
+                        @foreach ($counties as $county)
+                            <option value="{{ $county->id }}" @selected(old('county_id') == $county->id)>{{ $county->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('county_id')<p class="mp-field-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="mp-field">
+                    <label for="town">Town or locality</label>
+                    <input id="town" name="town" type="text" class="mp-input" value="{{ old('town') }}" required>
+                    @error('town')<p class="mp-field-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="mp-field">
+                    <label for="description">Business description (optional)</label>
+                    <textarea id="description" name="description" class="mp-input" rows="4">{{ old('description') }}</textarea>
+                    @error('description')<p class="mp-field-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="mp-field">
+                    <label for="whatsapp">WhatsApp (optional)</label>
+                    <input id="whatsapp" name="whatsapp" type="tel" class="mp-input" value="{{ old('whatsapp') }}">
+                    @error('whatsapp')<p class="mp-field-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="mp-field">
+                    <label for="website">Website (optional)</label>
+                    <input id="website" name="website" type="url" class="mp-input" value="{{ old('website') }}" placeholder="https://">
+                    @error('website')<p class="mp-field-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="mp-field">
+                    <label class="mp-check">
+                        <input type="checkbox" name="show_public_phone" value="1" checked>
+                        Show my phone number on public listings (when enabled)
+                    </label>
+                </div>
+                <div class="mp-field">
+                    <label class="mp-check">
+                        <input type="checkbox" name="show_public_email" value="1" {{ old('show_public_email') ? 'checked' : '' }}>
+                        Show my email on public shop profile
+                    </label>
+                </div>
+                <button type="submit" class="mp-btn mp-btn-primary mp-btn-block">Save seller profile</button>
+            </form>
+        </div>
+    </section>
+@endsection

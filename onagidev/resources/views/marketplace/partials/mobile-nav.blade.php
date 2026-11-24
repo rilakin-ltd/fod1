@@ -10,15 +10,15 @@
         <i data-lucide="layout-grid" style="width:20px;height:20px;"></i>
         Categories
     </a>
-    <a href="{{ route('marketplace.login') }}" class="{{ $routeName === 'marketplace.login' ? 'is-active' : '' }}">
+    <a href="{{ route('marketplace.login') }}" class="">
         <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
         Saved
     </a>
-    <a href="{{ route('marketplace.login') }}" class="{{ str_contains($routeName, 'login') ? 'is-active' : '' }}">
+    <a href="{{ route('marketplace.login') }}" class="">
         <i data-lucide="inbox" style="width:20px;height:20px;"></i>
         Inbox
     </a>
-    <a href="{{ route('marketplace.login') }}" class="">
+    <a href="{{ auth()->check() ? route('marketplace.account') : route('marketplace.login') }}" class="{{ str_contains($routeName, 'account') ? 'is-active' : '' }}">
         <i data-lucide="user" style="width:20px;height:20px;"></i>
         Account
     </a>

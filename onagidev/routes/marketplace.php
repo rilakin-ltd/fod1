@@ -1,8 +1,13 @@
 <?php
 
+use App\Http\Controllers\Marketplace\AccountController;
+use App\Http\Controllers\Marketplace\Auth\LoginController;
+use App\Http\Controllers\Marketplace\Auth\RegisterController;
 use App\Http\Controllers\Marketplace\HomeController;
 use App\Http\Controllers\Marketplace\ListingBrowseController;
 use App\Http\Controllers\Marketplace\PageController;
+use App\Http\Controllers\Marketplace\SellController;
+use App\Http\Controllers\Marketplace\SellerOnboardingController;
 use Illuminate\Support\Facades\Route;
 
 Route::name('marketplace.')->group(function () {
@@ -20,21 +25,18 @@ Route::name('marketplace.')->group(function () {
 
     Route::get('/page/{slug}', [PageController::class, 'show'])->name('pages.show');
 
-    Route::view('/register', 'marketplace.auth.placeholder', [
-        'title' => 'Create account',
-        'heading' => 'Registration',
-        'message' => 'Account registration will be available in the next development phase.',
-    ])->name('register');
+    Route::middleware('guest')->group(function () {
+        Route::get('/register', [RegisterController::class, 'create'])->name('register');
+        Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+        Route::get('/login', [LoginController::class, 'create'])->name('login');
+        Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+    });
 
-    Route::view('/login', 'marketplace.auth.placeholder', [
-        'title' => 'Sign in',
-        'heading' => 'Sign in',
-        'message' => 'Authentication will be available in the next development phase.',
-    ])->name('login');
-
-    Route::view('/sell', 'marketplace.auth.placeholder', [
-        'title' => 'Post a product',
-        'heading' => 'Post a product',
-        'message' => 'Seller onboarding and listing tools are coming soon.',
-    ])->name('sell');
+    Route::middleware('auth')->group(function () {
+        Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+        Route::get('/account', AccountController::class)->name('account');
+        Route::get('/seller/onboarding', [SellerOnboardingController::class, 'create'])->name('seller.onboarding');
+        Route::post('/seller/onboarding', [SellerOnboardingController::class, 'store'])->name('seller.onboarding.store');
+        Route::get('/sell', SellController::class)->name('sell');
+    });
 });

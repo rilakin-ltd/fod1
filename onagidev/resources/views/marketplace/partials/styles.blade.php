@@ -390,4 +390,54 @@
     }
     .mp-mobile-nav a.is-active { color: var(--mp-emerald-dark); }
     .mp-mobile-nav a:hover { text-decoration: none; }
+
+    /* Forms */
+    .mp-auth-wrap { max-width: 440px; }
+    .mp-form-card {
+        background: var(--mp-white);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--mp-shadow);
+        margin-top: 1rem;
+    }
+    .mp-form-card p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .mp-form-card p:last-child { margin-bottom: 0; }
+    .mp-field { margin-bottom: 1rem; }
+    .mp-field label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--mp-midnight);
+        margin-bottom: 0.35rem;
+    }
+    .mp-field textarea.mp-input { min-height: 96px; resize: vertical; }
+    .mp-field-error { color: #b91c1c; font-size: 0.8rem; margin-top: 0.35rem; }
+    .mp-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--mp-slate);
+        margin-bottom: 0.75rem;
+    }
+    .mp-check input { margin-top: 0.2rem; }
+    .mp-btn-block { width: 100%; }
+    .mp-auth-switch {
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: var(--mp-muted);
+        text-align: center;
+    }
+    .mp-alert {
+        padding: 0.85rem 1rem;
+        border-radius: var(--mp-radius);
+        font-size: 0.9rem;
+        margin: 1rem 0;
+    }
+    .mp-alert-success {
+        background: #ecfdf5;
+        border: 1px solid #bbf7d0;
+        color: #166534;
+    }
 </style>
