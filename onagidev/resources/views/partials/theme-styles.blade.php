@@ -35,6 +35,9 @@
         --mp-white: #141f1b;
         --mp-input-bg: #1c2924;
         --mp-midnight: #081c15;
+        --mp-text-strong: var(--color-heading);
+        --mp-accent: var(--color-link);
+        --mp-success: var(--color-link);
         --mp-slate: #c8d6ce;
         --mp-muted: #91a398;
         --mp-emerald: #1b4332;
@@ -50,6 +53,10 @@
         --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
         --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
         --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+        --color-link: #8fd4a8;
+        --color-link-hover: #c8edd6;
+        --mp-link: #8fd4a8;
     }
 
     .theme-toggle-btn {
@@ -207,7 +214,12 @@
     html[data-theme='dark'] .mp-listing-card,
     html[data-theme='dark'] .mp-inbox-row,
     html[data-theme='dark'] .mp-form-card,
-    html[data-theme='dark'] .mp-auth-card {
+    html[data-theme='dark'] .mp-auth-card,
+    html[data-theme='dark'] .mp-seller-nav,
+    html[data-theme='dark'] .mp-stat-card,
+    html[data-theme='dark'] .mp-dashboard-panel,
+    html[data-theme='dark'] .mp-seller-listing-row,
+    html[data-theme='dark'] .mp-empty {
         background: var(--mp-white);
         color: var(--mp-slate);
         box-shadow: var(--mp-shadow-md);
@@ -237,5 +249,223 @@
     html[data-theme='dark'] .mp-badge {
         background: var(--mp-input-bg);
         color: var(--mp-muted);
+    }
+
+    /* ── Readable text on dark page canvas (avoid dark-on-dark) ── */
+    html[data-theme='dark'] body,
+    html[data-theme='dark'] #main-content,
+    html[data-theme='dark'] body.mp-body,
+    html[data-theme='dark'] .mp-main {
+        color: var(--color-text);
+    }
+
+    html[data-theme='dark'] body.mp-body a:not(.mp-btn):not(.mp-footer a):not(.mp-footer-grid a) {
+        color: var(--mp-link);
+    }
+    html[data-theme='dark'] body.mp-body a:not(.mp-btn):not(.mp-footer a):hover {
+        color: var(--color-link-hover);
+    }
+
+    html[data-theme='dark'] #main-content a:not(.btn):not(.btn-white):not(.navbar-brand):not(.navbar-links a):not(.mp-btn) {
+        color: var(--color-link);
+    }
+    html[data-theme='dark'] #main-content a:not(.btn):not(.btn-white):not(.navbar-brand):not(.navbar-links a):hover {
+        color: var(--color-link-hover);
+    }
+
+    html[data-theme='dark'] .navbar.scrolled .navbar-brand {
+        color: var(--color-navbar-text) !important;
+    }
+    html[data-theme='dark'] .navbar.scrolled .navbar-links a:hover {
+        color: var(--color-navbar-text) !important;
+    }
+    html[data-theme='dark'] .navbar-cta {
+        color: var(--color-emerald-light) !important;
+    }
+    html[data-theme='dark'] .navbar.scrolled .navbar-cta {
+        color: var(--color-heading) !important;
+    }
+
+    html[data-theme='dark'] #main-content .section:not(.section-dark) :is(h1, h2, h3, h4, h5, h6),
+    html[data-theme='dark'] #main-content :is(.pillar-card, .sector-card, .sector-cluster-card, .about-card, .track-card, .county-card, .welfare-card, .info-card, .issue-card, .core-card, .roadmap-card, .highlight-box) :is(h1, h2, h3, h4, h5, h6),
+    html[data-theme='dark'] #main-content :is(.about-card, .highlight-box, .info-card, .issue-card) strong,
+    html[data-theme='dark'] #main-content .stat-value,
+    html[data-theme='dark'] #main-content .hero-stat-value {
+        color: var(--color-heading);
+    }
+
+    html[data-theme='dark'] #main-content .section:not(.section-dark) p,
+    html[data-theme='dark'] #main-content .section:not(.section-dark) li,
+    html[data-theme='dark'] #main-content :is(.pillar-card, .sector-card, .about-card, .track-card, .welfare-card, .info-card, .issue-card, .disclaimer) p,
+    html[data-theme='dark'] #main-content :is(.pillar-card, .sector-card, .about-card, .track-card, .welfare-card, .info-card, .issue-card) li {
+        color: var(--color-text-muted);
+    }
+
+    html[data-theme='dark'] .section-label {
+        color: var(--color-link);
+    }
+
+    html[data-theme='dark'] .mp-section-head h2,
+    html[data-theme='dark'] .mp-cta h3,
+    html[data-theme='dark'] .mp-listing-card-body h3,
+    html[data-theme='dark'] .mp-field label,
+    html[data-theme='dark'] .mp-auth-form-title,
+    html[data-theme='dark'] .mp-auth-form-hint,
+    html[data-theme='dark'] .mp-breadcrumb,
+    html[data-theme='dark'] .mp-prose h2,
+    html[data-theme='dark'] .mp-prose h3 {
+        color: var(--color-text-muted);
+    }
+    html[data-theme='dark'] .mp-auth-form-title,
+    html[data-theme='dark'] .mp-section-head h2,
+    html[data-theme='dark'] .mp-cta h3,
+    html[data-theme='dark'] .mp-listing-card-body h3,
+    html[data-theme='dark'] .mp-field label,
+    html[data-theme='dark'] .mp-page-title,
+    html[data-theme='dark'] .mp-dashboard-panel-head h2,
+    html[data-theme='dark'] .mp-dashboard-tips h2,
+    html[data-theme='dark'] .mp-seller-nav-name,
+    html[data-theme='dark'] .mp-stat-value,
+    html[data-theme='dark'] .mp-price,
+    html[data-theme='dark'] .mp-dashboard-list strong,
+    html[data-theme='dark'] .mp-seller-listing-row strong,
+    html[data-theme='dark'] .mp-form-card strong {
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .mp-auth-form-title {
+        color: var(--color-link);
+    }
+
+    html[data-theme='dark'] .mp-listing-card-price,
+    html[data-theme='dark'] .mp-mobile-nav a.is-active,
+    html[data-theme='dark'] .mp-auth-link-btn {
+        color: var(--color-link);
+    }
+    html[data-theme='dark'] .mp-auth-link-btn:hover {
+        color: var(--color-link-hover);
+    }
+
+    html[data-theme='dark'] .mp-input,
+    html[data-theme='dark'] .mp-input--auth,
+    html[data-theme='dark'] .mp-check,
+    html[data-theme='dark'] .mp-auth-switch,
+    html[data-theme='dark'] .mp-listing-card-body,
+    html[data-theme='dark'] .mp-inbox-row,
+    html[data-theme='dark'] .mp-thread-bubble {
+        color: var(--mp-slate);
+    }
+
+    html[data-theme='dark'] .mp-category-card:hover i {
+        color: var(--color-link);
+    }
+
+    html[data-theme='dark'] .hero :is(h1, h2, h3, p),
+    html[data-theme='dark'] .page-hero :is(h1, h2, h3, p),
+    html[data-theme='dark'] .hero-stat-label,
+    html[data-theme='dark'] .hero-slide-label {
+        color: rgba(255, 255, 255, 0.88);
+    }
+    html[data-theme='dark'] .hero-stat-value {
+        color: #ffffff !important;
+    }
+
+    html[data-theme='dark'] .mp-auth-side-title,
+    html[data-theme='dark'] .mp-auth-side-text,
+    html[data-theme='dark'] .mp-auth-side-brand {
+        color: #ffffff;
+    }
+    html[data-theme='dark'] .mp-auth-side-text {
+        color: rgba(255, 255, 255, 0.72);
+    }
+    html[data-theme='dark'] .mp-auth-side-brand {
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    html[data-theme='dark'] .mp-listing-card-media {
+        background: var(--mp-input-bg);
+        color: var(--mp-muted);
+    }
+    html[data-theme='dark'] .mp-listing-card-price {
+        color: var(--color-link);
+    }
+    html[data-theme='dark'] .mp-listing-card-body h3 {
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .mp-offer-badge.is-product {
+        background: var(--mp-input-bg);
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-offer-badge.is-service {
+        background: rgba(143, 212, 168, 0.12);
+        color: var(--color-link);
+        border-color: rgba(143, 212, 168, 0.35);
+    }
+    html[data-theme='dark'] .mp-seller-badge {
+        background: rgba(143, 212, 168, 0.12);
+        color: var(--color-link);
+        border-color: rgba(143, 212, 168, 0.35);
+    }
+    html[data-theme='dark'] .mp-seller-nav-links a:hover,
+    html[data-theme='dark'] .mp-seller-nav-links a.is-active {
+        background: rgba(143, 212, 168, 0.12);
+        color: var(--color-link);
+    }
+    html[data-theme='dark'] .mp-listing-filters a.is-active,
+    html[data-theme='dark'] .mp-listing-filters a:hover {
+        background: rgba(143, 212, 168, 0.12);
+        color: var(--color-link);
+        border-color: rgba(143, 212, 168, 0.4);
+    }
+    html[data-theme='dark'] .mp-alert-success {
+        color: var(--color-link);
+        background: rgba(143, 212, 168, 0.08);
+    }
+    html[data-theme='dark'] .mp-alert-error {
+        background: rgba(185, 28, 28, 0.15);
+        border-color: rgba(248, 113, 113, 0.35);
+        color: #fecaca;
+    }
+    html[data-theme='dark'] .mp-field-error {
+        color: #fca5a5;
+    }
+    html[data-theme='dark'] .mp-dashboard-tips-list strong {
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .mp-breadcrumb {
+        color: var(--color-text-muted);
+    }
+    html[data-theme='dark'] .mp-section-head p,
+    html[data-theme='dark'] .mp-seller-header .mp-breadcrumb {
+        color: var(--color-text-muted);
+    }
+    html[data-theme='dark'] .mp-btn-outline {
+        color: var(--color-heading);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-btn-outline:hover {
+        color: var(--color-link-hover);
+        border-color: rgba(143, 212, 168, 0.45);
+    }
+    html[data-theme='dark'] .mp-brand {
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .mp-brand strong {
+        color: var(--color-heading);
+    }
+
+    /* Landing: default text token used as body color on light sections */
+    html[data-theme='dark'] {
+        --color-midnight-text: var(--color-heading);
+    }
+    html[data-theme='dark'] .section:not(.section-dark) :is(.about-card, .pillar-card, .sector-card, .track-card, .welfare-card, .info-card, .issue-card, .highlight-box, .core-card, .roadmap-card, .county-card) :is(h3, h4, strong),
+    html[data-theme='dark'] .section:not(.section-dark) .stat-label {
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .navbar:not(.scrolled) .navbar-brand,
+    html[data-theme='dark'] .navbar:not(.scrolled) .navbar-links a {
+        color: rgba(255, 255, 255, 0.88);
+    }
+    html[data-theme='dark'] .navbar:not(.scrolled) .navbar-links a:hover {
+        color: #ffffff;
     }
 </style>

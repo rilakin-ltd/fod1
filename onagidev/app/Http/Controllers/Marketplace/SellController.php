@@ -15,6 +15,6 @@ class SellController extends Controller
             return redirect()->route('marketplace.seller.onboarding');
         }
 
-        return redirect()->route('marketplace.seller.listings.index');
+        return redirect()->route('marketplace.seller.dashboard');
     }
 }

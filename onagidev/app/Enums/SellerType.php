@@ -11,6 +11,9 @@ enum SellerType: string
     case Distributor = 'distributor';
     case Farmer = 'farmer';
     case Organisation = 'organisation';
+    case Consultant = 'consultant';
+    case Graduate = 'graduate';
+    case ServiceProvider = 'service_provider';
 
     public function label(): string
     {
@@ -22,6 +25,17 @@ enum SellerType: string
             self::Distributor => 'Distributor',
             self::Farmer => 'Farmer or producer',
             self::Organisation => 'Organisation',
+            self::Consultant => 'Consultant',
+            self::Graduate => 'Graduate / professional',
+            self::ServiceProvider => 'Service provider',
+        };
+    }
+
+    public function isServiceOriented(): bool
+    {
+        return match ($this) {
+            self::Consultant, self::Graduate, self::ServiceProvider => true,
+            default => false,
         };
     }
 

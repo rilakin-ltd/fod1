@@ -12,7 +12,7 @@
             </p>
 
             <div class="mp-form-card" style="margin-bottom:1rem;">
-                <strong style="color:var(--mp-midnight);">{{ $conversation->listing?->title }}</strong>
+                <strong style="color:var(--mp-text-strong, var(--mp-midnight));">{{ $conversation->listing?->title }}</strong>
                 <p style="font-size:0.85rem;color:var(--mp-muted);margin-top:0.35rem;">
                     {{ $conversation->listing?->formattedPrice() }}
                     ·

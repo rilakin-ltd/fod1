@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ListingCondition;
 use App\Enums\ListingModerationStatus;
+use App\Enums\ListingOfferType;
 use App\Enums\ListingStatus;
 use App\Enums\PriceType;
 use Illuminate\Database\Eloquent\Builder;
@@ -20,12 +21,14 @@ class Listing extends Model
 
     protected $fillable = [
         'seller_profile_id',
+        'offer_type',
         'category_id',
         'county_id',
         'town',
         'title',
         'slug',
         'description',
+        'service_specialty',
         'price',
         'price_type',
         'condition',
@@ -41,6 +44,7 @@ class Listing extends Model
     {
         return [
             'price' => 'decimal:2',
+            'offer_type' => ListingOfferType::class,
             'price_type' => PriceType::class,
             'condition' => ListingCondition::class,
             'status' => ListingStatus::class,
@@ -120,6 +124,27 @@ class Listing extends Model
         $cover = $this->coverImage();
 
         return $cover ? Storage::disk('public')->url($cover->path) : null;
+    }
+
+    public function isService(): bool
+    {
+        return $this->offer_type === ListingOfferType::Service;
+    }
+
+    public function metaLine(): string
+    {
+        $parts = [$this->county?->name];
+
+        if ($this->isService()) {
+            $parts[] = 'Service';
+            if ($this->service_specialty) {
+                $parts[] = $this->service_specialty;
+            }
+        } else {
+            $parts[] = $this->condition?->label() ?? '';
+        }
+
+        return implode(' · ', array_filter($parts));
     }
 
     public function formattedPrice(): string

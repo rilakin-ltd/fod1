@@ -86,4 +86,9 @@ class SellerProfile extends Model
     {
         return $this->status === SellerStatus::Active;
     }
+
+    public function isServiceOriented(): bool
+    {
+        return $this->seller_type?->isServiceOriented() ?? false;
+    }
 }

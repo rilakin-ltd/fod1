@@ -12,6 +12,7 @@ use App\Http\Controllers\Marketplace\HomeController;
 use App\Http\Controllers\Marketplace\ListingBrowseController;
 use App\Http\Controllers\Marketplace\PageController;
 use App\Http\Controllers\Marketplace\SellController;
+use App\Http\Controllers\Marketplace\Seller\DashboardController as SellerDashboardController;
 use App\Http\Controllers\Marketplace\Seller\ListingController as SellerListingController;
 use App\Http\Controllers\Marketplace\SellerOnboardingController;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +59,7 @@ Route::name('marketplace.')->group(function () {
         Route::post('/products/{slug}/enquiry', [EnquiryController::class, 'store'])->name('products.enquiry');
 
         Route::middleware('seller.active')->prefix('seller')->name('seller.')->group(function () {
+            Route::get('/dashboard', [SellerDashboardController::class, 'index'])->name('dashboard');
             Route::get('/listings', [SellerListingController::class, 'index'])->name('listings.index');
             Route::get('/listings/create', [SellerListingController::class, 'create'])->name('listings.create');
             Route::post('/listings', [SellerListingController::class, 'store'])->name('listings.store');

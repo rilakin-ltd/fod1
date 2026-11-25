@@ -24,7 +24,7 @@
                         @endphp
                         <a href="{{ route('marketplace.inbox.show', $conversation) }}" class="mp-inbox-row">
                             <div>
-                                <strong style="color:var(--mp-midnight);">{{ $conversation->listing?->title }}</strong>
+                                <strong style="color:var(--mp-text-strong, var(--mp-midnight));">{{ $conversation->listing?->title }}</strong>
                                 <p style="font-size:0.8rem;color:var(--mp-muted);margin-top:0.2rem;">
                                     {{ auth()->id() === $conversation->buyer_id ? 'To: ' : 'From: ' }}
                                     {{ $conversation->otherPartyName(auth()->user()) }}

@@ -45,6 +45,20 @@ return [
         ['slug' => 'hardware', 'name' => 'Hardware', 'icon' => 'hammer'],
         ['slug' => 'fashion', 'name' => 'Fashion', 'icon' => 'shirt'],
         ['slug' => 'automotive', 'name' => 'Automotive', 'icon' => 'car'],
+        [
+            'slug' => 'services-professionals',
+            'name' => 'Services & professionals',
+            'icon' => 'briefcase',
+            'children' => [
+                ['slug' => 'consultants', 'name' => 'Consultants', 'icon' => 'user-check'],
+                ['slug' => 'graduates-careers', 'name' => 'Graduates & careers', 'icon' => 'graduation-cap'],
+                ['slug' => 'business-services', 'name' => 'Business services', 'icon' => 'building-2'],
+                ['slug' => 'tutoring-training', 'name' => 'Tutoring & training', 'icon' => 'book-open'],
+                ['slug' => 'health-wellness', 'name' => 'Health & wellness', 'icon' => 'heart-pulse'],
+                ['slug' => 'creative-media', 'name' => 'Creative & media', 'icon' => 'palette'],
+                ['slug' => 'home-services', 'name' => 'Home & maintenance', 'icon' => 'wrench'],
+            ],
+        ],
     ],
 
     'static_pages' => [

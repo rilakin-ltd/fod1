@@ -22,20 +22,25 @@
 
             @if ($user->sellerProfile)
                 <div class="mp-form-card" style="margin-top:1rem;">
-                    <h2 style="font-size:1.1rem;font-weight:800;color:var(--mp-midnight);margin-bottom:0.75rem;">Seller profile</h2>
+                    <h2 style="font-size:1.1rem;font-weight:800;color:var(--mp-text-strong, var(--mp-midnight));margin-bottom:0.75rem;">Seller profile</h2>
                     <p><strong>Shop name:</strong> {{ $user->sellerProfile->display_name }}</p>
                     <p><strong>Status:</strong> {{ ucfirst($user->sellerProfile->status->value) }}</p>
                     <p><strong>Location:</strong> {{ $user->sellerProfile->town }}, {{ $user->sellerProfile->county?->name }}</p>
                     <p style="margin-top:0.75rem;">
                         <a href="{{ route('marketplace.shops.show', $user->sellerProfile->slug) }}">View public storefront</a>
                         ·
-                        <a href="{{ route('marketplace.sell') }}">Seller workspace</a>
+                        <a href="{{ route('marketplace.seller.dashboard') }}">Seller dashboard</a>
                     </p>
+                    @if ($user->sellerProfile->isServiceOriented())
+                        <p style="font-size:0.9rem;color:var(--mp-muted);margin-top:0.5rem;">
+                            Your profile supports service listings — post consulting, graduate talent, and other professional offers from the dashboard.
+                        </p>
+                    @endif
                 </div>
             @else
                 <div class="mp-cta" style="margin-top:1.25rem;text-align:left;">
                     <h3>Become a seller</h3>
-                    <p>Set up your business profile to list products on FODM.</p>
+                    <p>Set up your profile to sell products or offer professional services on FODM.</p>
                     <a href="{{ route('marketplace.seller.onboarding') }}" class="mp-btn mp-btn-primary">Start seller onboarding</a>
                 </div>
             @endif

@@ -7,6 +7,7 @@ enum ListingCondition: string
     case New = 'new';
     case Used = 'used';
     case Refurbished = 'refurbished';
+    case NotApplicable = 'na';
 
     public function label(): string
     {
@@ -14,6 +15,7 @@ enum ListingCondition: string
             self::New => 'New',
             self::Used => 'Used',
             self::Refurbished => 'Refurbished',
+            self::NotApplicable => 'Not applicable',
         };
     }
 }

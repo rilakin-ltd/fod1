@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Marketplace\Seller;
 
+use App\Enums\ListingCondition;
 use App\Enums\ListingModerationStatus;
+use App\Enums\ListingOfferType;
 use App\Enums\ListingStatus;
 use App\Enums\PriceType;
 use App\Http\Controllers\Controller;
@@ -31,29 +33,40 @@ class ListingController extends Controller
         $this->authorize('viewAny', Listing::class);
         $seller = $request->user()->sellerProfile;
 
-        $listings = Listing::query()
+        $listingsQuery = Listing::query()
             ->with(['category', 'county'])
             ->where('seller_profile_id', $seller->id)
-            ->latest()
-            ->paginate(15);
+            ->latest();
+
+        if ($request->filled('offer')) {
+            $offer = ListingOfferType::tryFrom($request->string('offer')->toString());
+            if ($offer) {
+                $listingsQuery->where('offer_type', $offer);
+            }
+        }
+
+        $listings = $listingsQuery->paginate(15)->withQueryString();
 
         return view('marketplace.seller.listings.index', [
             'listings' => $listings,
             'maxActive' => $this->publisher->maxActiveListings(),
             'activeCount' => $seller->activePublishedListingsCount(),
+            'filterOffer' => $request->string('offer')->toString(),
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
         $this->authorize('create', Listing::class);
 
-        return view('marketplace.seller.listings.form', [
-            'listing' => new Listing(),
-            'categories' => Category::query()->active()->roots()->ordered()->with('children')->get(),
-            'counties' => County::query()->active()->ordered()->get(),
-            'isEdit' => false,
+        $offerType = ListingOfferType::tryFrom($request->query('offer', ListingOfferType::Product->value))
+            ?? ListingOfferType::Product;
+
+        $listing = new Listing([
+            'offer_type' => $offerType,
         ]);
+
+        return view('marketplace.seller.listings.form', $this->formViewData($listing, false));
     }
 
     public function store(StoreListingRequest $request): RedirectResponse
@@ -64,14 +77,16 @@ class ListingController extends Controller
 
         $listing = Listing::query()->create([
             'seller_profile_id' => $seller->id,
+            'offer_type' => $data['offer_type'],
             'category_id' => $data['category_id'],
             'county_id' => $data['county_id'],
             'town' => $data['town'],
             'title' => $data['title'],
             'description' => $data['description'],
+            'service_specialty' => $data['service_specialty'] ?? null,
             'price' => $data['price_type'] === PriceType::Contact->value ? null : $data['price'] ?? null,
             'price_type' => $data['price_type'],
-            'condition' => $data['condition'],
+            'condition' => $this->resolveCondition($data),
             'status' => ListingStatus::Draft,
             'moderation_status' => ListingModerationStatus::Pending,
         ]);
@@ -96,12 +111,7 @@ class ListingController extends Controller
         $this->authorize('update', $listing);
         $listing->load(['images', 'category', 'county']);
 
-        return view('marketplace.seller.listings.form', [
-            'listing' => $listing,
-            'categories' => Category::query()->active()->roots()->ordered()->get(),
-            'counties' => County::query()->active()->ordered()->get(),
-            'isEdit' => true,
-        ]);
+        return view('marketplace.seller.listings.form', $this->formViewData($listing, true));
     }
 
     public function update(UpdateListingRequest $request, Listing $listing): RedirectResponse
@@ -110,14 +120,16 @@ class ListingController extends Controller
         $data = $request->validated();
 
         $listing->update([
+            'offer_type' => $data['offer_type'],
             'category_id' => $data['category_id'],
             'county_id' => $data['county_id'],
             'town' => $data['town'],
             'title' => $data['title'],
             'description' => $data['description'],
+            'service_specialty' => $data['service_specialty'] ?? null,
             'price' => $data['price_type'] === PriceType::Contact->value ? null : $data['price'] ?? null,
             'price_type' => $data['price_type'],
-            'condition' => $data['condition'],
+            'condition' => $this->resolveCondition($data),
         ]);
 
         if ($request->hasFile('images')) {
@@ -170,5 +182,61 @@ class ListingController extends Controller
         $this->imageUploader->deleteImage($image);
 
         return back()->with('status', 'Image removed.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function formViewData(Listing $listing, bool $isEdit): array
+    {
+        return [
+            'listing' => $listing,
+            'categories' => $this->formCategories($listing->offer_type),
+            'counties' => County::query()->active()->ordered()->get(),
+            'isEdit' => $isEdit,
+            'offerTypes' => ListingOfferType::options(),
+        ];
+    }
+
+    private function formCategories(?ListingOfferType $offerType): \Illuminate\Support\Collection
+    {
+        $query = Category::query()->active()->ordered();
+
+        if ($offerType === ListingOfferType::Service) {
+            $servicesRoot = Category::query()->where('slug', 'services-professionals')->first();
+            if ($servicesRoot) {
+                return $query
+                    ->where(function ($builder) use ($servicesRoot) {
+                        $builder
+                            ->where('id', $servicesRoot->id)
+                            ->orWhere('parent_id', $servicesRoot->id);
+                    })
+                    ->get();
+            }
+        }
+
+        return Category::query()
+            ->active()
+            ->roots()
+            ->ordered()
+            ->with(['children' => fn ($childQuery) => $childQuery->active()->ordered()])
+            ->get()
+            ->flatMap(fn (Category $root) => collect([$root])->merge($root->children));
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function resolveCondition(array $data): ListingCondition
+    {
+        if (($data['offer_type'] ?? null) === ListingOfferType::Service->value) {
+            return ListingCondition::NotApplicable;
+        }
+
+        $condition = $data['condition'] ?? null;
+
+        return $condition instanceof ListingCondition
+            ? $condition
+            : ListingCondition::from((string) $condition);
     }
 }

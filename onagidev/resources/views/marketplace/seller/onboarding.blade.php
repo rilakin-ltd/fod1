@@ -8,7 +8,9 @@
     <section class="mp-section">
         <div class="mp-container mp-auth-wrap" style="max-width:640px;">
             <h1 class="mp-page-title">Set up your seller profile</h1>
-            <p class="mp-breadcrumb">This creates your public shop on FODM.</p>
+            <p class="mp-breadcrumb">
+                Create your public shop on FODM. Retailers list products; consultants, graduates, and other professionals can offer services too.
+            </p>
 
             <form method="post" action="{{ route('marketplace.seller.onboarding.store') }}" class="mp-form-card">
                 @csrf
@@ -23,7 +25,7 @@
                     @error('seller_type')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
                 <div class="mp-field">
-                    <label for="display_name">Business or seller name</label>
+                    <label for="display_name">Business, brand, or professional name</label>
                     <input id="display_name" name="display_name" type="text" class="mp-input" value="{{ old('display_name') }}" required>
                     @error('display_name')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>

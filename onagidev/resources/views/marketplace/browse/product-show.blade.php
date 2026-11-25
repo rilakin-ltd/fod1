@@ -31,11 +31,18 @@
                             </div>
                         @endif
                     @else
-                        <div class="mp-detail-gallery">No product images</div>
+                        <div class="mp-detail-gallery">No images yet</div>
                     @endif
                 </div>
                 <div>
-                    <span class="mp-badge">{{ $listing->condition->label() }}</span>
+                    @if ($listing->isService())
+                        <span class="mp-badge mp-offer-badge is-service">Service</span>
+                        @if ($listing->service_specialty)
+                            <span class="mp-badge">{{ $listing->service_specialty }}</span>
+                        @endif
+                    @else
+                        <span class="mp-badge">{{ $listing->condition->label() }}</span>
+                    @endif
                     <span class="mp-badge">{{ $listing->status->label() }}</span>
                     <h1 class="mp-page-title" style="margin-top:0.75rem;">{{ $listing->title }}</h1>
                     <p class="mp-price">{{ $listing->formattedPrice() }}</p>
@@ -44,7 +51,7 @@
                         <span>{{ number_format($listing->views_count) }} views</span>
                     </div>
                     <p style="color:var(--mp-slate);line-height:1.75;margin-bottom:1rem;white-space:pre-line;">{{ $listing->description }}</p>
-                    <p style="font-weight:700;color:var(--mp-midnight);margin-bottom:0.35rem;">
+                    <p style="font-weight:700;color:var(--mp-text-strong, var(--mp-midnight));margin-bottom:0.35rem;">
                         <a href="{{ route('marketplace.shops.show', $listing->sellerProfile->slug) }}">{{ $listing->sellerProfile->display_name }}</a>
                     </p>
                     <p style="font-size:0.875rem;color:var(--mp-muted);margin-bottom:1.25rem;">{{ $listing->sellerProfile->seller_type->label() }}</p>
@@ -82,7 +89,7 @@
                         @else
                             <form method="post" action="{{ route('marketplace.products.enquiry', $listing->slug) }}" class="mp-form-card">
                                 @csrf
-                                <h2 style="font-size:1rem;font-weight:800;margin-bottom:0.75rem;color:var(--mp-midnight);">Send enquiry</h2>
+                                <h2 style="font-size:1rem;font-weight:800;margin-bottom:0.75rem;color:var(--mp-text-strong, var(--mp-midnight));">Send enquiry</h2>
                                 <div class="mp-field">
                                     <label for="body">Message to seller</label>
                                     <textarea id="body" name="body" class="mp-input" rows="4" required placeholder="Is this item still available?">{{ old('body') }}</textarea>

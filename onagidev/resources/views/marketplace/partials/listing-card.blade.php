@@ -14,7 +14,7 @@
         <div class="mp-listing-card-body">
             <h3>{{ $listing->title }}</h3>
             <p class="mp-listing-card-price">{{ $listing->formattedPrice() }}</p>
-            <p class="mp-listing-card-meta">{{ $listing->county?->name }} · {{ $listing->condition->label() }}</p>
+            <p class="mp-listing-card-meta">{{ $listing->metaLine() }}</p>
             <p class="mp-listing-card-seller">{{ $listing->sellerProfile?->display_name }}</p>
         </div>
     </a>
@@ -41,7 +41,7 @@
     .mp-listing-card-link:hover { text-decoration: none; }
     .mp-listing-card-media {
         aspect-ratio: 4/3;
-        background: #f1f5f9;
+        background: var(--mp-input-bg, #f1f5f9);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -53,13 +53,13 @@
     .mp-listing-card-body h3 {
         font-size: 0.95rem;
         font-weight: 700;
-        color: var(--mp-midnight);
+        color: var(--mp-text-strong, var(--mp-midnight));
         margin-bottom: 0.35rem;
         line-height: 1.35;
     }
     .mp-listing-card-price {
         font-weight: 800;
-        color: var(--mp-emerald-dark);
+        color: var(--mp-accent, var(--mp-emerald-dark));
         font-size: 0.95rem;
     }
     .mp-listing-card-meta,
