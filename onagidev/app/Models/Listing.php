@@ -32,6 +32,7 @@ class Listing extends Model
         'price',
         'price_type',
         'condition',
+        'stock_quantity',
         'status',
         'moderation_status',
         'rejection_reason',
@@ -49,6 +50,7 @@ class Listing extends Model
             'condition' => ListingCondition::class,
             'status' => ListingStatus::class,
             'moderation_status' => ListingModerationStatus::class,
+            'stock_quantity' => 'integer',
             'published_at' => 'datetime',
             'expires_at' => 'datetime',
         ];
@@ -142,9 +144,37 @@ class Listing extends Model
             }
         } else {
             $parts[] = $this->condition?->label() ?? '';
+            $stock = $this->stockLabel();
+            if ($stock) {
+                $parts[] = $stock;
+            }
         }
 
         return implode(' · ', array_filter($parts));
+    }
+
+    public function stockLabel(): ?string
+    {
+        if ($this->isService() || $this->stock_quantity === null) {
+            return null;
+        }
+
+        if ($this->stock_quantity === 0) {
+            return 'Out of stock';
+        }
+
+        return $this->stock_quantity === 1
+            ? '1 in stock'
+            : number_format($this->stock_quantity) . ' in stock';
+    }
+
+    public function isInStock(): bool
+    {
+        if ($this->isService()) {
+            return true;
+        }
+
+        return $this->stock_quantity === null || $this->stock_quantity > 0;
     }
 
     public function formattedPrice(): string

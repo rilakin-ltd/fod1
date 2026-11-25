@@ -428,6 +428,11 @@
     html[data-theme='dark'] .mp-field-error {
         color: #fca5a5;
     }
+    html[data-theme='dark'] .mp-badge--warn {
+        background: rgba(185, 28, 28, 0.2);
+        color: #fecaca;
+        border-color: rgba(248, 113, 113, 0.35);
+    }
     html[data-theme='dark'] .mp-dashboard-tips-list strong {
         color: var(--color-heading);
     }

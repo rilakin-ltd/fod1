@@ -87,6 +87,7 @@ class ListingController extends Controller
             'price' => $data['price_type'] === PriceType::Contact->value ? null : $data['price'] ?? null,
             'price_type' => $data['price_type'],
             'condition' => $this->resolveCondition($data),
+            'stock_quantity' => $this->resolveStockQuantity($data),
             'status' => ListingStatus::Draft,
             'moderation_status' => ListingModerationStatus::Pending,
         ]);
@@ -130,6 +131,7 @@ class ListingController extends Controller
             'price' => $data['price_type'] === PriceType::Contact->value ? null : $data['price'] ?? null,
             'price_type' => $data['price_type'],
             'condition' => $this->resolveCondition($data),
+            'stock_quantity' => $this->resolveStockQuantity($data),
         ]);
 
         if ($request->hasFile('images')) {
@@ -238,5 +240,17 @@ class ListingController extends Controller
         return $condition instanceof ListingCondition
             ? $condition
             : ListingCondition::from((string) $condition);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function resolveStockQuantity(array $data): ?int
+    {
+        if (($data['offer_type'] ?? null) === ListingOfferType::Service->value) {
+            return null;
+        }
+
+        return isset($data['stock_quantity']) ? (int) $data['stock_quantity'] : null;
     }
 }

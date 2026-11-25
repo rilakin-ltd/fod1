@@ -56,13 +56,13 @@ class DemoListingSeeder extends Seeder
         );
 
         $samples = [
-            ['electronics', 'HP EliteBook 840 G8 Laptop', 28000, PriceType::Negotiable, ListingCondition::Used, $nairobi->id, 'CBD'],
-            ['machinery', 'Maize Shelling Machine', 45000, PriceType::Fixed, ListingCondition::New, $kisumu->id, 'Kondele'],
-            ['education', 'Smartbuy A4+ Exercise Books (Bulk)', 60, PriceType::Fixed, ListingCondition::New, $nakuru->id, 'Nakuru Town'],
-            ['furniture', 'Office Desk and Chair Set', 18500, PriceType::Negotiable, ListingCondition::Used, $kisumu->id, 'Migori Road'],
+            ['electronics', 'HP EliteBook 840 G8 Laptop', 28000, PriceType::Negotiable, ListingCondition::Used, 3, $nairobi->id, 'CBD'],
+            ['machinery', 'Maize Shelling Machine', 45000, PriceType::Fixed, ListingCondition::New, 2, $kisumu->id, 'Kondele'],
+            ['education', 'Smartbuy A4+ Exercise Books (Bulk)', 60, PriceType::Fixed, ListingCondition::New, 500, $nakuru->id, 'Nakuru Town'],
+            ['furniture', 'Office Desk and Chair Set', 18500, PriceType::Negotiable, ListingCondition::Used, 8, $kisumu->id, 'Migori Road'],
         ];
 
-        foreach ($samples as [$categorySlug, $title, $price, $priceType, $condition, $countyId, $town]) {
+        foreach ($samples as [$categorySlug, $title, $price, $priceType, $condition, $stock, $countyId, $town]) {
             $category = Category::query()->where('slug', $categorySlug)->first();
             if (! $category) {
                 continue;
@@ -81,6 +81,7 @@ class DemoListingSeeder extends Seeder
                     'price' => $price,
                     'price_type' => $priceType,
                     'condition' => $condition,
+                    'stock_quantity' => $stock,
                     'status' => ListingStatus::Published,
                     'moderation_status' => ListingModerationStatus::Approved,
                     'published_at' => now()->subDays(random_int(1, 14)),

@@ -39,6 +39,9 @@
                         </div>
                         <p class="mp-dashboard-list-meta">
                             {{ $listing->category?->name }} · {{ $listing->status->label() }} · {{ $listing->formattedPrice() }}
+                            @if (! $listing->isService() && $listing->stock_quantity !== null)
+                                · {{ $listing->stockLabel() }}
+                            @endif
                         </p>
                         @if ($listing->rejection_reason)
                             <p class="mp-field-error" style="margin-top:0.35rem;">{{ $listing->rejection_reason }}</p>

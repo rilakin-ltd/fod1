@@ -334,6 +334,11 @@
         background: #f1f5f9;
         color: var(--mp-muted);
     }
+    .mp-badge--warn {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
     .mp-safety {
         margin-top: 1.25rem;
         padding: 1rem;
@@ -864,6 +869,12 @@
     }
     .mp-field textarea.mp-input { min-height: 96px; resize: vertical; }
     .mp-field-error { color: #b91c1c; font-size: 0.8rem; margin-top: 0.35rem; }
+    .mp-field-hint {
+        font-size: 0.78rem;
+        color: var(--mp-muted);
+        margin-top: 0.35rem;
+        line-height: 1.45;
+    }
     .mp-check {
         display: flex;
         align-items: flex-start;

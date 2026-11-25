@@ -42,6 +42,13 @@ class StoreListingRequest extends FormRequest
                 'nullable',
                 Rule::enum(ListingCondition::class),
             ],
+            'stock_quantity' => [
+                Rule::requiredIf(! $isService),
+                'nullable',
+                'integer',
+                'min:0',
+                'max:999999',
+            ],
             'images' => ['nullable', 'array', 'max:5'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'submit' => ['sometimes', 'boolean'],

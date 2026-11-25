@@ -42,6 +42,11 @@
                         @endif
                     @else
                         <span class="mp-badge">{{ $listing->condition->label() }}</span>
+                        @if ($listing->stock_quantity !== null)
+                            <span class="mp-badge {{ $listing->stock_quantity === 0 ? 'mp-badge--warn' : '' }}">
+                                {{ $listing->stockLabel() }}
+                            </span>
+                        @endif
                     @endif
                     <span class="mp-badge">{{ $listing->status->label() }}</span>
                     <h1 class="mp-page-title" style="margin-top:0.75rem;">{{ $listing->title }}</h1>

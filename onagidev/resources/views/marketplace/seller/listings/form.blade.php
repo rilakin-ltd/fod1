@@ -107,6 +107,23 @@
                 </select>
                 @error('condition')<p class="mp-field-error">{{ $message }}</p>@enderror
             </div>
+
+            <div class="mp-field">
+                <label for="stock_quantity">Quantity in stock</label>
+                <input
+                    id="stock_quantity"
+                    name="stock_quantity"
+                    type="number"
+                    min="0"
+                    step="1"
+                    class="mp-input"
+                    value="{{ old('stock_quantity', $listing->stock_quantity ?? 1) }}"
+                    required
+                    placeholder="e.g. 10"
+                >
+                <p class="mp-field-hint">How many units you can sell right now. Use 0 if temporarily unavailable.</p>
+                @error('stock_quantity')<p class="mp-field-error">{{ $message }}</p>@enderror
+            </div>
         @endunless
 
         <div class="mp-field">
