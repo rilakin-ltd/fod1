@@ -59,7 +59,7 @@
                         @if ($listing->status !== \App\Enums\ListingStatus::Published)
                             <form method="post" action="{{ route('marketplace.seller.listings.submit', $listing) }}">
                                 @csrf
-                                <button type="submit" class="mp-btn mp-btn-primary">Submit</button>
+                                <button type="submit" class="mp-btn mp-btn-primary">Publish</button>
                             </form>
                         @endif
                         @if ($listing->status === \App\Enums\ListingStatus::Published)

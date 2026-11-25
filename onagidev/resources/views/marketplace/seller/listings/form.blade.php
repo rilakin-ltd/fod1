@@ -174,7 +174,7 @@
 
         <div class="mp-form-actions">
             <button type="submit" name="submit" value="0" class="mp-btn mp-btn-outline">Save draft</button>
-            <button type="submit" name="submit" value="1" class="mp-btn mp-btn-primary">Submit listing</button>
+            <button type="submit" name="submit" value="1" class="mp-btn mp-btn-primary">Publish listing</button>
         </div>
     </form>
 

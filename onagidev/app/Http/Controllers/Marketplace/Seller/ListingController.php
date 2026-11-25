@@ -104,7 +104,7 @@ class ListingController extends Controller
             ->route('marketplace.seller.listings.edit', $listing)
             ->with([
                 'status' => $request->boolean('submit')
-                    ? 'Listing submitted for review.'
+                    ? 'Listing published.'
                     : 'Draft saved.',
                 'listing_form_saved' => true,
             ]);
@@ -146,7 +146,7 @@ class ListingController extends Controller
         }
 
         $message = $request->boolean('submit')
-            ? 'Listing submitted for review.'
+            ? 'Listing published.'
             : 'Listing updated.';
 
         return redirect()
@@ -173,7 +173,7 @@ class ListingController extends Controller
         $this->authorize('update', $listing);
         $this->publisher->submit($listing->fresh('sellerProfile'));
 
-        return back()->with('status', 'Listing submitted for publication.');
+        return back()->with('status', 'Listing published.');
     }
 
     public function markSold(Listing $listing): RedirectResponse

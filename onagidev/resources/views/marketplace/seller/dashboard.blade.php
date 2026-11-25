@@ -51,10 +51,6 @@
             <strong class="mp-stat-value">{{ $stats['published'] }}</strong>
         </div>
         <div class="mp-stat-card">
-            <span class="mp-stat-label">Awaiting review</span>
-            <strong class="mp-stat-value">{{ $stats['pending_review'] }}</strong>
-        </div>
-        <div class="mp-stat-card">
             <span class="mp-stat-label">Inbox unread</span>
             <strong class="mp-stat-value">{{ $stats['inbox_unread'] }}</strong>
         </div>

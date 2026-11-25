@@ -29,23 +29,13 @@ class ListingPublisher
 
     public function submit(Listing $listing): void
     {
-        $moderationEnabled = MarketplaceSetting::getBool('listing_moderation', true);
-
-        if ($moderationEnabled) {
-            $listing->fill([
-                'status' => ListingStatus::Pending,
-                'moderation_status' => ListingModerationStatus::Pending,
-            ])->save();
-
-            return;
-        }
-
         $this->assertCanPublish($listing->sellerProfile);
 
         $listing->fill([
             'status' => ListingStatus::Published,
             'moderation_status' => ListingModerationStatus::Approved,
             'published_at' => $listing->published_at ?? now(),
+            'rejection_reason' => null,
         ])->save();
     }
 

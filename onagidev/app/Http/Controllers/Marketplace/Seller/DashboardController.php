@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Marketplace\Seller;
 
-use App\Enums\ListingModerationStatus;
 use App\Enums\ListingOfferType;
 use App\Enums\ListingStatus;
 use App\Http\Controllers\Controller;
@@ -32,7 +31,6 @@ class DashboardController extends Controller
             'total' => (clone $baseQuery)->count(),
             'draft' => (clone $baseQuery)->where('status', ListingStatus::Draft)->count(),
             'published' => (clone $baseQuery)->where('status', ListingStatus::Published)->count(),
-            'pending_review' => (clone $baseQuery)->where('moderation_status', ListingModerationStatus::Pending)->count(),
             'sold' => (clone $baseQuery)->where('status', ListingStatus::Sold)->count(),
             'products' => (clone $baseQuery)->where('offer_type', ListingOfferType::Product)->count(),
             'services' => (clone $baseQuery)->where('offer_type', ListingOfferType::Service)->count(),

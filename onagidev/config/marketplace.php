@@ -26,7 +26,7 @@ return [
         'free_trial_enabled' => true,
         'max_free_listings' => 20,
         'payment_collection' => false,
-        'listing_moderation' => true,
+        'listing_moderation' => false,
         'seller_verification' => true,
     ],
 

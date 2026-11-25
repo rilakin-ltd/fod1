@@ -35,6 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('marketplace.account'));
         $middleware->alias([
             'seller.active' => \App\Http\Middleware\EnsureActiveSeller::class,
+            'marketplace.admin' => \App\Http\Middleware\EnsureMarketplaceAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -73,7 +73,7 @@ Route::name('marketplace.')->group(function () {
             Route::delete('/listings/{listing}/images/{image}', [SellerListingController::class, 'destroyImage'])->name('listings.images.destroy');
         });
 
-        Route::prefix('admin')->name('admin.')->group(function () {
+        Route::prefix('admin')->name('admin.')->middleware('marketplace.admin')->group(function () {
             Route::get('/listings/pending', [ListingModerationController::class, 'index'])->name('listings.pending');
             Route::post('/listings/{listing}/approve', [ListingModerationController::class, 'approve'])->name('listings.approve');
             Route::post('/listings/{listing}/reject', [ListingModerationController::class, 'reject'])->name('listings.reject');
