@@ -48,7 +48,14 @@
                         @endif
                     </div>
                     <div class="mp-seller-listing-row-actions">
-                        <a href="{{ route('marketplace.seller.listings.edit', $listing) }}" class="mp-btn mp-btn-outline">Edit</a>
+                        <a
+                            href="{{ route('marketplace.seller.listings.edit', $listing) }}"
+                            class="mp-icon-btn"
+                            title="Edit listing"
+                            aria-label="Edit {{ $listing->title }}"
+                        >
+                            <i data-lucide="square-pen" style="width:18px;height:18px;" aria-hidden="true"></i>
+                        </a>
                         @if ($listing->status !== \App\Enums\ListingStatus::Published)
                             <form method="post" action="{{ route('marketplace.seller.listings.submit', $listing) }}">
                                 @csrf

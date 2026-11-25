@@ -26,7 +26,9 @@ Route::name('marketplace.')->group(function () {
     Route::get('/products/{slug}', [ListingBrowseController::class, 'show'])->name('products.show');
 
     Route::get('/shops', [ListingBrowseController::class, 'shops'])->name('shops.index');
-    Route::get('/shops/{slug}', [ListingBrowseController::class, 'shop'])->name('shops.show');
+    Route::get('/shops/{slug}', function (string $slug) {
+        return redirect()->route('marketplace.shops.show', $slug, 301);
+    })->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*');
 
     Route::get('/locations', [ListingBrowseController::class, 'locations'])->name('locations.index');
 
@@ -77,4 +79,12 @@ Route::name('marketplace.')->group(function () {
             Route::post('/listings/{listing}/reject', [ListingModerationController::class, 'reject'])->name('listings.reject');
         });
     });
+
+    /*
+    | Public storefront — must stay last (single-segment seller slug).
+    | e.g. /marketplace/tech-solutions-ke or https://onagidev.net/tech-solutions-ke
+    */
+    Route::get('/{slug}', [ListingBrowseController::class, 'shop'])
+        ->name('shops.show')
+        ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*');
 });

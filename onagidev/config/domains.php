@@ -14,7 +14,8 @@ return [
     |
     */
 
-    // Default off in local/testing so XAMPP can use /marketplace without vhosts.
+    // When true: landing on LANDING_DOMAIN, marketplace on MARKETPLACE_DOMAIN (no /marketplace prefix).
+    // When false (local XAMPP): site root redirects to MARKETPLACE_PATH_PREFIX; landing routes are not loaded.
     'routing_enabled' => env('DOMAIN_ROUTING', env('APP_ENV') === 'production'),
 
     'landing' => env('LANDING_DOMAIN', 'www.onagidev.net'),

@@ -1,7 +1,9 @@
 @php
-    $marketplaceHref = config('domains.routing_enabled')
+    $marketplaceBase = config('domains.routing_enabled')
         ? rtrim(config('domains.marketplace_url'), '/')
         : url(trim(config('domains.marketplace_path_prefix', 'marketplace'), '/'));
+    $marketplaceHref = $marketplaceBase;
+    $marketplaceSignInHref = $marketplaceBase . '/login';
 @endphp
 <nav class="navbar{{ !empty($navbarScrolled) ? ' scrolled' : '' }}" id="navbar" aria-label="Main navigation" role="navigation">
     <div class="navbar-inner">
@@ -23,7 +25,7 @@
             <a href="{{ url('/#counties') }}">Counties</a>
             <a href="{{ url('/#welfare') }}">Welfare</a>
             <a href="{{ $marketplaceHref }}" class="navbar-marketplace-link">Marketplace</a>
-            <a href="{{ route('marketplace.login') }}" class="navbar-sign-in-link">Sign in</a>
+            <a href="{{ $marketplaceSignInHref }}" class="navbar-sign-in-link">Sign in</a>
             <span class="navbar-theme-in-links">@include('partials.theme-toggle')</span>
         </div>
 
@@ -64,7 +66,7 @@
             <a href="{{ url('/#counties') }}">Counties</a>
             <a href="{{ url('/#welfare') }}">Welfare</a>
             <a href="{{ $marketplaceHref }}">Marketplace</a>
-            <a href="{{ route('marketplace.login') }}">Sign in</a>
+            <a href="{{ $marketplaceSignInHref }}">Sign in</a>
         </nav>
         <div class="mobile-menu-theme">
             @include('partials.theme-toggle')

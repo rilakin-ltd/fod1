@@ -15,7 +15,7 @@
                 <p style="margin-top:0.75rem;color:var(--mp-muted);line-height:1.7;">
                     Product listing creation, images, and moderation flows arrive in the next phase.
                     Your storefront is already available at
-                    <a href="{{ route('marketplace.shops.show', $seller->slug) }}">{{ route('marketplace.shops.show', $seller->slug) }}</a>.
+                    <a href="{{ $seller->storefrontUrl() }}">{{ $seller->storefrontUrl() }}</a>.
                 </p>
             </div>
 

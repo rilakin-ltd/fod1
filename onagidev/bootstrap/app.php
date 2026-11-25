@@ -17,7 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
                     ->domain(config('domains.marketplace'))
                     ->group(base_path('routes/marketplace.php'));
             } else {
-                Route::middleware('web')->group(base_path('routes/landing.php'));
+                // Landing site is served on the www subdomain in production; main host = marketplace entry.
+                Route::middleware('web')->get('/', function () {
+                    return redirect()->route('marketplace.home');
+                });
 
                 Route::middleware('web')
                     ->prefix(trim(config('domains.marketplace_path_prefix', 'marketplace'), '/'))

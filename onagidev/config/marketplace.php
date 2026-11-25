@@ -134,4 +134,27 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Reserved URL segments (public shop slug cannot match these)
+    |--------------------------------------------------------------------------
+    */
+    'reserved_path_segments' => [
+        'products',
+        'categories',
+        'locations',
+        'shops',
+        'page',
+        'register',
+        'login',
+        'logout',
+        'auth',
+        'account',
+        'seller',
+        'sell',
+        'saved',
+        'inbox',
+        'admin',
+    ],
+
 ];

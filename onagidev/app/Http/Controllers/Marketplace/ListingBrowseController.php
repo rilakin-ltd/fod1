@@ -12,6 +12,7 @@ use App\Models\Listing;
 use App\Models\SellerProfile;
 use App\Support\Marketplace\CategoryCatalog;
 use App\Support\Marketplace\PublicListingQuery;
+use App\Support\Marketplace\ReservedPathSegments;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -106,6 +107,10 @@ class ListingBrowseController extends Controller
 
     public function shop(string $slug): View
     {
+        if (ReservedPathSegments::isReserved($slug)) {
+            throw new NotFoundHttpException();
+        }
+
         $profile = SellerProfile::query()
             ->with('county')
             ->where('slug', $slug)

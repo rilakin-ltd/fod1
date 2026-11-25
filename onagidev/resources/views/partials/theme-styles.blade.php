@@ -451,6 +451,22 @@
         color: var(--color-link-hover);
         border-color: rgba(143, 212, 168, 0.45);
     }
+    html[data-theme='dark'] .mp-icon-btn {
+        background: var(--mp-white);
+        color: var(--color-heading);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-icon-btn:hover {
+        background: rgba(143, 212, 168, 0.12);
+        color: var(--color-link);
+        border-color: rgba(143, 212, 168, 0.4);
+    }
+    html[data-theme='dark'] .mp-listing-image-gallery {
+        background: var(--mp-input-bg);
+    }
+    html[data-theme='dark'] .mp-listing-image-tile img {
+        background: var(--mp-white);
+    }
     html[data-theme='dark'] .mp-brand {
         color: var(--color-heading);
     }

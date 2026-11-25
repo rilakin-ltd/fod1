@@ -6,6 +6,7 @@
     $pageTitle = $isEdit
         ? ($isService ? 'Edit service listing' : 'Edit product listing')
         : ($isService ? 'Offer a service' : 'Post a product');
+    $savedImages = $isEdit ? $listing->images->sortBy('sort_order')->values() : collect();
 @endphp
 
 @section('seller-content')
@@ -25,7 +26,10 @@
         <div class="mp-alert mp-alert-success">{{ session('status') }}</div>
     @endif
 
+    <div id="listing-draft-restored" class="mp-alert mp-alert-success" hidden role="status"></div>
+
     <form
+        id="listing-form"
         method="post"
         action="{{ $isEdit ? route('marketplace.seller.listings.update', $listing) : route('marketplace.seller.listings.store') }}"
         enctype="multipart/form-data"
@@ -134,34 +138,63 @@
 
         <div class="mp-field">
             <label for="images">{{ $isService ? 'Photos or portfolio (up to 5)' : 'Product images (up to 5)' }}</label>
-            <input id="images" name="images[]" type="file" accept="image/jpeg,image/png,image/webp" class="mp-input" multiple>
+            <p class="mp-field-hint" style="margin-top:0;margin-bottom:0.65rem;">
+                JPEG, PNG or WebP. Tap the <strong>trash</strong> icon on any uploaded photo to remove it immediately. New selections preview below before you save.
+            </p>
+
+            <div class="mp-listing-image-gallery" id="listing-image-gallery" @if($savedImages->isEmpty()) hidden @endif>
+                @foreach ($savedImages as $image)
+                    <figure class="mp-listing-image-tile mp-listing-image-tile--saved">
+                        <img src="{{ $image->url() }}" alt="Listing image" loading="lazy">
+                        <span class="mp-listing-image-tag">Uploaded</span>
+                        <button
+                            type="submit"
+                            class="mp-listing-image-remove"
+                            form="delete-listing-image-{{ $image->id }}"
+                            title="Remove image"
+                            aria-label="Remove uploaded image"
+                        >
+                            <i data-lucide="trash-2" style="width:15px;height:15px;"></i>
+                        </button>
+                    </figure>
+                @endforeach
+                <div id="listing-image-preview-root" class="mp-listing-image-preview-root"></div>
+            </div>
+
+            <p id="listing-image-gallery-empty" class="mp-listing-image-empty" @if($savedImages->isNotEmpty()) hidden @endif>No images yet. Choose files below to add them.</p>
+
+            <input id="images" name="images[]" type="file" accept="image/jpeg,image/png,image/webp" class="mp-input mp-file-input" multiple>
             @error('images')<p class="mp-field-error">{{ $message }}</p>@enderror
             @error('images.*')<p class="mp-field-error">{{ $message }}</p>@enderror
         </div>
 
-        @if ($isEdit && $listing->images->isNotEmpty())
-            <div class="mp-field">
-                <label>Current images</label>
-                <div class="mp-listing-thumb-grid">
-                    @foreach ($listing->images as $image)
-                        <div class="mp-listing-thumb">
-                            <img src="{{ $image->url() }}" alt="">
-                            <form method="post" action="{{ route('marketplace.seller.listings.images.destroy', [$listing, $image]) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="mp-btn mp-btn-outline mp-btn-sm">Remove</button>
-                            </form>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        @endif
-
         @error('listing')<p class="mp-field-error">{{ $message }}</p>@enderror
+
+        <p id="listing-autosave-status" class="mp-field-hint mp-autosave-status" hidden></p>
 
         <div class="mp-form-actions">
             <button type="submit" name="submit" value="0" class="mp-btn mp-btn-outline">Save draft</button>
             <button type="submit" name="submit" value="1" class="mp-btn mp-btn-primary">Submit listing</button>
         </div>
     </form>
+
+    @if ($isEdit)
+        @foreach ($savedImages as $image)
+            <form
+                id="delete-listing-image-{{ $image->id }}"
+                method="post"
+                action="{{ route('marketplace.seller.listings.images.destroy', [$listing, $image]) }}"
+                class="mp-hidden-form"
+                onsubmit="return confirm('Remove this image from the listing?');"
+            >
+                @csrf
+                @method('DELETE')
+            </form>
+        @endforeach
+    @endif
 @endsection
+
+@push('scripts')
+    @include('marketplace.seller.listings.partials.image-preview-script')
+    @include('marketplace.seller.listings.partials.form-autosave-script')
+@endpush

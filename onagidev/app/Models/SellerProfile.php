@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\SellerStatus;
 use App\Enums\SellerType;
+use App\Support\Marketplace\ReservedPathSegments;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -51,12 +52,20 @@ class SellerProfile extends Model
     {
         $slug = $base ?: 'shop';
         $i = 1;
-        while (static::query()->where('slug', $slug)->exists()) {
+        while (
+            static::query()->where('slug', $slug)->exists()
+            || ReservedPathSegments::isReserved($slug)
+        ) {
             $slug = $base . '-' . $i;
             $i++;
         }
 
         return $slug;
+    }
+
+    public function storefrontUrl(): string
+    {
+        return route('marketplace.shops.show', $this->slug);
     }
 
     public function user(): BelongsTo

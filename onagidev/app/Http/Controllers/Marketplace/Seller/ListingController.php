@@ -102,15 +102,18 @@ class ListingController extends Controller
 
         return redirect()
             ->route('marketplace.seller.listings.edit', $listing)
-            ->with('status', $request->boolean('submit')
-                ? 'Listing submitted for review.'
-                : 'Draft saved.');
+            ->with([
+                'status' => $request->boolean('submit')
+                    ? 'Listing submitted for review.'
+                    : 'Draft saved.',
+                'listing_form_saved' => true,
+            ]);
     }
 
     public function edit(Listing $listing): View
     {
         $this->authorize('update', $listing);
-        $listing->load(['images', 'category', 'county']);
+        $listing->load(['images' => fn ($query) => $query->orderBy('sort_order'), 'category', 'county']);
 
         return view('marketplace.seller.listings.form', $this->formViewData($listing, true));
     }
@@ -142,9 +145,16 @@ class ListingController extends Controller
             $this->publisher->submit($listing->fresh('sellerProfile'));
         }
 
+        $message = $request->boolean('submit')
+            ? 'Listing submitted for review.'
+            : 'Listing updated.';
+
         return redirect()
             ->route('marketplace.seller.listings.edit', $listing)
-            ->with('status', 'Listing updated.');
+            ->with([
+                'status' => $message,
+                'listing_form_saved' => true,
+            ]);
     }
 
     public function destroy(Listing $listing): RedirectResponse

@@ -10,7 +10,7 @@
             <h1 class="mp-page-title">{{ $shop->display_name }}</h1>
             <p class="mp-breadcrumb">
                 <a href="{{ route('marketplace.home') }}">Home</a> /
-                <a href="{{ route('marketplace.shops.index') }}">Shops</a> /
+                <a href="{{ route('marketplace.shops.index') }}">All sellers</a> /
                 {{ $shop->display_name }}
             </p>
             <p style="color:var(--mp-muted);margin-bottom:0.75rem;">{{ $shop->town }}, {{ $shop->county?->name }}, Kenya</p>
