@@ -21,7 +21,7 @@
                     <div class="mp-form-card" style="margin-bottom:0.75rem;">
                         <strong>{{ $listing->title }}</strong>
                         <p style="font-size:0.85rem;color:var(--mp-muted);margin:0.35rem 0 0.75rem;">
-                            {{ $listing->sellerProfile?->display_name }} · {{ $listing->category?->name }} · {{ $listing->county?->name }}
+                            {{ $listing->sellerProfile?->display_name }} · {{ $listing->catalogueCategoryName() }} · {{ $listing->county?->name }}
                         </p>
                         <p style="font-size:0.9rem;line-height:1.6;margin-bottom:1rem;">{{ \Illuminate\Support\Str::limit($listing->description, 220) }}</p>
                         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">

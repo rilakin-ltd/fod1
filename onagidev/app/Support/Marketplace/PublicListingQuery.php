@@ -4,6 +4,7 @@ namespace App\Support\Marketplace;
 
 use App\Enums\ListingCondition;
 use App\Models\Listing;
+use App\Services\Marketplace\CategoryCatalogue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -16,7 +17,7 @@ class PublicListingQuery
     {
         $query = Listing::query()
             ->publicCatalog()
-            ->with(['category', 'county', 'sellerProfile', 'images']);
+            ->with(['county', 'sellerProfile', 'images']);
 
         $search = trim((string) $request->query('q', ''));
         if ($search !== '') {
@@ -27,11 +28,23 @@ class PublicListingQuery
             });
         }
 
-        $categorySlug = $request->query('category');
-        if ($categorySlug) {
-            $category = CategoryCatalog::findBySlug((string) $categorySlug);
-            if ($category) {
-                $query->where('category_id', $category->id);
+        $categoryRef = $request->query('category_id') ?? $request->query('category');
+        if ($categoryRef) {
+            $catalogue = app(CategoryCatalogue::class);
+            $categoryRef = (string) $categoryRef;
+            if ($catalogue->node($categoryRef)) {
+                $leafIds = $catalogue->browseLeafIds($categoryRef);
+                if ($leafIds !== []) {
+                    $query->whereIn('category_id', $leafIds);
+                }
+            } else {
+                $root = $catalogue->findRootBySlug($categoryRef);
+                if ($root) {
+                    $leafIds = $catalogue->browseLeafIds($root['id']);
+                    if ($leafIds !== []) {
+                        $query->whereIn('category_id', $leafIds);
+                    }
+                }
             }
         }
 

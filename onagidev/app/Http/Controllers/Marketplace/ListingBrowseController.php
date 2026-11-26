@@ -41,16 +41,19 @@ class ListingBrowseController extends Controller
 
     public function category(string $slug, Request $request): View
     {
-        $dbCategory = CategoryCatalog::findBySlug($slug);
-        $category = $dbCategory
-            ? ['slug' => $dbCategory->slug, 'name' => $dbCategory->name, 'icon' => $dbCategory->icon ?? 'box']
-            : collect(config('marketplace.categories', []))->firstWhere('slug', $slug);
-
-        if (! $category) {
+        $meta = CategoryCatalog::findBySlug($slug);
+        if (! $meta) {
             throw new NotFoundHttpException();
         }
 
-        $request->merge(['category' => $slug]);
+        $category = [
+            'id' => $meta['id'],
+            'slug' => $meta['slug'],
+            'name' => $meta['name'],
+            'icon' => $meta['icon'] ?? 'box',
+        ];
+
+        $request->merge(['category_id' => $meta['id']]);
         $listings = PublicListingQuery::fromRequest($request)->paginate(24)->withQueryString();
 
         return view('marketplace.browse.category-show', [
@@ -62,7 +65,7 @@ class ListingBrowseController extends Controller
     public function show(string $slug): View
     {
         $listing = Listing::query()
-            ->with(['category', 'county', 'sellerProfile.county', 'sellerProfile.user', 'images'])
+            ->with(['county', 'sellerProfile.county', 'sellerProfile.user', 'images'])
             ->where('slug', $slug)
             ->publicCatalog()
             ->first();
@@ -120,7 +123,7 @@ class ListingBrowseController extends Controller
 
         $listings = Listing::query()
             ->publicCatalog()
-            ->with(['category', 'county', 'sellerProfile', 'images'])
+            ->with(['county', 'sellerProfile', 'images'])
             ->where('seller_profile_id', $profile->id)
             ->latest('published_at')
             ->get();

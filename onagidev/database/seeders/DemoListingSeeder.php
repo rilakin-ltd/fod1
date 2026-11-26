@@ -9,11 +9,11 @@ use App\Enums\PriceType;
 use App\Enums\SellerStatus;
 use App\Enums\SellerType;
 use App\Enums\UserRole;
-use App\Models\Category;
 use App\Models\County;
 use App\Models\Listing;
 use App\Models\SellerProfile;
 use App\Models\User;
+use App\Services\Marketplace\CategoryCatalogue;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -21,6 +21,9 @@ class DemoListingSeeder extends Seeder
 {
     public function run(): void
     {
+        $catalogue = app(CategoryCatalogue::class);
+        $version = $catalogue->catalogueVersion();
+
         $user = User::query()->updateOrCreate(
             ['email' => 'seller@onagidev.net'],
             [
@@ -56,17 +59,18 @@ class DemoListingSeeder extends Seeder
         );
 
         $samples = [
-            ['electronics', 'HP EliteBook 840 G8 Laptop', 28000, PriceType::Negotiable, ListingCondition::Used, 3, $nairobi->id, 'CBD'],
-            ['machinery', 'Maize Shelling Machine', 45000, PriceType::Fixed, ListingCondition::New, 2, $kisumu->id, 'Kondele'],
-            ['education', 'Smartbuy A4+ Exercise Books (Bulk)', 60, PriceType::Fixed, ListingCondition::New, 500, $nakuru->id, 'Nakuru Town'],
-            ['furniture', 'Office Desk and Chair Set', 18500, PriceType::Negotiable, ListingCondition::Used, 8, $kisumu->id, 'Migori Road'],
+            ['electronics.computers.business-laptops', 'HP EliteBook 840 G8 Laptop', 28000, PriceType::Negotiable, ListingCondition::Used, 3, $nairobi->id, 'CBD'],
+            ['agriculture.livestock.cattle', 'Maize Shelling Machine', 45000, PriceType::Fixed, ListingCondition::New, 2, $kisumu->id, 'Kondele'],
+            ['education.supplies.exercise-books', 'Smartbuy A4+ Exercise Books (Bulk)', 60, PriceType::Fixed, ListingCondition::New, 500, $nakuru->id, 'Nakuru Town'],
+            ['home.furniture.living-room.sofas-and-chairs', 'Office Desk and Chair Set', 18500, PriceType::Negotiable, ListingCondition::Used, 8, $kisumu->id, 'Migori Road'],
         ];
 
-        foreach ($samples as [$categorySlug, $title, $price, $priceType, $condition, $stock, $countyId, $town]) {
-            $category = Category::query()->where('slug', $categorySlug)->first();
-            if (! $category) {
-                continue;
+        foreach ($samples as [$categoryId, $title, $price, $priceType, $condition, $stock, $countyId, $town]) {
+            if (! $catalogue->isSelectableActiveLeaf($categoryId)) {
+                $categoryId = 'electronics.computers.business-laptops';
             }
+
+            $listingType = $catalogue->listingTypeFor($categoryId) ?? 'product';
 
             Listing::query()->updateOrCreate(
                 [
@@ -74,7 +78,16 @@ class DemoListingSeeder extends Seeder
                     'title' => $title,
                 ],
                 [
-                    'category_id' => $category->id,
+                    'category_id' => $categoryId,
+                    'category_catalogue_version' => $version,
+                    'listing_type' => $listingType,
+                    'listing_attributes' => [],
+                    'price_mode' => match ($priceType) {
+                        PriceType::Fixed => 'fixed-price',
+                        PriceType::Negotiable => 'negotiable',
+                        PriceType::Contact => 'price-on-request',
+                    },
+                    'currency' => 'KES',
                     'county_id' => $countyId,
                     'town' => $town,
                     'description' => $title . ' — sample listing for marketplace development and UI testing.',

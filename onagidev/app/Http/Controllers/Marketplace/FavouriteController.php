@@ -21,7 +21,7 @@ class FavouriteController extends Controller
         }
 
         $query = ListingFavourite::query()
-            ->with(['listing.category', 'listing.county', 'listing.sellerProfile', 'listing.images'])
+            ->with(['listing.county', 'listing.sellerProfile', 'listing.images'])
             ->where('user_id', $request->user()->id)
             ->whereHas('listing', fn ($builder) => $builder->publicCatalog());
 

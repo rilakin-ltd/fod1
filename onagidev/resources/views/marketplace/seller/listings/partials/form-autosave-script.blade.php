@@ -34,6 +34,8 @@
             'description',
         ];
 
+        var otherCategoryEl = document.getElementById('listing_attributes_other_category_detail');
+
         function readForm() {
             var payload = { savedAt: new Date().toISOString() };
             fieldNames.forEach(function (name) {
@@ -43,6 +45,9 @@
                 }
                 payload[name] = el.value;
             });
+            if (otherCategoryEl) {
+                payload.listing_attributes_other_category_detail = otherCategoryEl.value;
+            }
             return payload;
         }
 
@@ -60,6 +65,9 @@
                 }
                 el.value = payload[name];
             });
+            if (otherCategoryEl && Object.prototype.hasOwnProperty.call(payload, 'listing_attributes_other_category_detail')) {
+                otherCategoryEl.value = payload.listing_attributes_other_category_detail;
+            }
         }
 
         function setStatus(message) {

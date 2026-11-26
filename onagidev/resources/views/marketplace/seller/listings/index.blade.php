@@ -38,7 +38,7 @@
                             <span class="mp-offer-badge {{ $listing->isService() ? 'is-service' : 'is-product' }}">{{ $listing->offer_type->label() }}</span>
                         </div>
                         <p class="mp-dashboard-list-meta">
-                            {{ $listing->category?->name }} · {{ $listing->status->label() }} · {{ $listing->formattedPrice() }}
+                            {{ $listing->catalogueCategoryBreadcrumb() ?: $listing->catalogueCategoryName() }} · {{ $listing->status->label() }} · {{ $listing->formattedPrice() }}
                             @if (! $listing->isService() && $listing->stock_quantity !== null)
                                 · {{ $listing->stockLabel() }}
                             @endif

@@ -20,7 +20,7 @@ class ListingModerationController extends Controller
     public function index(): View
     {
         $pending = Listing::query()
-            ->with(['sellerProfile', 'category', 'county'])
+            ->with(['sellerProfile', 'county'])
             ->where('moderation_status', ListingModerationStatus::Pending)
             ->whereIn('status', [ListingStatus::Pending, ListingStatus::Draft])
             ->latest()

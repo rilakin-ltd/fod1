@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Marketplace\AccountController;
+use App\Http\Controllers\Marketplace\Api\CategoryCatalogueController;
+use App\Http\Controllers\Marketplace\Api\ListingCatalogueController;
 use App\Http\Controllers\Marketplace\EnquiryController;
 use App\Http\Controllers\Marketplace\FavouriteController;
 use App\Http\Controllers\Marketplace\InboxController;
@@ -31,6 +33,17 @@ Route::name('marketplace.')->group(function () {
     })->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*');
 
     Route::get('/locations', [ListingBrowseController::class, 'locations'])->name('locations.index');
+
+    Route::prefix('api')->name('api.')->group(function () {
+        Route::get('/categories', [CategoryCatalogueController::class, 'index'])->name('categories.index');
+        Route::get('/categories/{id}/children', [CategoryCatalogueController::class, 'children'])
+            ->where('id', '.*')
+            ->name('categories.children');
+        Route::get('/categories/{id}/form', [CategoryCatalogueController::class, 'form'])
+            ->where('id', '.*')
+            ->name('categories.form');
+        Route::get('/listings', [ListingCatalogueController::class, 'index'])->name('listings.index');
+    });
 
     Route::get('/page/{slug}', [PageController::class, 'show'])->name('pages.show');
 

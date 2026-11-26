@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             KenyaCountiesSeeder::class,
-            MarketplaceCategorySeeder::class,
+            // Categories come from resources/data/fodm-marketplace-categories.json (not DB seeding).
             MarketplaceSettingsSeeder::class,
             MarketplaceAdminSeeder::class,
             DemoListingSeeder::class,

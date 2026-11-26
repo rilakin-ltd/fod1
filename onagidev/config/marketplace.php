@@ -30,6 +30,16 @@ return [
         'seller_verification' => true,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Category catalogue (JSON source of truth)
+    |--------------------------------------------------------------------------
+    | Deploy: php artisan marketplace:validate-category-catalogue --warm-cache
+    | File: resources/data/fodm-marketplace-categories.json
+    */
+
+    'category_catalogue_path' => resource_path('data/fodm-marketplace-categories.json'),
+
     'seo' => [
         'default_title' => 'FODM Marketplace | Discover. Connect. Trade.',
         'default_description' => 'Find products, equipment and businesses across Kenya. List for free during our launch phase. Forum of Onagi Development Marketplace.',

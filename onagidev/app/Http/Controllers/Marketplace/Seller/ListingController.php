@@ -10,8 +10,9 @@ use App\Enums\PriceType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Marketplace\StoreListingRequest;
 use App\Http\Requests\Marketplace\UpdateListingRequest;
-use App\Models\Category;
 use App\Models\County;
+use App\Services\Marketplace\CategoryCatalogue;
+use App\Services\Marketplace\ListingCatalogueAttributesValidator;
 use App\Models\Listing;
 use App\Models\ListingImage;
 use App\Services\Marketplace\ListingImageUploader;
@@ -25,6 +26,8 @@ class ListingController extends Controller
     public function __construct(
         private ListingPublisher $publisher,
         private ListingImageUploader $imageUploader,
+        private CategoryCatalogue $catalogue,
+        private ListingCatalogueAttributesValidator $attributesValidator,
     ) {
     }
 
@@ -34,7 +37,7 @@ class ListingController extends Controller
         $seller = $request->user()->sellerProfile;
 
         $listingsQuery = Listing::query()
-            ->with(['category', 'county'])
+            ->with(['county'])
             ->where('seller_profile_id', $seller->id)
             ->latest();
 
@@ -75,10 +78,21 @@ class ListingController extends Controller
         $seller = $request->user()->sellerProfile;
         $data = $request->validated();
 
+        $categoryId = (string) $data['category_id'];
+        $attributes = $this->attributesValidator->validateAndNormalize(
+            $categoryId,
+            $data['listing_attributes'] ?? []
+        );
+
         $listing = Listing::query()->create([
             'seller_profile_id' => $seller->id,
             'offer_type' => $data['offer_type'],
-            'category_id' => $data['category_id'],
+            'category_id' => $categoryId,
+            'category_catalogue_version' => $this->catalogue->catalogueVersion(),
+            'listing_type' => $this->catalogue->listingTypeFor($categoryId),
+            'listing_attributes' => $attributes,
+            'price_mode' => $this->mapPriceMode($data['price_type']),
+            'currency' => 'KES',
             'county_id' => $data['county_id'],
             'town' => $data['town'],
             'title' => $data['title'],
@@ -113,7 +127,7 @@ class ListingController extends Controller
     public function edit(Listing $listing): View
     {
         $this->authorize('update', $listing);
-        $listing->load(['images' => fn ($query) => $query->orderBy('sort_order'), 'category', 'county']);
+        $listing->load(['images' => fn ($query) => $query->orderBy('sort_order'), 'county']);
 
         return view('marketplace.seller.listings.form', $this->formViewData($listing, true));
     }
@@ -123,9 +137,20 @@ class ListingController extends Controller
         $this->authorize('update', $listing);
         $data = $request->validated();
 
+        $categoryId = (string) $data['category_id'];
+        $attributes = $this->attributesValidator->validateAndNormalize(
+            $categoryId,
+            $data['listing_attributes'] ?? []
+        );
+
         $listing->update([
             'offer_type' => $data['offer_type'],
-            'category_id' => $data['category_id'],
+            'category_id' => $categoryId,
+            'category_catalogue_version' => $this->catalogue->catalogueVersion(),
+            'listing_type' => $this->catalogue->listingTypeFor($categoryId),
+            'listing_attributes' => $attributes,
+            'price_mode' => $this->mapPriceMode($data['price_type']),
+            'currency' => 'KES',
             'county_id' => $data['county_id'],
             'town' => $data['town'],
             'title' => $data['title'],
@@ -201,39 +226,42 @@ class ListingController extends Controller
      */
     private function formViewData(Listing $listing, bool $isEdit): array
     {
+        $offerType = $listing->offer_type ?? ListingOfferType::Product;
+        $isService = $offerType === ListingOfferType::Service;
+        $categoryId = old('category_id', $listing->category_id);
+        $listingTypeFilter = $this->catalogue->listingTypeFilterForOffer($isService);
+
         return [
             'listing' => $listing,
-            'categories' => $this->formCategories($listing->offer_type),
             'counties' => County::query()->active()->ordered()->get(),
             'isEdit' => $isEdit,
             'offerTypes' => ListingOfferType::options(),
+            'categoryPicker' => [
+                'listingType' => $listingTypeFilter,
+                'initialCategoryId' => $categoryId,
+                'initialChain' => $categoryId
+                    ? $this->catalogue->ancestorIdsIncludingSelf((string) $categoryId)
+                    : [],
+                'initialOtherDetail' => old(
+                    'listing_attributes.other_category_detail',
+                    is_array($listing->listing_attributes)
+                        ? ($listing->listing_attributes['other_category_detail'] ?? '')
+                        : ''
+                ),
+                'roots' => $this->catalogue->rootsForApi($listingTypeFilter, withCounts: false),
+                'categoriesIndexUrl' => route('marketplace.api.categories.index', ['listing_type' => $listingTypeFilter]),
+            ],
         ];
     }
 
-    private function formCategories(?ListingOfferType $offerType): \Illuminate\Support\Collection
+    private function mapPriceMode(string $priceType): string
     {
-        $query = Category::query()->active()->ordered();
-
-        if ($offerType === ListingOfferType::Service) {
-            $servicesRoot = Category::query()->where('slug', 'services-professionals')->first();
-            if ($servicesRoot) {
-                return $query
-                    ->where(function ($builder) use ($servicesRoot) {
-                        $builder
-                            ->where('id', $servicesRoot->id)
-                            ->orWhere('parent_id', $servicesRoot->id);
-                    })
-                    ->get();
-            }
-        }
-
-        return Category::query()
-            ->active()
-            ->roots()
-            ->ordered()
-            ->with(['children' => fn ($childQuery) => $childQuery->active()->ordered()])
-            ->get()
-            ->flatMap(fn (Category $root) => collect([$root])->merge($root->children));
+        return match (PriceType::tryFrom($priceType)) {
+            PriceType::Fixed => 'fixed-price',
+            PriceType::Negotiable => 'negotiable',
+            PriceType::Contact => 'price-on-request',
+            default => 'negotiable',
+        };
     }
 
     /**

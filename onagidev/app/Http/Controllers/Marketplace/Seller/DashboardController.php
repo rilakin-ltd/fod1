@@ -41,7 +41,7 @@ class DashboardController extends Controller
         ];
 
         $recentListings = Listing::query()
-            ->with(['category', 'county'])
+            ->with(['county'])
             ->where('seller_profile_id', $sellerId)
             ->latest()
             ->limit(6)

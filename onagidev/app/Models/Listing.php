@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Services\Marketplace\CategoryCatalogue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -24,6 +25,12 @@ class Listing extends Model
         'seller_profile_id',
         'offer_type',
         'category_id',
+        'category_catalogue_version',
+        'listing_type',
+        'listing_attributes',
+        'price_mode',
+        'currency',
+        'payment_basis',
         'county_id',
         'town',
         'title',
@@ -51,6 +58,7 @@ class Listing extends Model
             'condition' => ListingCondition::class,
             'status' => ListingStatus::class,
             'moderation_status' => ListingModerationStatus::class,
+            'listing_attributes' => 'array',
             'stock_quantity' => 'integer',
             'published_at' => 'datetime',
             'expires_at' => 'datetime',
@@ -81,11 +89,6 @@ class Listing extends Model
     public function sellerProfile(): BelongsTo
     {
         return $this->belongsTo(SellerProfile::class);
-    }
-
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(Category::class);
     }
 
     public function county(): BelongsTo
@@ -147,8 +150,30 @@ class Listing extends Model
         return $cover ? Storage::disk('public')->url($cover->path) : null;
     }
 
+    public function catalogueCategoryName(): ?string
+    {
+        if (! $this->category_id) {
+            return null;
+        }
+
+        return app(CategoryCatalogue::class)->categoryName($this->category_id);
+    }
+
+    public function catalogueCategoryBreadcrumb(): string
+    {
+        if (! $this->category_id) {
+            return '';
+        }
+
+        return app(CategoryCatalogue::class)->breadcrumbLabel($this->category_id);
+    }
+
     public function isService(): bool
     {
+        if ($this->listing_type === 'service') {
+            return true;
+        }
+
         return $this->offer_type === ListingOfferType::Service;
     }
 

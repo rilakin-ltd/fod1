@@ -4,6 +4,10 @@ namespace App\Providers;
 
 use App\Models\Listing;
 use App\Policies\ListingPolicy;
+use App\Services\Marketplace\CategoryCatalogue;
+use App\Services\Marketplace\CategoryCatalogueValidator;
+use App\Services\Marketplace\CategoryFormResolver;
+use App\Services\Marketplace\ListingCatalogueAttributesValidator;
 use App\Support\Marketplace\InboxStats;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
@@ -17,7 +21,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(CategoryCatalogueValidator::class);
+        $this->app->singleton(CategoryFormResolver::class);
+        $this->app->singleton(CategoryCatalogue::class);
+        $this->app->singleton(ListingCatalogueAttributesValidator::class);
     }
 
     /**

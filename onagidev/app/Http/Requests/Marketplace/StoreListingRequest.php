@@ -5,6 +5,7 @@ namespace App\Http\Requests\Marketplace;
 use App\Enums\ListingCondition;
 use App\Enums\ListingOfferType;
 use App\Enums\PriceType;
+use App\Rules\CatalogueCategoryId;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -25,7 +26,8 @@ class StoreListingRequest extends FormRequest
         return [
             'offer_type' => ['required', Rule::enum(ListingOfferType::class)],
             'title' => ['required', 'string', 'max:180'],
-            'category_id' => ['required', 'exists:categories,id'],
+            'category_id' => ['required', 'string', 'max:191', new CatalogueCategoryId()],
+            'listing_attributes' => ['nullable', 'array'],
             'county_id' => ['required', 'exists:counties,id'],
             'town' => ['required', 'string', 'max:120'],
             'description' => ['required', 'string', 'max:5000'],

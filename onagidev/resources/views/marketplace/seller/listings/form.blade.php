@@ -56,16 +56,7 @@
             </div>
         @endif
 
-        <div class="mp-field">
-            <label for="category_id">Category</label>
-            <select id="category_id" name="category_id" class="mp-input" required>
-                <option value="">Select category</option>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected(old('category_id', $listing->category_id) == $category->id)>{{ $category->name }}</option>
-                @endforeach
-            </select>
-            @error('category_id')<p class="mp-field-error">{{ $message }}</p>@enderror
-        </div>
+        @include('marketplace.seller.listings.partials.category-cascade')
 
         <div class="mp-field">
             <label for="county_id">County</label>
@@ -197,4 +188,5 @@
 @push('scripts')
     @include('marketplace.seller.listings.partials.image-preview-script')
     @include('marketplace.seller.listings.partials.form-autosave-script')
+    @include('marketplace.seller.listings.partials.category-cascade-script')
 @endpush

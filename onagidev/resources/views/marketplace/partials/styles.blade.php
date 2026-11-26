@@ -1571,4 +1571,29 @@
         border-color: rgba(27, 67, 50, 0.35);
         text-decoration: none;
     }
-</style>
+    .mp-category-cascade-levels {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+    .mp-category-cascade-level label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+        color: var(--mp-text-strong, var(--mp-midnight));
+    }
+    .mp-category-cascade-summary {
+        margin: 0.65rem 0 0;
+        font-size: 0.88rem;
+        color: var(--mp-accent, #1b4332);
+        font-weight: 600;
+    }
+    .mp-category-cascade-summary.is-error {
+        color: #b42318;
+    }
+    .mp-category-other-detail {
+        margin-top: 0.85rem;
+        padding-top: 0.85rem;
+        border-top: 1px dashed var(--mp-border);
+    }
