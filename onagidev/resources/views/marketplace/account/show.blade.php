@@ -62,6 +62,24 @@
                 <button type="submit" class="mp-btn mp-btn-primary">Save profile photos</button>
             </form>
 
+            <div class="mp-form-card mp-account-library" style="margin-top:1rem;">
+                <h2 class="mp-account-section-title">Your library</h2>
+                <p class="mp-field-hint" style="margin-top:0;margin-bottom:0.85rem;">
+                    Products you like or bookmark appear here for quick access.
+                </p>
+                <div class="mp-account-library-stats">
+                    <a href="{{ route('marketplace.saved.index', ['tab' => 'likes']) }}" class="mp-account-library-stat">
+                        <i data-lucide="heart" style="width:18px;height:18px;" aria-hidden="true"></i>
+                        <span><strong>{{ $likesCount }}</strong> liked</span>
+                    </a>
+                    <a href="{{ route('marketplace.saved.index', ['tab' => 'bookmarks']) }}" class="mp-account-library-stat">
+                        <i data-lucide="bookmark" style="width:18px;height:18px;" aria-hidden="true"></i>
+                        <span><strong>{{ $bookmarksCount }}</strong> bookmarked</span>
+                    </a>
+                </div>
+                <a href="{{ route('marketplace.saved.index') }}" class="mp-btn mp-btn-outline" style="margin-top:0.75rem;">Open library</a>
+            </div>
+
             <div class="mp-form-card" style="margin-top:1rem;">
                 <h2 class="mp-account-section-title">Account details</h2>
                 <p><strong>Name:</strong> {{ $user->name }}</p>

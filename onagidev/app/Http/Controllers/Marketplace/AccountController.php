@@ -22,6 +22,8 @@ class AccountController extends Controller
 
         return view('marketplace.account.show', [
             'user' => $user,
+            'likesCount' => $user->likedListingsCount(),
+            'bookmarksCount' => $user->bookmarkedListingsCount(),
         ]);
     }
 

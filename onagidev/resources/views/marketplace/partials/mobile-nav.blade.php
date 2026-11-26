@@ -12,7 +12,7 @@
     </a>
     <a href="{{ auth()->check() ? route('marketplace.saved.index') : route('marketplace.login') }}" class="{{ str_contains($routeName, 'saved') ? 'is-active' : '' }}">
         <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
-        Saved
+        Library
     </a>
     <a href="{{ auth()->check() ? route('marketplace.inbox.index') : route('marketplace.login') }}" class="{{ str_contains($routeName, 'inbox') ? 'is-active' : '' }}">
         <i data-lucide="inbox" style="width:20px;height:20px;"></i>

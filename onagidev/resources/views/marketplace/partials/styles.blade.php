@@ -1480,4 +1480,95 @@
         height: 100%;
         object-fit: cover;
     }
+    .mp-save-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+    .mp-save-actions-form {
+        margin: 0;
+    }
+    .mp-save-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border: 1px solid var(--mp-border);
+        border-radius: 999px;
+        background: var(--mp-white);
+        color: var(--mp-text-strong, var(--mp-midnight));
+        cursor: pointer;
+        text-decoration: none;
+        transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .mp-save-btn:hover {
+        border-color: rgba(27, 67, 50, 0.4);
+        text-decoration: none;
+    }
+    .mp-save-btn.is-active {
+        border-color: var(--mp-accent, #1b4332);
+        background: rgba(27, 67, 50, 0.08);
+        color: var(--mp-accent, #1b4332);
+    }
+    .mp-library-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0 1.25rem;
+    }
+    .mp-library-tabs a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border-radius: 999px;
+        border: 1px solid var(--mp-border);
+        text-decoration: none;
+        color: var(--mp-muted);
+        background: var(--mp-white);
+    }
+    .mp-library-tabs a.is-active {
+        border-color: var(--mp-accent, #1b4332);
+        color: var(--mp-accent, #1b4332);
+        background: rgba(27, 67, 50, 0.06);
+    }
+    .mp-library-listings .mp-library-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        min-width: 0;
+    }
+    .mp-library-item-badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--mp-muted);
+    }
+    .mp-account-library-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+    .mp-account-library-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius);
+        text-decoration: none;
+        color: inherit;
+        flex: 1;
+        min-width: 140px;
+    }
+    .mp-account-library-stat:hover {
+        border-color: rgba(27, 67, 50, 0.35);
+        text-decoration: none;
+    }
 </style>

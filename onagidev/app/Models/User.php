@@ -85,7 +85,43 @@ class User extends Authenticatable
 
     public function favouriteListingIds(): array
     {
-        return $this->listingFavourites()->pluck('listing_id')->all();
+        return $this->bookmarkedListingIds();
+    }
+
+    /**
+     * @return list<int>
+     */
+    public function likedListingIds(): array
+    {
+        return $this->listingFavourites()
+            ->where('type', \App\Enums\ListingFavouriteType::Like)
+            ->pluck('listing_id')
+            ->all();
+    }
+
+    /**
+     * @return list<int>
+     */
+    public function bookmarkedListingIds(): array
+    {
+        return $this->listingFavourites()
+            ->where('type', \App\Enums\ListingFavouriteType::Bookmark)
+            ->pluck('listing_id')
+            ->all();
+    }
+
+    public function likedListingsCount(): int
+    {
+        return $this->listingFavourites()
+            ->where('type', \App\Enums\ListingFavouriteType::Like)
+            ->count();
+    }
+
+    public function bookmarkedListingsCount(): int
+    {
+        return $this->listingFavourites()
+            ->where('type', \App\Enums\ListingFavouriteType::Bookmark)
+            ->count();
     }
 
     public function avatarUrl(): ?string

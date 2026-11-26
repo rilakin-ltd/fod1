@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ListingFavouriteType;
 use App\Enums\ListingCondition;
 use App\Enums\ListingModerationStatus;
 use App\Enums\ListingOfferType;
@@ -109,11 +110,29 @@ class Listing extends Model
 
     public function isFavouritedBy(?User $user): bool
     {
+        return $this->isBookmarkedBy($user);
+    }
+
+    public function isLikedBy(?User $user): bool
+    {
+        return $this->hasFavouriteType($user, ListingFavouriteType::Like);
+    }
+
+    public function isBookmarkedBy(?User $user): bool
+    {
+        return $this->hasFavouriteType($user, ListingFavouriteType::Bookmark);
+    }
+
+    public function hasFavouriteType(?User $user, ListingFavouriteType $type): bool
+    {
         if (! $user) {
             return false;
         }
 
-        return $this->favourites()->where('user_id', $user->id)->exists();
+        return $this->favourites()
+            ->where('user_id', $user->id)
+            ->where('type', $type)
+            ->exists();
     }
 
     public function coverImage(): ?ListingImage

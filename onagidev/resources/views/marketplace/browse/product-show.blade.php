@@ -61,19 +61,14 @@
                     </p>
                     <p style="font-size:0.875rem;color:var(--mp-muted);margin-bottom:1.25rem;">{{ $listing->sellerProfile->seller_type->label() }}</p>
 
-                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;">
-                        @auth
-                            @unless ($isOwner)
-                                <form method="post" action="{{ route('marketplace.favourites.toggle', $listing) }}">
-                                    @csrf
-                                    <button type="submit" class="mp-btn mp-btn-outline">
-                                        {{ $isFavourited ? 'Saved' : 'Save product' }}
-                                    </button>
-                                </form>
-                            @endunless
-                        @else
-                            <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Save product</a>
-                        @endauth
+                    @include('marketplace.partials.listing-save-actions', [
+                        'listing' => $listing,
+                        'isLiked' => $isLiked,
+                        'isBookmarked' => $isBookmarked,
+                        'isOwner' => $isOwner,
+                    ])
+
+                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;margin-top:0.65rem;">
 
                         @if ($listing->sellerProfile->whatsapp)
                             <a href="https://wa.me/{{ preg_replace('/\D+/', '', $listing->sellerProfile->whatsapp) }}" class="mp-btn mp-btn-outline" target="_blank" rel="noopener">WhatsApp</a>

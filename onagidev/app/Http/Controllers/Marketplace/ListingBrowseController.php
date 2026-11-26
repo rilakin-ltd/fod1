@@ -83,7 +83,8 @@ class ListingBrowseController extends Controller
         return view('marketplace.browse.product-show', [
             'listing' => $listing,
             'isOwner' => $isOwner,
-            'isFavourited' => $listing->isFavouritedBy($user),
+            'isLiked' => $listing->isLikedBy($user),
+            'isBookmarked' => $listing->isBookmarkedBy($user),
             'sellerPhone' => $sellerPhone,
         ]);
     }
