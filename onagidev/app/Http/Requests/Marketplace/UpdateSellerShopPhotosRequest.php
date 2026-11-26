@@ -8,7 +8,9 @@ class UpdateSellerShopPhotosRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->sellerProfile !== null;
+        $user = $this->user();
+
+        return $user?->sellerWorkspace() !== null;
     }
 
     /**

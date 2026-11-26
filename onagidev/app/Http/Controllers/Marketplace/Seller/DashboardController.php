@@ -22,7 +22,7 @@ class DashboardController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
-        $seller = $user->sellerProfile;
+        $seller = $user->sellerWorkspace();
         $sellerId = $seller->id;
 
         $baseQuery = Listing::query()->where('seller_profile_id', $sellerId);

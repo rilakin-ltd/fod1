@@ -3,7 +3,7 @@
 @section('content')
     <section class="mp-section mp-seller-section">
         <div class="mp-container mp-seller-layout">
-            @include('marketplace.seller.partials.nav', ['seller' => auth()->user()->sellerProfile])
+            @include('marketplace.seller.partials.nav', ['seller' => auth()->user()->sellerWorkspace()])
             <div class="mp-seller-main">
                 @yield('seller-content')
             </div>

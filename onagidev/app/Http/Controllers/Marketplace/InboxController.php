@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Marketplace;
 
 use App\Http\Controllers\Controller;
 use App\Models\Conversation;
+use App\Models\SellerProfileMember;
 use App\Services\Marketplace\ConversationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,11 +20,20 @@ class InboxController extends Controller
     {
         $user = $request->user();
 
+        $managedSellerIds = SellerProfileMember::query()
+            ->where('user_id', $user->id)
+            ->pluck('seller_profile_id');
+        if ($user->sellerProfile) {
+            $managedSellerIds = $managedSellerIds->push($user->sellerProfile->id);
+        }
+
         $conversations = Conversation::query()
             ->with(['listing.images', 'buyer', 'sellerProfile', 'latestMessage'])
-            ->where(function ($query) use ($user) {
-                $query->where('buyer_id', $user->id)
-                    ->orWhereHas('sellerProfile', fn ($q) => $q->where('user_id', $user->id));
+            ->where(function ($query) use ($user, $managedSellerIds) {
+                $query->where('buyer_id', $user->id);
+                if ($managedSellerIds->isNotEmpty()) {
+                    $query->orWhereIn('seller_profile_id', $managedSellerIds->unique());
+                }
             })
             ->when($request->boolean('archived'), fn ($q) => $q->whereNotNull('archived_at'))
             ->when(! $request->boolean('archived'), fn ($q) => $q->whereNull('archived_at'))

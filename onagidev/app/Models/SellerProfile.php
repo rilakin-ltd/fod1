@@ -86,6 +86,21 @@ class SellerProfile extends Model
         return $this->hasMany(Listing::class);
     }
 
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function members(): HasMany
+    {
+        return $this->hasMany(SellerProfileMember::class);
+    }
+
+    public function isOwnedBy(User $user): bool
+    {
+        return $this->user_id === $user->id;
+    }
+
     public function activePublishedListingsCount(): int
     {
         return $this->listings()

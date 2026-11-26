@@ -11,7 +11,7 @@ class SellController extends Controller
     public function __invoke(): View|RedirectResponse
     {
         $user = auth()->user();
-        if (! $user->sellerProfile) {
+        if (! $user->sellerWorkspace() && ! $user->hasSellerAccess()) {
             return redirect()->route('marketplace.seller.onboarding');
         }
 

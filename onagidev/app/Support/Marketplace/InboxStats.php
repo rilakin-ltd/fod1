@@ -3,6 +3,7 @@
 namespace App\Support\Marketplace;
 
 use App\Models\Message;
+use App\Models\SellerProfileMember;
 use App\Models\User;
 
 class InboxStats
@@ -13,9 +14,18 @@ class InboxStats
             ->whereNull('read_at')
             ->where('sender_id', '!=', $user->id)
             ->whereHas('conversation', function ($query) use ($user) {
-                $query->where(function ($inner) use ($user) {
-                    $inner->where('buyer_id', $user->id)
-                        ->orWhereHas('sellerProfile', fn ($sellerQuery) => $sellerQuery->where('user_id', $user->id));
+                $sellerIds = SellerProfileMember::query()
+                    ->where('user_id', $user->id)
+                    ->pluck('seller_profile_id');
+                if ($user->sellerProfile) {
+                    $sellerIds = $sellerIds->push($user->sellerProfile->id);
+                }
+
+                $query->where(function ($inner) use ($user, $sellerIds) {
+                    $inner->where('buyer_id', $user->id);
+                    if ($sellerIds->isNotEmpty()) {
+                        $inner->orWhereIn('seller_profile_id', $sellerIds->unique());
+                    }
                 });
             })
             ->count();

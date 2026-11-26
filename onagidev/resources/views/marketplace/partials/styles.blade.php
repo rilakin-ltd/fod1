@@ -1597,3 +1597,102 @@
         padding-top: 0.85rem;
         border-top: 1px dashed var(--mp-border);
     }
+    .mp-dropzone {
+        position: relative;
+        border: 2px dashed var(--mp-border);
+        border-radius: var(--mp-radius-lg);
+        padding: 1.25rem 1rem;
+        text-align: center;
+        background: var(--mp-white);
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .mp-dropzone:hover,
+    .mp-dropzone:focus-visible {
+        border-color: rgba(27, 67, 50, 0.45);
+        outline: none;
+    }
+    .mp-dropzone.is-dragover {
+        border-color: var(--mp-accent, #1b4332);
+        background: rgba(27, 67, 50, 0.06);
+    }
+    .mp-dropzone.is-filled {
+        border-style: solid;
+    }
+    .mp-dropzone-input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+    .mp-dropzone-title {
+        margin: 0;
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--mp-text-strong, var(--mp-midnight));
+    }
+    .mp-dropzone-hint {
+        margin: 0.35rem 0 0;
+        font-size: 0.82rem;
+        color: var(--mp-muted);
+    }
+    .mp-dropzone-filename {
+        margin: 0.5rem 0 0;
+        font-size: 0.78rem;
+        color: var(--mp-accent, #1b4332);
+        font-weight: 600;
+    }
+    .mp-dropzone--cover {
+        min-height: 88px;
+    }
+    .mp-team-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.65rem;
+    }
+    .mp-team-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--mp-border);
+    }
+    .mp-team-row:last-child {
+        border-bottom: none;
+    }
+    .mp-team-meta {
+        display: block;
+        font-size: 0.82rem;
+        color: var(--mp-muted);
+        margin-top: 0.2rem;
+    }
+    .mp-team-badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+        background: rgba(27, 67, 50, 0.08);
+        color: var(--mp-accent, #1b4332);
+    }
+    .mp-team-row-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .mp-seller-workspace-switch {
+        margin: 0.75rem 0 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--mp-border);
+    }
+    .mp-seller-workspace-switch select {
+        margin-top: 0.35rem;
+    }
+</style>

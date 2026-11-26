@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Marketplace\SellerAccess;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -52,8 +53,16 @@ class Conversation extends Model
 
     public function includesUser(User $user): bool
     {
-        return $this->buyer_id === $user->id
-            || $this->sellerProfile?->user_id === $user->id;
+        if ($this->buyer_id === $user->id) {
+            return true;
+        }
+
+        $profile = $this->sellerProfile;
+        if (! $profile) {
+            return false;
+        }
+
+        return SellerAccess::canAccess($user, $profile->id);
     }
 
     public function otherPartyName(User $user): string

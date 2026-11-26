@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Marketplace\Seller;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Marketplace\UpdateSellerShopPhotosRequest;
 use App\Services\Marketplace\SellerProfileMediaUploader;
+use App\Support\Marketplace\SellerAccess;
 use Illuminate\Http\RedirectResponse;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Illuminate\View\View;
 
 class ShopBrandingController extends Controller
@@ -17,7 +19,12 @@ class ShopBrandingController extends Controller
 
     public function edit(): View
     {
-        $seller = auth()->user()->sellerProfile;
+        $user = auth()->user();
+        $seller = $user->sellerWorkspace();
+        abort_if(! $seller, 404);
+        if (! SellerAccess::canManageBranding($user, $seller)) {
+            throw new AccessDeniedHttpException();
+        }
 
         return view('marketplace.seller.branding', [
             'seller' => $seller,
@@ -26,8 +33,12 @@ class ShopBrandingController extends Controller
 
     public function update(UpdateSellerShopPhotosRequest $request): RedirectResponse
     {
-        $seller = $request->user()->sellerProfile;
+        $user = $request->user();
+        $seller = $user->sellerWorkspace();
         abort_if(! $seller, 404);
+        if (! SellerAccess::canManageBranding($user, $seller)) {
+            throw new AccessDeniedHttpException();
+        }
 
         if ($request->boolean('remove_shop_avatar')) {
             $this->media->deleteAvatar($seller);

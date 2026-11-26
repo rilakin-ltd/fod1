@@ -6,6 +6,7 @@ namespace App\Models;
 use App\Enums\UserRole;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Support\Marketplace\SellerAccess;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -63,6 +64,22 @@ class User extends Authenticatable
         return $this->hasOne(SellerProfile::class);
     }
 
+    public function sellerProfileMemberships(): HasMany
+    {
+        return $this->hasMany(SellerProfileMember::class);
+    }
+
+    public function sellerWorkspace(): ?SellerProfile
+    {
+        return SellerAccess::workspace($this);
+    }
+
+    public function hasSellerAccess(): bool
+    {
+        return $this->sellerProfile !== null
+            || $this->sellerProfileMemberships()->exists();
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
@@ -70,7 +87,9 @@ class User extends Authenticatable
 
     public function isSeller(): bool
     {
-        return $this->role === UserRole::Seller || $this->sellerProfile !== null;
+        return $this->role === UserRole::Seller
+            || $this->sellerProfile !== null
+            || $this->sellerProfileMemberships()->exists();
     }
 
     public function buyerConversations(): HasMany

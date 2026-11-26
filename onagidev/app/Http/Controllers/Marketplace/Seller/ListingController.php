@@ -34,7 +34,7 @@ class ListingController extends Controller
     public function index(Request $request): View
     {
         $this->authorize('viewAny', Listing::class);
-        $seller = $request->user()->sellerProfile;
+        $seller = $request->user()->sellerWorkspace();
 
         $listingsQuery = Listing::query()
             ->with(['county'])
@@ -75,7 +75,7 @@ class ListingController extends Controller
     public function store(StoreListingRequest $request): RedirectResponse
     {
         $this->authorize('create', Listing::class);
-        $seller = $request->user()->sellerProfile;
+        $seller = $request->user()->sellerWorkspace();
         $data = $request->validated();
 
         $categoryId = (string) $data['category_id'];

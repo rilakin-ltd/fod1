@@ -29,7 +29,7 @@
                     @endif
                 </a>
                 <a href="{{ route('marketplace.account') }}" class="mp-btn mp-btn-outline">Account</a>
-                @if (auth()->user()->sellerProfile)
+                @if (auth()->user()->hasSellerAccess())
                     <a href="{{ route('marketplace.seller.dashboard') }}" class="mp-btn mp-btn-outline">Dashboard</a>
                 @endif
             @else
@@ -38,7 +38,7 @@
             @include('partials.theme-toggle')
             <a href="{{ route('marketplace.sell') }}" class="mp-btn mp-btn-primary">
                 <i data-lucide="plus" style="width:16px;height:16px;"></i>
-                {{ auth()->check() && auth()->user()->sellerProfile ? 'Sell' : 'Start selling' }}
+                {{ auth()->check() && auth()->user()->hasSellerAccess() ? 'Sell' : 'Start selling' }}
             </a>
         </div>
     </div>

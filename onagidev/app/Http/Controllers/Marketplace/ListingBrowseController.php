@@ -78,7 +78,8 @@ class ListingBrowseController extends Controller
 
         $user = auth()->user();
         $listing->loadMissing('sellerProfile.user');
-        $isOwner = $user && $listing->sellerProfile?->user_id === $user->id;
+        $isOwner = $user && $listing->sellerProfile
+            && \App\Support\Marketplace\SellerAccess::canManageListings($user, $listing->sellerProfile);
         $sellerPhone = ($user && $listing->sellerProfile?->show_public_phone)
             ? $listing->sellerProfile->user?->phone
             : null;

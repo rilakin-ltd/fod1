@@ -29,7 +29,7 @@
                 <h2 class="mp-account-section-title">Profile photos</h2>
                 <p class="mp-field-hint" style="margin-top:0;">
                     Your personal picture and cover (for your account). They are <strong>not</strong> the same as your shop logo and cover — sellers manage those under
-                    @if ($user->sellerProfile)
+                    @if ($user->hasSellerAccess())
                         <a href="{{ route('marketplace.seller.branding.edit') }}">Shop branding</a>.
                     @else
                         Shop branding once you onboard as a seller.
@@ -37,31 +37,47 @@
                 </p>
 
                 <div class="mp-account-photo-fields">
-                    <div class="mp-field">
-                        <label for="avatar">Profile picture</label>
-                        <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" class="mp-input">
-                        @error('avatar')<p class="mp-field-error">{{ $message }}</p>@enderror
-                        @if ($user->avatarUrl())
+                    @include('marketplace.partials.dropzone-file-field', [
+                        'id' => 'avatar',
+                        'name' => 'avatar',
+                        'label' => 'Profile picture',
+                        'variant' => 'avatar',
+                        'hint' => 'Drag & drop or click. Max 2 MB.',
+                        'previewId' => 'avatar-preview',
+                    ])
+                    @if ($user->avatarUrl())
+                        <div class="mp-field">
+                            <p class="mp-field-hint" style="margin:0;">Current picture:</p>
+                            <div class="mp-account-photo-preview" style="margin-top:0.5rem;">
+                                <img src="{{ $user->avatarUrl() }}" alt="">
+                            </div>
                             <label class="mp-check" style="margin-top:0.5rem;">
                                 <input type="checkbox" name="remove_avatar" value="1">
                                 Remove current profile picture
                             </label>
-                        @endif
-                        <div id="avatar-preview" class="mp-account-photo-preview" hidden></div>
-                    </div>
+                        </div>
+                    @endif
 
-                    <div class="mp-field">
-                        <label for="cover">Cover photo</label>
-                        <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" class="mp-input">
-                        @error('cover')<p class="mp-field-error">{{ $message }}</p>@enderror
-                        @if ($user->coverUrl())
+                    @include('marketplace.partials.dropzone-file-field', [
+                        'id' => 'cover',
+                        'name' => 'cover',
+                        'label' => 'Cover photo',
+                        'variant' => 'cover',
+                        'hint' => 'Drag & drop or click. Max 5 MB.',
+                        'previewId' => 'cover-preview',
+                    ])
+                    @if ($user->coverUrl())
+                        <div class="mp-field">
+                            <p class="mp-field-hint" style="margin:0;">Current cover:</p>
+                            <div class="mp-account-photo-preview mp-account-photo-preview--cover" style="margin-top:0.5rem;">
+                                <img src="{{ $user->coverUrl() }}" alt="">
+                            </div>
                             <label class="mp-check" style="margin-top:0.5rem;">
                                 <input type="checkbox" name="remove_cover" value="1">
                                 Remove current cover photo
                             </label>
-                        @endif
-                        <div id="cover-preview" class="mp-account-photo-preview mp-account-photo-preview--cover" hidden></div>
-                    </div>
+                        </div>
+                    @endif
                 </div>
 
                 <button type="submit" class="mp-btn mp-btn-primary">Save profile photos</button>
@@ -94,6 +110,7 @@
             </div>
 
             @if ($user->sellerProfile)
+                @php $ownedShop = $user->sellerProfile; @endphp
                 <div class="mp-form-card" style="margin-top:1rem;">
                     <h2 class="mp-account-section-title">Seller profile</h2>
                     <p><strong>Shop name:</strong> {{ $user->sellerProfile->display_name }}</p>
@@ -111,6 +128,12 @@
                             Your profile supports service listings — post consulting, graduate talent, and other professional offers from the dashboard.
                         </p>
                     @endif
+                </div>
+            @elseif ($user->hasSellerAccess())
+                <div class="mp-form-card" style="margin-top:1rem;">
+                    <h2 class="mp-account-section-title">Shops you manage</h2>
+                    <p class="mp-field-hint">You were invited to help manage a shop. Open the seller workspace to post listings and reply to enquiries.</p>
+                    <a href="{{ route('marketplace.seller.dashboard') }}" class="mp-btn mp-btn-primary" style="margin-top:0.75rem;">Open seller workspace</a>
                 </div>
             @else
                 <div class="mp-cta" style="margin-top:1.25rem;text-align:left;">
@@ -135,31 +158,5 @@
 @endsection
 
 @push('scripts')
-<script>
-(function () {
-    function bindPreview(inputId, previewId, isCover) {
-        var input = document.getElementById(inputId);
-        var preview = document.getElementById(previewId);
-        if (!input || !preview) return;
-        var objectUrl = null;
-        input.addEventListener('change', function () {
-            if (objectUrl) URL.revokeObjectURL(objectUrl);
-            preview.innerHTML = '';
-            var file = input.files && input.files[0];
-            if (!file || !file.type.match(/^image\//)) {
-                preview.hidden = true;
-                return;
-            }
-            objectUrl = URL.createObjectURL(file);
-            var img = document.createElement('img');
-            img.src = objectUrl;
-            img.alt = 'Preview';
-            preview.appendChild(img);
-            preview.hidden = false;
-        });
-    }
-    bindPreview('avatar', 'avatar-preview', false);
-    bindPreview('cover', 'cover-preview', true);
-})();
-</script>
+    @include('marketplace.partials.dropzone-file-script')
 @endpush
