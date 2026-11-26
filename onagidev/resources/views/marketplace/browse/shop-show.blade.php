@@ -17,6 +17,7 @@
             @if ($shopUser)
                 @include('marketplace.partials.profile-header', [
                     'profileUser' => $shopUser,
+                    'sellerProfile' => $shop,
                     'displayName' => $shop->display_name,
                     'subtitle' => $shop->seller_type->label() . ' · ' . $shop->town . ', ' . ($shop->county?->name ?? '') . ', Kenya',
                 ])

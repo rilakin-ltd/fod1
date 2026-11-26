@@ -8,6 +8,7 @@ use App\Support\Marketplace\ReservedPathSegments;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class SellerProfile extends Model
@@ -17,6 +18,8 @@ class SellerProfile extends Model
         'slug',
         'seller_type',
         'display_name',
+        'avatar_path',
+        'cover_path',
         'county_id',
         'town',
         'description',
@@ -99,5 +102,55 @@ class SellerProfile extends Model
     public function isServiceOriented(): bool
     {
         return $this->seller_type?->isServiceOriented() ?? false;
+    }
+
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar_path
+            ? Storage::disk('public')->url($this->avatar_path)
+            : null;
+    }
+
+    public function coverUrl(): ?string
+    {
+        return $this->cover_path
+            ? Storage::disk('public')->url($this->cover_path)
+            : null;
+    }
+
+    public function shopInitials(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->display_name)) ?: [];
+        $initials = '';
+        foreach (array_slice($parts, 0, 2) as $part) {
+            $initials .= Str::upper(Str::substr($part, 0, 1));
+        }
+
+        return $initials !== '' ? $initials : '?';
+    }
+
+    /**
+     * Public storefront logo: shop avatar, then account avatar.
+     */
+    public function publicAvatarUrl(): ?string
+    {
+        return $this->avatarUrl() ?? $this->user?->avatarUrl();
+    }
+
+    /**
+     * Public storefront cover: shop cover, then account cover.
+     */
+    public function publicCoverUrl(): ?string
+    {
+        return $this->coverUrl() ?? $this->user?->coverUrl();
+    }
+
+    public function publicAvatarInitials(): string
+    {
+        if ($this->avatarUrl() || $this->user?->avatarUrl()) {
+            return '';
+        }
+
+        return $this->shopInitials() !== '?' ? $this->shopInitials() : $this->user?->profileInitials() ?? '?';
     }
 }

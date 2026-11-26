@@ -1,20 +1,35 @@
 @php
-    /** @var \App\Models\User $profileUser */
-    $displayName = $displayName ?? $profileUser->name;
+    /** @var \App\Models\User|null $profileUser */
+    /** @var \App\Models\SellerProfile|null $sellerProfile */
+    $displayName = $displayName ?? ($sellerProfile?->display_name ?? $profileUser?->name);
     $subtitle = $subtitle ?? null;
+
+    $coverUrl = $sellerProfile?->publicCoverUrl() ?? $profileUser?->coverUrl();
+    $avatarUrl = $sellerProfile?->publicAvatarUrl() ?? $profileUser?->avatarUrl();
+
+    $initials = '';
+    if (! $avatarUrl) {
+        if ($sellerProfile) {
+            $initials = $sellerProfile->publicAvatarInitials();
+        } elseif ($profileUser) {
+            $initials = $profileUser->profileInitials();
+        } else {
+            $initials = '?';
+        }
+    }
 @endphp
 <div class="mp-profile-header">
-    <div class="mp-profile-cover{{ $profileUser->coverUrl() ? '' : ' mp-profile-cover--default' }}">
-        @if ($profileUser->coverUrl())
-            <img src="{{ $profileUser->coverUrl() }}" alt="">
+    <div class="mp-profile-cover{{ $coverUrl ? '' : ' mp-profile-cover--default' }}">
+        @if ($coverUrl)
+            <img src="{{ $coverUrl }}" alt="">
         @endif
     </div>
     <div class="mp-profile-header-body">
-        <div class="mp-profile-avatar{{ $profileUser->avatarUrl() ? '' : ' mp-profile-avatar--initials' }}">
-            @if ($profileUser->avatarUrl())
-                <img src="{{ $profileUser->avatarUrl() }}" alt="">
+        <div class="mp-profile-avatar{{ $avatarUrl ? '' : ' mp-profile-avatar--initials' }}">
+            @if ($avatarUrl)
+                <img src="{{ $avatarUrl }}" alt="">
             @else
-                <span aria-hidden="true">{{ $profileUser->profileInitials() }}</span>
+                <span aria-hidden="true">{{ $initials }}</span>
             @endif
         </div>
         <div class="mp-profile-header-text">

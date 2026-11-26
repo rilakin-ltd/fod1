@@ -20,12 +20,10 @@
                         <li>
                             <a href="{{ route('marketplace.shops.show', $shop->slug) }}" class="mp-shop-row">
                                 <span class="mp-shop-row-avatar">
-                                    @if ($shopUser?->avatarUrl())
-                                        <img src="{{ $shopUser->avatarUrl() }}" alt="">
-                                    @elseif ($shopUser)
-                                        {{ $shopUser->profileInitials() }}
+                                    @if ($shop->publicAvatarUrl())
+                                        <img src="{{ $shop->publicAvatarUrl() }}" alt="">
                                     @else
-                                        ?
+                                        {{ $shop->publicAvatarInitials() }}
                                     @endif
                                 </span>
                                 <span>

@@ -28,7 +28,12 @@
                 @csrf
                 <h2 class="mp-account-section-title">Profile photos</h2>
                 <p class="mp-field-hint" style="margin-top:0;">
-                    Your profile picture and cover appear on your account and on your public seller page.
+                    Your personal picture and cover (for your account). They are <strong>not</strong> the same as your shop logo and cover — sellers manage those under
+                    @if ($user->sellerProfile)
+                        <a href="{{ route('marketplace.seller.branding.edit') }}">Shop branding</a>.
+                    @else
+                        Shop branding once you onboard as a seller.
+                    @endif
                 </p>
 
                 <div class="mp-account-photo-fields">
@@ -98,6 +103,8 @@
                         <a href="{{ route('marketplace.shops.show', $user->sellerProfile->slug) }}">View public storefront</a>
                         ·
                         <a href="{{ route('marketplace.seller.dashboard') }}">Seller dashboard</a>
+                        ·
+                        <a href="{{ route('marketplace.seller.branding.edit') }}">Shop logo &amp; cover</a>
                     </p>
                     @if ($user->sellerProfile->isServiceOriented())
                         <p style="font-size:0.9rem;color:var(--mp-muted);margin-top:0.5rem;">

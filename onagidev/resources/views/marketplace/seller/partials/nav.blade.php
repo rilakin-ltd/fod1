@@ -13,6 +13,7 @@
     </div>
     <nav class="mp-seller-nav-links">
         <a href="{{ route('marketplace.seller.dashboard') }}" class="{{ request()->routeIs('marketplace.seller.dashboard') ? 'is-active' : '' }}">Dashboard</a>
+        <a href="{{ route('marketplace.seller.branding.edit') }}" class="{{ request()->routeIs('marketplace.seller.branding.*') ? 'is-active' : '' }}">Shop branding</a>
         <a href="{{ route('marketplace.seller.listings.index') }}" class="{{ request()->routeIs('marketplace.seller.listings.*') ? 'is-active' : '' }}">All listings</a>
         <a href="{{ route('marketplace.seller.listings.create') }}">Post a product</a>
         <a href="{{ route('marketplace.seller.listings.create', ['offer' => 'service']) }}">Offer a service</a>
