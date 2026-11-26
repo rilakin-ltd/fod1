@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
     @include('marketplace.partials.head')
+    @include('marketplace.partials.page-transitions')
 </head>
 <body class="mp-body">
     @include('marketplace.partials.header')
 
     <main class="mp-main" id="main">
-        @yield('content')
+        <div class="mp-page-shell">
+            @yield('content')
+        </div>
     </main>
 
     @include('marketplace.partials.footer')

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('landingpage.partials.seo-head', ['seoPage' => $seoPage ?? 'home'])
     @include('partials.brand-font')
+    @include('partials.site-motion')
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
