@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -26,6 +28,8 @@ class User extends Authenticatable
         'email',
         'google_id',
         'phone',
+        'avatar_path',
+        'cover_path',
         'password',
         'role',
     ];
@@ -82,5 +86,30 @@ class User extends Authenticatable
     public function favouriteListingIds(): array
     {
         return $this->listingFavourites()->pluck('listing_id')->all();
+    }
+
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar_path
+            ? Storage::disk('public')->url($this->avatar_path)
+            : null;
+    }
+
+    public function coverUrl(): ?string
+    {
+        return $this->cover_path
+            ? Storage::disk('public')->url($this->cover_path)
+            : null;
+    }
+
+    public function profileInitials(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->name)) ?: [];
+        $initials = '';
+        foreach (array_slice($parts, 0, 2) as $part) {
+            $initials .= Str::upper(Str::substr($part, 0, 1));
+        }
+
+        return $initials !== '' ? $initials : '?';
     }
 }

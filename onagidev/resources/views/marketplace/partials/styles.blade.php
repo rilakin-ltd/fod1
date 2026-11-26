@@ -1345,4 +1345,139 @@
         gap: 0.5rem;
         margin-top: 0.5rem;
     }
+
+    .mp-profile-header {
+        margin-bottom: 1.25rem;
+    }
+    .mp-profile-cover {
+        height: 168px;
+        border-radius: var(--mp-radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--mp-border);
+        background: var(--mp-input-bg, #e8edea);
+    }
+    .mp-profile-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .mp-profile-cover--default {
+        background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #081c15 100%);
+    }
+    .mp-profile-header-body {
+        display: flex;
+        align-items: flex-end;
+        gap: 1rem;
+        margin-top: -2.75rem;
+        padding: 0 0.25rem 0.5rem;
+        position: relative;
+        z-index: 1;
+    }
+    .mp-profile-avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        border: 3px solid var(--mp-white);
+        box-shadow: var(--mp-shadow-md);
+        overflow: hidden;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--mp-white);
+    }
+    .mp-profile-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .mp-profile-avatar--initials {
+        background: #1b4332;
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.65rem;
+        letter-spacing: 0.04em;
+    }
+    .mp-profile-header-text {
+        padding-bottom: 0.35rem;
+        min-width: 0;
+    }
+    .mp-profile-header-subtitle {
+        margin: 0.25rem 0 0;
+        font-size: 0.88rem;
+        color: var(--mp-muted);
+    }
+    .mp-account-section-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--mp-text-strong, var(--mp-midnight));
+        margin-bottom: 0.65rem;
+    }
+    .mp-account-photos-form {
+        margin-top: 1rem;
+    }
+    .mp-account-photo-fields {
+        display: grid;
+        gap: 1rem;
+        margin: 1rem 0;
+    }
+    @media (min-width: 640px) {
+        .mp-account-photo-fields {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    .mp-account-photo-preview {
+        margin-top: 0.65rem;
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid var(--mp-border);
+    }
+    .mp-account-photo-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .mp-account-photo-preview--cover {
+        width: 100%;
+        max-width: 280px;
+        height: 72px;
+        border-radius: var(--mp-radius);
+    }
+    .mp-shop-row {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 1rem 1.25rem;
+        background: var(--mp-white);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius-lg);
+        text-decoration: none;
+        color: inherit;
+    }
+    .mp-shop-row:hover {
+        text-decoration: none;
+        border-color: rgba(27, 67, 50, 0.35);
+    }
+    .mp-shop-row-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #1b4332;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+    .mp-shop-row-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
 </style>

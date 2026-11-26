@@ -91,7 +91,7 @@ class ListingBrowseController extends Controller
     public function shops(): View
     {
         $shops = SellerProfile::query()
-            ->with('county')
+            ->with(['county', 'user'])
             ->withCount(['listings as published_listings_count' => function ($query) {
                 $query->where('status', ListingStatus::Published)
                     ->where('moderation_status', ListingModerationStatus::Approved);
@@ -112,7 +112,7 @@ class ListingBrowseController extends Controller
         }
 
         $profile = SellerProfile::query()
-            ->with('county')
+            ->with(['county', 'user'])
             ->where('slug', $slug)
             ->where('status', SellerStatus::Active)
             ->firstOrFail();

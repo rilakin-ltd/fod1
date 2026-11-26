@@ -5,15 +5,22 @@ namespace App\Http\Controllers\Marketplace\Auth;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Marketplace\UserProfileMediaUploader;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Laravel\Socialite\Contracts\User as GoogleUserContract;
 use Laravel\Socialite\Facades\Socialite;
 use Symfony\Component\HttpFoundation\RedirectResponse as SymfonyRedirectResponse;
 
 class GoogleAuthController extends Controller
 {
+    public function __construct(
+        private UserProfileMediaUploader $profileMedia,
+    ) {
+    }
+
     public function redirect(): SymfonyRedirectResponse|RedirectResponse
     {
         if (! config('services.google.client_id') || ! config('services.google.client_secret')) {
@@ -49,14 +56,7 @@ class GoogleAuthController extends Controller
         }
 
         if ($user) {
-            if (! $user->google_id) {
-                $user->google_id = $googleUser->getId();
-            }
-            if (! $user->name && $googleUser->getName()) {
-                $user->name = $googleUser->getName();
-            }
-            $user->email_verified_at = $user->email_verified_at ?? now();
-            $user->save();
+            $this->linkGoogleAccount($user, $googleUser, $email);
         } else {
             $user = User::query()->create([
                 'name' => $googleUser->getName() ?: 'Google user',
@@ -67,12 +67,43 @@ class GoogleAuthController extends Controller
                 'role' => UserRole::Buyer,
                 'email_verified_at' => now(),
             ]);
+
+            $this->importGoogleAvatar($user, $googleUser);
         }
 
-        Auth::login($user, true);
+        Auth::login($user->fresh(), true);
 
         request()->session()->regenerate();
 
         return redirect()->intended(route('marketplace.account'));
+    }
+
+    private function linkGoogleAccount(User $user, GoogleUserContract $googleUser, string $email): void
+    {
+        $user->google_id = $googleUser->getId();
+        $user->email_verified_at = $user->email_verified_at ?? now();
+
+        if ($googleUser->getName()) {
+            $user->name = $googleUser->getName();
+        }
+
+        if (strcasecmp($user->email, $email) === 0) {
+            $user->email = $email;
+        }
+
+        $user->save();
+
+        $this->importGoogleAvatar($user, $googleUser);
+    }
+
+    private function importGoogleAvatar(User $user, GoogleUserContract $googleUser): void
+    {
+        $avatarUrl = $googleUser->getAvatar();
+        if (! $avatarUrl) {
+            return;
+        }
+
+        $user->refresh();
+        $this->profileMedia->importAvatarFromUrl($user, $avatarUrl, replace: false);
     }
 }

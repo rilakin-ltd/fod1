@@ -467,6 +467,16 @@
     html[data-theme='dark'] .mp-listing-image-tile img {
         background: var(--mp-white);
     }
+    html[data-theme='dark'] .mp-profile-avatar {
+        border-color: var(--mp-white);
+    }
+    html[data-theme='dark'] .mp-profile-avatar--initials,
+    html[data-theme='dark'] .mp-shop-row-avatar {
+        background: #2d6a4f;
+    }
+    html[data-theme='dark'] .mp-profile-cover--default {
+        background: linear-gradient(135deg, #081c15 0%, #1b4332 55%, #2d6a4f 100%);
+    }
     html[data-theme='dark'] .mp-brand {
         color: var(--color-heading);
     }
