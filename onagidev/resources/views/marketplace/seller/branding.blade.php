@@ -26,6 +26,7 @@
         class="mp-form-card"
     >
         @csrf
+        <input type="hidden" name="shop_cover_aspect" id="shop_cover_aspect" value="{{ old('shop_cover_aspect', $seller->cover_aspect ?? 'banner-standard') }}">
         <h2 class="mp-account-section-title">Storefront photos</h2>
         <p class="mp-field-hint" style="margin-top:0;">
             Shown on your shop page and in the shops directory. Drag and drop images into each area, or click to browse.
@@ -37,6 +38,7 @@
                 'name' => 'shop_avatar',
                 'label' => 'Shop logo / profile image',
                 'variant' => 'avatar',
+                'crop' => 'avatar',
                 'hint' => 'Square logo works best. Max 2 MB.',
                 'previewId' => 'shop-avatar-preview',
             ])
@@ -58,6 +60,8 @@
                 'name' => 'shop_cover',
                 'label' => 'Shop cover photo',
                 'variant' => 'cover',
+                'crop' => 'cover',
+                'aspectField' => 'shop_cover_aspect',
                 'hint' => 'Wide banner for your shop header. Max 5 MB.',
                 'previewId' => 'shop-cover-preview',
             ])
@@ -79,6 +83,12 @@
     </form>
 @endsection
 
+@push('head')
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+@endpush
+
 @push('scripts')
+    @include('marketplace.partials.image-crop-modal')
+    @include('marketplace.partials.image-crop-script')
     @include('marketplace.partials.dropzone-file-script')
 @endpush

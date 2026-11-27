@@ -1174,6 +1174,102 @@
         padding: 0.35rem 0.65rem;
         font-size: 0.8rem;
     }
+    .mp-admin-dl {
+        display: grid;
+        grid-template-columns: minmax(8rem, 11rem) 1fr;
+        gap: 0.45rem 1rem;
+        margin: 0.75rem 0 0;
+        font-size: 0.9rem;
+    }
+    .mp-admin-dl dt {
+        font-weight: 700;
+        color: var(--mp-muted);
+    }
+    .mp-admin-dl dd {
+        margin: 0;
+        color: var(--mp-slate);
+    }
+    .mp-admin-mono {
+        font-size: 0.78rem;
+        word-break: break-all;
+    }
+    .mp-admin-search-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-top: 0.5rem;
+    }
+    .mp-admin-search-form .mp-input {
+        flex: 1 1 220px;
+        min-width: 200px;
+    }
+    .mp-admin-table-wrap {
+        overflow-x: auto;
+    }
+    .mp-admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+    }
+    .mp-admin-table th,
+    .mp-admin-table td {
+        text-align: left;
+        padding: 0.55rem 0.65rem;
+        border-bottom: 1px solid var(--mp-border, #e2e8f0);
+        vertical-align: middle;
+    }
+    .mp-admin-table th {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--mp-muted);
+    }
+    .mp-admin-table tr.is-muted {
+        opacity: 0.65;
+    }
+    .mp-admin-pill {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.12rem 0.4rem;
+        border-radius: 4px;
+        background: #ecfdf5;
+        color: var(--mp-emerald-dark, #047857);
+        margin-right: 0.25rem;
+    }
+    .mp-admin-pill-muted {
+        background: #f1f5f9;
+        color: var(--mp-muted);
+    }
+    .mp-admin-tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        padding: 0.2rem 0.45rem;
+        margin: 0.15rem 0.35rem 0.15rem 0;
+        border-radius: 6px;
+        background: var(--mp-surface, #f8fafc);
+        border: 1px solid var(--mp-border, #e2e8f0);
+    }
+    .mp-admin-field-list {
+        list-style: none;
+        margin: 0.75rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.85rem;
+    }
+    .mp-admin-field-list li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.65rem;
+        align-items: center;
+    }
+    .mp-admin-nav .mp-seller-badge {
+        background: #1e293b;
+        color: #f8fafc;
+    }
     .mp-offer-badge {
         display: inline-block;
         font-size: 0.68rem;
@@ -1351,13 +1447,28 @@
         position: relative;
     }
     .mp-profile-cover {
-        height: 152px;
+        width: 100%;
+        height: auto;
+        max-height: 240px;
+        aspect-ratio: 16 / 9;
         border-radius: var(--mp-radius-lg);
         overflow: hidden;
         border: 1px solid var(--mp-border);
         background: var(--mp-input-bg, #e8edea);
         position: relative;
         z-index: 0;
+    }
+    .mp-profile-cover--banner-wide {
+        aspect-ratio: 3 / 1;
+        max-height: 200px;
+    }
+    .mp-profile-cover--banner-standard {
+        aspect-ratio: 16 / 9;
+        max-height: 220px;
+    }
+    .mp-profile-cover--banner-compact {
+        aspect-ratio: 2 / 1;
+        max-height: 210px;
     }
     .mp-profile-cover img {
         width: 100%;
@@ -1729,5 +1840,98 @@
     }
     .mp-seller-workspace-switch select {
         margin-top: 0.35rem;
+    }
+    body.mp-crop-modal-open {
+        overflow: hidden;
+    }
+    .mp-crop-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1400;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    .mp-crop-modal[hidden] {
+        display: none !important;
+    }
+    .mp-crop-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 28, 21, 0.55);
+    }
+    .mp-crop-modal-panel {
+        position: relative;
+        width: min(640px, 100%);
+        max-height: min(92vh, 780px);
+        background: var(--mp-bg);
+        border-radius: var(--mp-radius-lg);
+        border: 1px solid var(--mp-border);
+        box-shadow: var(--mp-shadow-lg, 0 18px 48px rgba(0,0,0,0.18));
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .mp-crop-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--mp-border);
+    }
+    .mp-crop-modal-title {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+    }
+    .mp-crop-modal-close {
+        border: none;
+        background: transparent;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        color: var(--mp-muted);
+    }
+    .mp-crop-modal-toolbar {
+        padding: 0.75rem 1rem 0;
+    }
+    .mp-crop-aspect-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .mp-crop-aspect-btn {
+        border: 1px solid var(--mp-border);
+        background: var(--mp-bg);
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--mp-text-strong, var(--mp-midnight));
+    }
+    .mp-crop-aspect-btn.is-active {
+        border-color: var(--mp-accent, #1b4332);
+        color: var(--mp-accent, #1b4332);
+        background: rgba(27, 67, 50, 0.08);
+    }
+    .mp-crop-stage {
+        padding: 1rem;
+        flex: 1;
+        min-height: 280px;
+        max-height: 52vh;
+        background: #0b1f17;
+    }
+    .mp-crop-stage img {
+        display: block;
+        max-width: 100%;
+    }
+    .mp-crop-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        padding: 0.85rem 1rem;
+        border-top: 1px solid var(--mp-border);
     }
 </style>

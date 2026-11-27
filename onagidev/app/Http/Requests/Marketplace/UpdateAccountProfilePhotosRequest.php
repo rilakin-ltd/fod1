@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Marketplace;
 
+use App\Support\Marketplace\CoverAspect;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateAccountProfilePhotosRequest extends FormRequest
 {
@@ -21,6 +23,7 @@ class UpdateAccountProfilePhotosRequest extends FormRequest
             'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'remove_avatar' => ['sometimes', 'boolean'],
             'remove_cover' => ['sometimes', 'boolean'],
+            'cover_aspect' => ['nullable', Rule::in(array_keys(CoverAspect::PRESETS))],
         ];
     }
 }

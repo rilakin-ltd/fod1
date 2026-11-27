@@ -32,6 +32,8 @@ class CategoryCatalogueIndexBuilder
                 'catalogue_version' => (string) ($catalogue['catalogue_version'] ?? ''),
                 'locale' => (string) ($catalogue['locale'] ?? 'en-KE'),
                 'currency' => (string) ($catalogue['currency'] ?? 'KES'),
+                'source' => (string) ($catalogue['source'] ?? ''),
+                'stats' => is_array($catalogue['stats'] ?? null) ? $catalogue['stats'] : [],
             ],
             'roots' => $roots,
             'nodes' => $nodes,

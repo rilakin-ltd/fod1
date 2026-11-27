@@ -19,3 +19,4 @@
 <meta name="theme-color" content="#1B4332">
 @include('marketplace.partials.styles')
 @include('partials.theme-styles')
+@stack('head')

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Marketplace;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Marketplace\UpdateAccountProfilePhotosRequest;
 use App\Services\Marketplace\UserProfileMediaUploader;
+use App\Support\Marketplace\CoverAspect;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -45,6 +46,12 @@ class AccountController extends Controller
 
         if ($request->hasFile('cover')) {
             $this->media->storeCover($user, $request->file('cover'));
+        }
+
+        if ($request->filled('cover_aspect')) {
+            $user->update([
+                'cover_aspect' => CoverAspect::normalize($request->string('cover_aspect')->toString()),
+            ]);
         }
 
         return redirect()

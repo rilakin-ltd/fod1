@@ -8,6 +8,9 @@
 
     $coverUrl = $sellerProfile?->publicCoverUrl() ?? $profileUser?->coverUrl();
     $avatarUrl = $sellerProfile?->publicAvatarUrl() ?? $profileUser?->avatarUrl();
+    $coverAspectClass = $sellerProfile
+        ? \App\Support\Marketplace\CoverAspect::cssClass($sellerProfile->publicCoverAspect())
+        : \App\Support\Marketplace\CoverAspect::cssClass($profileUser?->cover_aspect ?? 'banner-standard');
 
     $initials = '';
     if (! $avatarUrl) {
@@ -21,7 +24,7 @@
     }
 @endphp
 <div class="mp-profile-header">
-    <div class="mp-profile-cover{{ $coverUrl ? '' : ' mp-profile-cover--default' }}">
+    <div class="mp-profile-cover {{ $coverAspectClass }}{{ $coverUrl ? '' : ' mp-profile-cover--default' }}">
         @if ($coverUrl)
             <img src="{{ $coverUrl }}" alt="">
         @endif

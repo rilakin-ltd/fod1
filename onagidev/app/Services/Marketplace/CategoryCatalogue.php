@@ -371,6 +371,81 @@ class CategoryCatalogue
         return $this->node($categoryId)['name'] ?? null;
     }
 
+    /**
+     * @return array<string, int|string>
+     */
+    public function adminCatalogueSnapshot(): array
+    {
+        $indexed = $this->index();
+        $nodes = $indexed['nodes'];
+        $selectableActive = 0;
+        $inactive = 0;
+
+        foreach ($nodes as $node) {
+            if (($node['selectable'] ?? false) && ($node['active'] ?? true)) {
+                $selectableActive++;
+            }
+            if (! ($node['active'] ?? true)) {
+                $inactive++;
+            }
+        }
+
+        $meta = $indexed['meta'];
+        $fileStats = is_array($meta['stats'] ?? null) ? $meta['stats'] : [];
+
+        return [
+            'catalogue_version' => (string) ($meta['catalogue_version'] ?? ''),
+            'schema_version' => (string) ($meta['schema_version'] ?? ''),
+            'locale' => (string) ($meta['locale'] ?? ''),
+            'currency' => (string) ($meta['currency'] ?? ''),
+            'file_path' => $this->filePath(),
+            'sha256' => $this->sha256(),
+            'indexed_nodes' => count($nodes),
+            'indexed_roots' => count($indexed['roots']),
+            'selectable_active' => $selectableActive,
+            'inactive_nodes' => $inactive,
+            'navigation_aliases' => count($indexed['aliases_by_parent'] ?? []),
+            'field_definitions' => count($indexed['fields'] ?? []),
+            'field_profiles' => count($indexed['field_profiles'] ?? []),
+            'listing_types' => count($indexed['listing_types'] ?? []),
+            'json_stats' => $fileStats,
+        ];
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function searchNodes(string $query, int $limit = 50): array
+    {
+        $needle = mb_strtolower(trim($query));
+        if ($needle === '') {
+            return [];
+        }
+
+        $matches = [];
+        foreach ($this->index()['nodes'] as $id => $node) {
+            $name = mb_strtolower((string) ($node['name'] ?? ''));
+            $idLower = mb_strtolower($id);
+            $slug = mb_strtolower((string) ($node['slug'] ?? ''));
+
+            if (
+                str_contains($name, $needle)
+                || str_contains($idLower, $needle)
+                || ($slug !== '' && str_contains($slug, $needle))
+            ) {
+                $matches[] = $this->navigationPayload($node, withCounts: false);
+            }
+
+            if (count($matches) >= $limit) {
+                break;
+            }
+        }
+
+        usort($matches, fn (array $a, array $b) => strcasecmp($a['name'], $b['name']));
+
+        return $matches;
+    }
+
     public function publishedListingCountForNode(string $nodeId): int
     {
         $leafIds = $this->browseLeafIds($nodeId);

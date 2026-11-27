@@ -6,6 +6,8 @@ use App\Http\Controllers\Marketplace\Api\ListingCatalogueController;
 use App\Http\Controllers\Marketplace\EnquiryController;
 use App\Http\Controllers\Marketplace\FavouriteController;
 use App\Http\Controllers\Marketplace\InboxController;
+use App\Http\Controllers\Marketplace\Admin\CategoryCatalogueAdminController;
+use App\Http\Controllers\Marketplace\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Marketplace\Admin\ListingModerationController;
 use App\Http\Controllers\Marketplace\Auth\GoogleAuthController;
 use App\Http\Controllers\Marketplace\Auth\LoginController;
@@ -97,6 +99,11 @@ Route::name('marketplace.')->group(function () {
         });
 
         Route::prefix('admin')->name('admin.')->middleware('marketplace.admin')->group(function () {
+            Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+            Route::get('/categories', [CategoryCatalogueAdminController::class, 'index'])->name('categories.index');
+            Route::get('/categories/{id}', [CategoryCatalogueAdminController::class, 'show'])
+                ->where('id', '.*')
+                ->name('categories.show');
             Route::get('/listings/pending', [ListingModerationController::class, 'index'])->name('listings.pending');
             Route::post('/listings/{listing}/approve', [ListingModerationController::class, 'approve'])->name('listings.approve');
             Route::post('/listings/{listing}/reject', [ListingModerationController::class, 'reject'])->name('listings.reject');

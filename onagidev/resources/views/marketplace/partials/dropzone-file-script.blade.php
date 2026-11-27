@@ -5,6 +5,9 @@
         var filenameEl = zone.querySelector('[data-dropzone-filename]');
         var field = zone.closest('.mp-dropzone-field');
         var previewId = field ? field.querySelector('.mp-dropzone-preview') : null;
+        var cropMode = field ? field.getAttribute('data-crop-mode') : null;
+        var aspectFieldId = field ? field.getAttribute('data-crop-aspect-field') : null;
+        var aspectInput = aspectFieldId ? document.getElementById(aspectFieldId) : null;
         if (!input) return;
 
         function showName(file) {
@@ -29,17 +32,27 @@
 
         function assignFile(file) {
             if (!file) return;
-            try {
-                var dt = new DataTransfer();
-                dt.items.add(file);
-                input.files = dt.files;
-            } catch (e) {
+
+            function commit(croppedFile) {
+                try {
+                    var dt = new DataTransfer();
+                    dt.items.add(croppedFile);
+                    input.files = dt.files;
+                } catch (e) {
+                    return;
+                }
+                showName(croppedFile);
+                previewFile(croppedFile);
+                zone.classList.add('is-filled');
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            if (cropMode && window.MpImageCrop && file.type.startsWith('image/')) {
+                window.MpImageCrop.open(file, cropMode, commit, aspectInput);
                 return;
             }
-            showName(file);
-            previewFile(file);
-            zone.classList.add('is-filled');
-            input.dispatchEvent(new Event('change', { bubbles: true }));
+
+            commit(file);
         }
 
         zone.addEventListener('click', function (e) {
@@ -56,6 +69,12 @@
 
         input.addEventListener('change', function () {
             var file = input.files && input.files[0];
+            if (!file) return;
+            if (cropMode && window.MpImageCrop) {
+                input.value = '';
+                assignFile(file);
+                return;
+            }
             showName(file);
             if (file) previewFile(file);
         });

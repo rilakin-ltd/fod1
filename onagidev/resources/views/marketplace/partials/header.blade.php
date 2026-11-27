@@ -29,7 +29,9 @@
                     @endif
                 </a>
                 <a href="{{ route('marketplace.account') }}" class="mp-btn mp-btn-outline">Account</a>
-                @if (auth()->user()->hasSellerAccess())
+                @if (auth()->user()->isAdmin())
+                    <a href="{{ route('marketplace.admin.dashboard') }}" class="mp-btn mp-btn-outline">Admin</a>
+                @elseif (auth()->user()->hasSellerAccess())
                     <a href="{{ route('marketplace.seller.dashboard') }}" class="mp-btn mp-btn-outline">Dashboard</a>
                 @endif
             @else

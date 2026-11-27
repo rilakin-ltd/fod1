@@ -26,6 +26,7 @@
                 class="mp-form-card mp-account-photos-form"
             >
                 @csrf
+                <input type="hidden" name="cover_aspect" id="cover_aspect" value="{{ old('cover_aspect', $user->cover_aspect ?? 'banner-standard') }}">
                 <h2 class="mp-account-section-title">Profile photos</h2>
                 <p class="mp-field-hint" style="margin-top:0;">
                     Your personal picture and cover (for your account). They are <strong>not</strong> the same as your shop logo and cover — sellers manage those under
@@ -42,6 +43,7 @@
                         'name' => 'avatar',
                         'label' => 'Profile picture',
                         'variant' => 'avatar',
+                        'crop' => 'avatar',
                         'hint' => 'Drag & drop or click. Max 2 MB.',
                         'previewId' => 'avatar-preview',
                     ])
@@ -63,6 +65,8 @@
                         'name' => 'cover',
                         'label' => 'Cover photo',
                         'variant' => 'cover',
+                        'crop' => 'cover',
+                        'aspectField' => 'cover_aspect',
                         'hint' => 'Drag & drop or click. Max 5 MB.',
                         'previewId' => 'cover-preview',
                     ])
@@ -144,9 +148,11 @@
             @endif
 
             @if ($user->isAdmin())
-                <p style="margin-top:1rem;">
-                    <a href="{{ route('marketplace.admin.listings.pending') }}">Moderate pending listings</a>
-                </p>
+                <div class="mp-cta" style="margin-top:1rem;text-align:left;">
+                    <h3>Platform admin</h3>
+                    <p>Review activity, moderation, and the JSON category catalogue.</p>
+                    <a href="{{ route('marketplace.admin.dashboard') }}" class="mp-btn mp-btn-outline" style="margin-top:0.5rem;">Open admin dashboard</a>
+                </div>
             @endif
 
             <form method="post" action="{{ route('marketplace.logout') }}" style="margin-top:1.5rem;">
@@ -157,6 +163,12 @@
     </section>
 @endsection
 
+@push('head')
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+@endpush
+
 @push('scripts')
+    @include('marketplace.partials.image-crop-modal')
+    @include('marketplace.partials.image-crop-script')
     @include('marketplace.partials.dropzone-file-script')
 @endpush

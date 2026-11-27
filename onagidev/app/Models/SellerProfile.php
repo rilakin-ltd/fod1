@@ -20,6 +20,7 @@ class SellerProfile extends Model
         'display_name',
         'avatar_path',
         'cover_path',
+        'cover_aspect',
         'county_id',
         'town',
         'description',
@@ -158,6 +159,19 @@ class SellerProfile extends Model
     public function publicCoverUrl(): ?string
     {
         return $this->coverUrl() ?? $this->user?->coverUrl();
+    }
+
+    public function publicCoverAspect(): string
+    {
+        if ($this->cover_path) {
+            return \App\Support\Marketplace\CoverAspect::normalize($this->cover_aspect);
+        }
+
+        if ($this->user?->cover_path) {
+            return \App\Support\Marketplace\CoverAspect::normalize($this->user->cover_aspect);
+        }
+
+        return 'banner-standard';
     }
 
     public function publicAvatarInitials(): string

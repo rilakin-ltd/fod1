@@ -31,6 +31,7 @@ class User extends Authenticatable
         'phone',
         'avatar_path',
         'cover_path',
+        'cover_aspect',
         'password',
         'role',
     ];
