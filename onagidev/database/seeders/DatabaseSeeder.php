@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
             MarketplaceSettingsSeeder::class,
             MarketplaceAdminSeeder::class,
             DemoListingSeeder::class,
+            MarketplaceCatalogueSampleSeeder::class,
+            LatestPhones2026Seeder::class,
         ]);
     }
 }
