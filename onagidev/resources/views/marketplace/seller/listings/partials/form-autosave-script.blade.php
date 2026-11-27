@@ -29,6 +29,7 @@
             'town',
             'price_type',
             'price',
+            'compare_at_price',
             'condition',
             'stock_quantity',
             'description',
@@ -47,6 +48,10 @@
             });
             if (otherCategoryEl) {
                 payload.listing_attributes_other_category_detail = otherCategoryEl.value;
+            }
+            var discountCheck = form.querySelector('#has_discount');
+            if (discountCheck) {
+                payload.has_discount = discountCheck.checked ? '1' : '0';
             }
             return payload;
         }
@@ -67,6 +72,11 @@
             });
             if (otherCategoryEl && Object.prototype.hasOwnProperty.call(payload, 'listing_attributes_other_category_detail')) {
                 otherCategoryEl.value = payload.listing_attributes_other_category_detail;
+            }
+            var discountCheck = form.querySelector('#has_discount');
+            if (discountCheck && Object.prototype.hasOwnProperty.call(payload, 'has_discount')) {
+                discountCheck.checked = payload.has_discount === '1' || payload.has_discount === true;
+                discountCheck.dispatchEvent(new Event('change'));
             }
         }
 

@@ -50,7 +50,7 @@
                     @endif
                     <span class="mp-badge">{{ $listing->status->label() }}</span>
                     <h1 class="mp-page-title" style="margin-top:0.75rem;">{{ $listing->title }}</h1>
-                    <p class="mp-price">{{ $listing->formattedPrice() }}</p>
+                    @include('marketplace.partials.listing-price', ['listing' => $listing, 'variant' => 'detail'])
                     <div class="mp-meta">
                         <span><i data-lucide="map-pin" style="width:14px;height:14px;vertical-align:-2px;"></i> {{ $listing->county?->name }}, {{ $listing->town }}</span>
                         <span>{{ number_format($listing->views_count) }} views</span>

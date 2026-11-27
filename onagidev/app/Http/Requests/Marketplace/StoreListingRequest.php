@@ -16,12 +16,21 @@ class StoreListingRequest extends FormRequest
         return $this->user() !== null;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if (! $this->boolean('has_discount')) {
+            $this->merge(['compare_at_price' => null]);
+        }
+    }
+
     /**
      * @return array<string, mixed>
      */
     public function rules(): array
     {
         $isService = $this->input('offer_type') === ListingOfferType::Service->value;
+        $isContact = $this->input('price_type') === PriceType::Contact->value;
+        $discountOn = $this->boolean('has_discount') && ! $isContact;
 
         return [
             'offer_type' => ['required', Rule::enum(ListingOfferType::class)],
@@ -38,6 +47,25 @@ class StoreListingRequest extends FormRequest
                 'max:160',
             ],
             'price' => ['nullable', 'numeric', 'min:0', 'required_unless:price_type,contact'],
+            'has_discount' => ['sometimes', 'boolean'],
+            'compare_at_price' => [
+                Rule::requiredIf($discountOn),
+                'nullable',
+                'numeric',
+                'min:0',
+                function (string $attribute, mixed $value, \Closure $fail) use ($discountOn): void {
+                    if (! $discountOn || $value === null) {
+                        return;
+                    }
+                    $price = $this->input('price');
+                    if ($price === null || $price === '') {
+                        return;
+                    }
+                    if ((float) $value <= (float) $price) {
+                        $fail('Was price must be higher than the new price.');
+                    }
+                },
+            ],
             'price_type' => ['required', Rule::enum(PriceType::class)],
             'condition' => [
                 Rule::requiredIf(! $isService),

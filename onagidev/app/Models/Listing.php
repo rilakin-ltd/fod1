@@ -38,6 +38,7 @@ class Listing extends Model
         'description',
         'service_specialty',
         'price',
+        'compare_at_price',
         'price_type',
         'condition',
         'stock_quantity',
@@ -53,6 +54,7 @@ class Listing extends Model
     {
         return [
             'price' => 'decimal:2',
+            'compare_at_price' => 'decimal:2',
             'offer_type' => ListingOfferType::class,
             'price_type' => PriceType::class,
             'condition' => ListingCondition::class,
@@ -221,9 +223,33 @@ class Listing extends Model
         return $this->stock_quantity === null || $this->stock_quantity > 0;
     }
 
+    public function hasDiscount(): bool
+    {
+        return $this->compare_at_price !== null
+            && $this->price !== null
+            && (float) $this->compare_at_price > (float) $this->price;
+    }
+
+    public function discountPercent(): ?int
+    {
+        if (! $this->hasDiscount()) {
+            return null;
+        }
+
+        $old = (float) $this->compare_at_price;
+        $new = (float) $this->price;
+
+        return (int) round((1 - ($new / $old)) * 100);
+    }
+
+    public function currencySymbol(): string
+    {
+        return (string) config('marketplace.currency_symbol', 'KSh');
+    }
+
     public function formattedPrice(): string
     {
-        $symbol = config('marketplace.currency_symbol', 'KSh');
+        $symbol = $this->currencySymbol();
 
         return match ($this->price_type) {
             PriceType::Contact => 'Contact for price',
@@ -234,6 +260,15 @@ class Listing extends Model
                 ? $symbol . ' ' . number_format((float) $this->price)
                 : $symbol . ' —',
         };
+    }
+
+    public function formattedCompareAtPrice(): ?string
+    {
+        if (! $this->hasDiscount()) {
+            return null;
+        }
+
+        return $this->currencySymbol().' '.number_format((float) $this->compare_at_price);
     }
 
     /**

@@ -85,11 +85,7 @@
             @error('price_type')<p class="mp-field-error">{{ $message }}</p>@enderror
         </div>
 
-        <div class="mp-field">
-            <label for="price">Price (KES)</label>
-            <input id="price" name="price" type="number" min="0" step="1" class="mp-input" value="{{ old('price', $listing->price) }}">
-            @error('price')<p class="mp-field-error">{{ $message }}</p>@enderror
-        </div>
+        @include('marketplace.seller.listings.partials.discount-fields')
 
         @unless ($isService)
             <div class="mp-field">
@@ -187,6 +183,7 @@
 
 @push('scripts')
     @include('marketplace.seller.listings.partials.image-preview-script')
+    @include('marketplace.seller.listings.partials.discount-fields-script')
     @include('marketplace.seller.listings.partials.form-autosave-script')
     @include('marketplace.seller.listings.partials.category-cascade-script')
 @endpush

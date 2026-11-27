@@ -13,7 +13,7 @@
         </div>
         <div class="mp-listing-card-body">
             <h3>{{ $listing->title }}</h3>
-            <p class="mp-listing-card-price">{{ $listing->formattedPrice() }}</p>
+            @include('marketplace.partials.listing-price', ['listing' => $listing, 'variant' => 'card'])
             <p class="mp-listing-card-meta">{{ $listing->metaLine() }}</p>
             <p class="mp-listing-card-seller">{{ $listing->sellerProfile?->display_name }}</p>
         </div>
@@ -56,11 +56,6 @@
         color: var(--mp-text-strong, var(--mp-midnight));
         margin-bottom: 0.35rem;
         line-height: 1.35;
-    }
-    .mp-listing-card-price {
-        font-weight: 800;
-        color: var(--mp-accent, var(--mp-emerald-dark));
-        font-size: 0.95rem;
     }
     .mp-listing-card-meta,
     .mp-listing-card-seller {

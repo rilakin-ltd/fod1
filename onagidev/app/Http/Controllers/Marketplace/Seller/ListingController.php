@@ -99,6 +99,7 @@ class ListingController extends Controller
             'description' => $data['description'],
             'service_specialty' => $data['service_specialty'] ?? null,
             'price' => $data['price_type'] === PriceType::Contact->value ? null : $data['price'] ?? null,
+            'compare_at_price' => $this->resolveCompareAtPrice($data),
             'price_type' => $data['price_type'],
             'condition' => $this->resolveCondition($data),
             'stock_quantity' => $this->resolveStockQuantity($data),
@@ -157,6 +158,7 @@ class ListingController extends Controller
             'description' => $data['description'],
             'service_specialty' => $data['service_specialty'] ?? null,
             'price' => $data['price_type'] === PriceType::Contact->value ? null : $data['price'] ?? null,
+            'compare_at_price' => $this->resolveCompareAtPrice($data),
             'price_type' => $data['price_type'],
             'condition' => $this->resolveCondition($data),
             'stock_quantity' => $this->resolveStockQuantity($data),
@@ -262,6 +264,26 @@ class ListingController extends Controller
             PriceType::Contact => 'price-on-request',
             default => 'negotiable',
         };
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function resolveCompareAtPrice(array $data): ?float
+    {
+        if (($data['price_type'] ?? null) === PriceType::Contact->value) {
+            return null;
+        }
+
+        if (! ($data['has_discount'] ?? false)) {
+            return null;
+        }
+
+        if (! isset($data['compare_at_price']) || $data['compare_at_price'] === '') {
+            return null;
+        }
+
+        return (float) $data['compare_at_price'];
     }
 
     /**

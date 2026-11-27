@@ -315,6 +315,69 @@
         font-weight: 800;
         color: var(--mp-text-strong, var(--mp-midnight));
     }
+    .mp-checkbox-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .mp-checkbox {
+        width: 1.05rem;
+        height: 1.05rem;
+        accent-color: var(--mp-accent, var(--mp-emerald-dark));
+    }
+    .mp-discount-percent {
+        margin: -0.35rem 0 0.75rem;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--mp-accent, var(--mp-emerald-dark));
+    }
+    .mp-discount-percent.is-muted {
+        font-weight: 500;
+        color: var(--mp-muted);
+    }
+    .mp-listing-price--card .mp-listing-price-now {
+        font-weight: 800;
+        color: var(--mp-accent, var(--mp-emerald-dark));
+        font-size: 0.95rem;
+        margin: 0;
+    }
+    .mp-listing-price--detail .mp-listing-price-now {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--mp-text-strong, var(--mp-midnight));
+        margin: 0;
+    }
+    .mp-listing-price-row {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.2rem;
+    }
+    .mp-listing-price-was {
+        font-size: 0.82rem;
+        color: var(--mp-muted);
+        text-decoration: line-through;
+    }
+    .mp-listing-price--detail .mp-listing-price-was {
+        font-size: 1rem;
+    }
+    .mp-listing-price-badge {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 0.15rem 0.4rem;
+        border-radius: 4px;
+        background: #fef2f2;
+        color: #b91c1c;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+    .mp-listing-price--detail .mp-listing-price-badge {
+        font-size: 0.75rem;
+    }
     .mp-meta {
         display: flex;
         flex-wrap: wrap;
