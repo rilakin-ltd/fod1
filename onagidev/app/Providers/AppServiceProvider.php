@@ -9,6 +9,7 @@ use App\Services\Marketplace\CategoryCatalogueValidator;
 use App\Services\Marketplace\CategoryFormResolver;
 use App\Services\Marketplace\ListingCatalogueAttributesValidator;
 use App\Support\Marketplace\InboxStats;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -32,6 +33,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Paginator::defaultView('marketplace.partials.pagination');
+        Paginator::defaultSimpleView('marketplace.partials.pagination');
+
         Gate::policy(Listing::class, ListingPolicy::class);
 
         if (config('app.url')) {

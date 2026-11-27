@@ -18,21 +18,8 @@
             @endif
 
             <div class="mp-detail">
-                <div>
-                    @if ($listing->images->isNotEmpty())
-                        <div class="mp-detail-gallery" style="padding:0;overflow:hidden;">
-                            <img src="{{ $listing->coverUrl() }}" alt="{{ $listing->title }}" style="width:100%;height:100%;object-fit:cover;">
-                        </div>
-                        @if ($listing->images->count() > 1)
-                            <div style="display:flex;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;">
-                                @foreach ($listing->images as $image)
-                                    <img src="{{ $image->url() }}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--mp-border);">
-                                @endforeach
-                            </div>
-                        @endif
-                    @else
-                        <div class="mp-detail-gallery">No images yet</div>
-                    @endif
+                <div class="mp-detail-gallery-wrap">
+                    @include('marketplace.partials.listing-detail-gallery', ['listing' => $listing])
                 </div>
                 <div>
                     @if ($listing->isService())

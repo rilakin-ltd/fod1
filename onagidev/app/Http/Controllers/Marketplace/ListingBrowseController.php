@@ -127,7 +127,8 @@ class ListingBrowseController extends Controller
             ->with(['county', 'sellerProfile', 'images'])
             ->where('seller_profile_id', $profile->id)
             ->latest('published_at')
-            ->get();
+            ->paginate(24)
+            ->withQueryString();
 
         return view('marketplace.browse.shop-show', [
             'shop' => $profile,

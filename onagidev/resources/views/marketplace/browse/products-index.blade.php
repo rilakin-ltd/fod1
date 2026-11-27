@@ -40,7 +40,7 @@
                         @include('marketplace.partials.listing-card', ['listing' => $listing])
                     @endforeach
                 </div>
-                <div style="margin-top:1.5rem;">{{ $listings->links() }}</div>
+                <div class="mp-pagination-wrap">{{ $listings->links() }}</div>
             @endif
         </div>
     </section>

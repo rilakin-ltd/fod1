@@ -24,6 +24,12 @@
     </script>
     @include('marketplace.partials.password-toggle-script')
     @include('partials.theme-script')
+    @include('marketplace.partials.listing-gallery-script')
     @stack('scripts')
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
 </body>
 </html>

@@ -52,7 +52,7 @@
                         @endif
                     @endforeach
                 </div>
-                <div style="margin-top:1.25rem;">{{ $favourites->links() }}</div>
+                <div class="mp-pagination-wrap">{{ $favourites->links() }}</div>
             @endif
         </div>
     </section>
