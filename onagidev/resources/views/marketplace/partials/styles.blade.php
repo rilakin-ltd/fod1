@@ -1348,13 +1348,16 @@
 
     .mp-profile-header {
         margin-bottom: 1.25rem;
+        position: relative;
     }
     .mp-profile-cover {
-        height: 168px;
+        height: 152px;
         border-radius: var(--mp-radius-lg);
         overflow: hidden;
         border: 1px solid var(--mp-border);
         background: var(--mp-input-bg, #e8edea);
+        position: relative;
+        z-index: 0;
     }
     .mp-profile-cover img {
         width: 100%;
@@ -1367,25 +1370,28 @@
     }
     .mp-profile-header-body {
         display: flex;
-        align-items: flex-end;
+        align-items: flex-start;
         gap: 1rem;
-        margin-top: -2.75rem;
-        padding: 0 0.25rem 0.5rem;
+        margin-top: -2.5rem;
+        padding: 0 0.35rem 0.5rem;
         position: relative;
-        z-index: 1;
+        z-index: 2;
     }
     .mp-profile-avatar {
         width: 96px;
         height: 96px;
+        margin-top: 0;
         border-radius: 50%;
-        border: 3px solid var(--mp-white);
+        border: 3px solid var(--mp-bg);
         box-shadow: var(--mp-shadow-md);
         overflow: hidden;
         flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--mp-white);
+        background: var(--mp-bg);
+        position: relative;
+        z-index: 3;
     }
     .mp-profile-avatar img {
         width: 100%;
@@ -1400,8 +1406,37 @@
         letter-spacing: 0.04em;
     }
     .mp-profile-header-text {
-        padding-bottom: 0.35rem;
+        flex: 1;
         min-width: 0;
+        padding: 2.85rem 0 0.35rem 0;
+        position: relative;
+        z-index: 2;
+    }
+    .mp-profile-header-name {
+        display: inline-block;
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+        padding: 0.12rem 0.5rem 0.18rem;
+        line-height: 1.2;
+        background: var(--mp-bg);
+        border-radius: 0.4rem;
+        box-shadow: 0 0 0 4px var(--mp-bg);
+        position: relative;
+        z-index: 2;
+    }
+    @media (max-width: 480px) {
+        .mp-profile-header-text {
+            padding-top: 2.5rem;
+        }
+        .mp-profile-avatar {
+            width: 80px;
+            height: 80px;
+        }
+        .mp-profile-header-name {
+            padding: 0.1rem 0.4rem 0.15rem;
+            box-shadow: 0 0 0 3px var(--mp-bg);
+        }
     }
     .mp-profile-header-subtitle {
         margin: 0.25rem 0 0;

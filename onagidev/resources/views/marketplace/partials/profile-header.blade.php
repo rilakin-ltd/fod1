@@ -1,6 +1,8 @@
 @php
     /** @var \App\Models\User|null $profileUser */
     /** @var \App\Models\SellerProfile|null $sellerProfile */
+    $sellerProfile = $sellerProfile ?? null;
+    $profileUser = $profileUser ?? null;
     $displayName = $displayName ?? ($sellerProfile?->display_name ?? $profileUser?->name);
     $subtitle = $subtitle ?? null;
 
@@ -33,7 +35,7 @@
             @endif
         </div>
         <div class="mp-profile-header-text">
-            <h1 class="mp-page-title" style="margin:0;">{{ $displayName }}</h1>
+            <h1 class="mp-page-title mp-profile-header-name">{{ $displayName }}</h1>
             @if ($subtitle)
                 <p class="mp-profile-header-subtitle">{{ $subtitle }}</p>
             @endif
