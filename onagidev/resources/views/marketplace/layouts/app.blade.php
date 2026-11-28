@@ -13,7 +13,15 @@
         </div>
     </main>
 
-    @include('marketplace.partials.footer')
+    @unless (request()->routeIs([
+        'marketplace.account',
+        'marketplace.account.*',
+        'marketplace.inbox.*',
+        'marketplace.seller.*',
+        'marketplace.admin.*',
+    ]))
+        @include('marketplace.partials.footer')
+    @endunless
     @include('marketplace.partials.mobile-nav')
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
