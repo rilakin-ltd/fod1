@@ -7,6 +7,8 @@
     $subtitle = $subtitle ?? null;
     $averageRating = $averageRating ?? null;
     $reviewCount = (int) ($reviewCount ?? 0);
+    $coverEditUrl = $coverEditUrl ?? null;
+    $coverEditLabel = $coverEditLabel ?? 'Edit profile';
 
     $coverUrl = $sellerProfile?->publicCoverUrl() ?? $profileUser?->coverUrl();
     $avatarUrl = $sellerProfile?->publicAvatarUrl() ?? $profileUser?->avatarUrl();
@@ -29,6 +31,11 @@
     <div class="mp-profile-cover {{ $coverAspectClass }}{{ $coverUrl ? '' : ' mp-profile-cover--default' }}">
         @if ($coverUrl)
             <img src="{{ $coverUrl }}" alt="">
+        @endif
+        @if ($coverEditUrl)
+            <a href="{{ $coverEditUrl }}" class="mp-profile-cover-edit-btn" aria-label="{{ $coverEditLabel }}">
+                <i data-lucide="pencil" style="width:18px;height:18px;" aria-hidden="true"></i>
+            </a>
         @endif
     </div>
     <div class="mp-profile-header-body">

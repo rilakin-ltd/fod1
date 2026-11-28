@@ -19,6 +19,7 @@
         'marketplace.inbox.*',
         'marketplace.seller.*',
         'marketplace.admin.*',
+        'marketplace.saved.index',
     ]))
         @include('marketplace.partials.footer')
     @endunless

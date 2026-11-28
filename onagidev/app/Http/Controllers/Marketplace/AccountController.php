@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Marketplace;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Marketplace\UpdateAccountDetailsRequest;
 use App\Http\Requests\Marketplace\UpdateAccountPhoneRequest;
 use App\Http\Requests\Marketplace\UpdateAccountProfilePhotosRequest;
 use App\Services\Marketplace\UserProfileMediaUploader;
@@ -27,8 +28,30 @@ class AccountController extends Controller
             'user' => $user,
             'likesCount' => $user->likedListingsCount(),
             'bookmarksCount' => $user->bookmarkedListingsCount(),
+        ]);
+    }
+
+    public function edit(): View
+    {
+        $user = auth()->user();
+
+        return view('marketplace.account.edit', [
+            'user' => $user,
             'phoneSplit' => app(PhoneCountryCatalog::class)->splitPhone($user->phone),
         ]);
+    }
+
+    public function updateDetails(UpdateAccountDetailsRequest $request): RedirectResponse
+    {
+        $user = $request->user();
+        $user->update([
+            'name' => $request->string('name')->toString(),
+            'email' => $request->string('email')->toString(),
+        ]);
+
+        return redirect()
+            ->route('marketplace.account.edit')
+            ->with('status', 'Account details updated.');
     }
 
     public function updatePhone(UpdateAccountPhoneRequest $request): RedirectResponse
@@ -38,7 +61,7 @@ class AccountController extends Controller
         ]);
 
         return redirect()
-            ->route('marketplace.account')
+            ->route('marketplace.account.edit')
             ->with('status', 'Phone number updated.');
     }
 
@@ -69,7 +92,7 @@ class AccountController extends Controller
         }
 
         return redirect()
-            ->route('marketplace.account')
+            ->route('marketplace.account.edit')
             ->with('status', 'Profile photos updated.');
     }
 }

@@ -3718,6 +3718,31 @@
     .mp-profile-cover--default {
         background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #081c15 100%);
     }
+    .mp-profile-cover-edit-btn {
+        position: absolute;
+        top: 0.65rem;
+        right: 0.65rem;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.35rem;
+        height: 2.35rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        background: rgba(8, 28, 21, 0.45);
+        color: #fff;
+        text-decoration: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(6px);
+        transition: background 0.15s, transform 0.15s;
+    }
+    .mp-profile-cover-edit-btn:hover {
+        background: rgba(8, 28, 21, 0.65);
+        color: #fff;
+        text-decoration: none;
+        transform: scale(1.03);
+    }
     .mp-profile-header-body {
         display: flex;
         align-items: flex-start;
@@ -3792,6 +3817,22 @@
         margin: 0.25rem 0 0;
         font-size: 0.88rem;
         color: var(--mp-muted);
+    }
+    .mp-account-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+    .mp-account-section-edit {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--mp-accent, #1b4332);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+    .mp-account-section-edit:hover {
+        color: var(--mp-emerald-dark, #14532d);
     }
     .mp-account-section-title {
         font-size: 1.05rem;

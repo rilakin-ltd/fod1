@@ -6,9 +6,9 @@
         <i data-lucide="home" style="width:20px;height:20px;"></i>
         Home
     </a>
-    <a href="{{ route('marketplace.categories.index') }}" class="{{ str_contains($routeName, 'categories') ? 'is-active' : '' }}">
-        <i data-lucide="layout-grid" style="width:20px;height:20px;"></i>
-        Categories
+    <a href="{{ route('marketplace.products.index') }}" class="{{ str_contains($routeName, 'products') ? 'is-active' : '' }}">
+        <i data-lucide="shopping-bag" style="width:20px;height:20px;"></i>
+        Products
     </a>
     <a href="{{ auth()->check() ? route('marketplace.saved.index') : route('marketplace.login') }}" class="{{ str_contains($routeName, 'saved') ? 'is-active' : '' }}">
         <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
