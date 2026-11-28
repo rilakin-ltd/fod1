@@ -56,6 +56,44 @@ class CategoryCatalog
     }
 
     /**
+     * Direct child categories for products sidebar flyouts.
+     *
+     * @return list<array{id: string, name: string, has_children: bool}>
+     */
+    public static function directChildrenForBrowse(string $parentId): array
+    {
+        $catalogue = app(CategoryCatalogue::class);
+        $parent = $catalogue->node($parentId);
+        if (! $parent) {
+            return [];
+        }
+
+        $items = [];
+        foreach ($parent['child_ids'] ?? [] as $childId) {
+            $child = $catalogue->node($childId);
+            if (! $child || ! ($child['active'] ?? true)) {
+                continue;
+            }
+            $items[] = [
+                'id' => (string) $childId,
+                'name' => (string) ($child['name'] ?? $childId),
+                'has_children' => count($child['child_ids'] ?? []) > 0,
+            ];
+        }
+
+        usort($items, fn (array $a, array $b) => strcasecmp($a['name'], $b['name']));
+
+        return $items;
+    }
+
+    public static function isAncestorOrSelf(string $ancestorId, string $categoryId): bool
+    {
+        $catalogue = app(CategoryCatalogue::class);
+
+        return in_array($ancestorId, $catalogue->ancestorIdsIncludingSelf($categoryId), true);
+    }
+
+    /**
      * @return array{slug: string, name: string, icon: string, id: string}|null
      */
     public static function findBySlug(string $slug): ?array

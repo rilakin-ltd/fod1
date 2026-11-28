@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Models\County;
 use App\Models\Listing;
 use App\Models\SellerProfile;
+use App\Services\Marketplace\CategoryCatalogue;
 use App\Support\Marketplace\CategoryCatalog;
 use App\Support\Marketplace\PublicListingQuery;
 use App\Support\Marketplace\ReservedPathSegments;
@@ -23,12 +24,46 @@ class ListingBrowseController extends Controller
     {
         $listings = PublicListingQuery::fromRequest($request)->paginate(24)->withQueryString();
 
+        $categoryRef = (string) ($request->query('category_id') ?? $request->query('category') ?? '');
+        $activeCategory = null;
+        if ($categoryRef !== '') {
+            $catalogue = app(CategoryCatalogue::class);
+            $activeCategory = $catalogue->node($categoryRef)
+                ? ['id' => $categoryRef, 'name' => $catalogue->categoryName($categoryRef) ?? $categoryRef]
+                : null;
+            if ($activeCategory === null) {
+                $root = $catalogue->findRootBySlug($categoryRef);
+                if ($root) {
+                    $activeCategory = ['id' => (string) $root['id'], 'name' => (string) ($root['name'] ?? $categoryRef)];
+                }
+            }
+        }
+
+        $categories = CategoryCatalog::rootsForViews()
+            ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)
+            ->map(function (array $root) {
+                $children = CategoryCatalog::directChildrenForBrowse($root['id']);
+                foreach ($children as $index => $child) {
+                    if ($child['has_children']) {
+                        $children[$index]['children'] = CategoryCatalog::directChildrenForBrowse($child['id']);
+                    }
+                }
+
+                return array_merge($root, [
+                    'has_children' => $children !== [],
+                    'children' => $children,
+                ]);
+            })
+            ->values();
+
         return view('marketplace.browse.products-index', [
             'listings' => $listings,
             'query' => $request->query('q', ''),
             'counties' => County::query()->active()->ordered()->get(),
             'conditions' => ListingCondition::cases(),
-            'filters' => $request->only(['category', 'county_id', 'condition', 'sort']),
+            'filters' => $request->only(['category', 'category_id', 'county_id', 'condition', 'sort']),
+            'categories' => $categories,
+            'activeCategory' => $activeCategory,
         ]);
     }
 

@@ -1,8 +1,8 @@
 <header class="mp-header">
     <div class="mp-container mp-header-inner">
         <a href="{{ route('marketplace.home') }}" class="mp-brand">
-            <strong>{{ config('marketplace.short_name') }}</strong>
-            <span>{{ config('marketplace.organization.parent_short') }} Marketplace</span>
+            <strong>{{ config('marketplace.nav.title') }}</strong>
+            <span>{{ config('marketplace.nav.subtitle') }}</span>
         </a>
 
         <div class="mp-header-search">
@@ -21,27 +21,28 @@
 
         <div class="mp-header-actions">
             @auth
-                <a href="{{ route('marketplace.saved.index') }}" class="mp-btn mp-btn-outline">Library</a>
-                <a href="{{ route('marketplace.inbox.index') }}" class="mp-btn mp-btn-outline">
-                    Inbox
-                    @if (!empty($inboxUnreadCount) && $inboxUnreadCount > 0)
-                        ({{ $inboxUnreadCount }})
-                    @endif
+                <a href="{{ route('marketplace.inbox.index') }}" class="mp-header-nav-link mp-btn-with-icon">
+                    <i data-lucide="inbox" class="mp-btn-icon" aria-hidden="true"></i>
+                    <span>
+                        Inbox
+                        @if (!empty($inboxUnreadCount) && $inboxUnreadCount > 0)
+                            ({{ $inboxUnreadCount }})
+                        @endif
+                    </span>
                 </a>
-                <a href="{{ route('marketplace.account') }}" class="mp-btn mp-btn-outline">Account</a>
+                <a href="{{ route('marketplace.account') }}" class="mp-header-nav-link mp-btn-with-icon">
+                    <i data-lucide="user" class="mp-btn-icon" aria-hidden="true"></i>
+                    <span>Account</span>
+                </a>
                 @if (auth()->user()->isAdmin())
-                    <a href="{{ route('marketplace.admin.dashboard') }}" class="mp-btn mp-btn-outline">Admin</a>
+                    <a href="{{ route('marketplace.admin.dashboard') }}" class="mp-header-nav-link">Admin</a>
                 @elseif (auth()->user()->hasSellerAccess())
-                    <a href="{{ route('marketplace.seller.dashboard') }}" class="mp-btn mp-btn-outline">Dashboard</a>
+                    <a href="{{ route('marketplace.seller.dashboard') }}" class="mp-header-nav-link">Dashboard</a>
                 @endif
             @else
-                <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Sign in</a>
+                <a href="{{ route('marketplace.login') }}" class="mp-header-nav-link">Sign in</a>
             @endauth
             @include('partials.theme-toggle')
-            <a href="{{ route('marketplace.sell') }}" class="mp-btn mp-btn-primary">
-                <i data-lucide="plus" style="width:16px;height:16px;"></i>
-                {{ auth()->check() && auth()->user()->hasSellerAccess() ? 'Sell' : 'Start selling' }}
-            </a>
         </div>
     </div>
 </header>

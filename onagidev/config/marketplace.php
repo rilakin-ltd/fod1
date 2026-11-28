@@ -4,6 +4,10 @@ return [
 
     'name' => 'Forum of Onagi Development Marketplace',
     'short_name' => 'FODM',
+    'nav' => [
+        'title' => 'Marketplace',
+        'subtitle' => 'Forum of Onagi Development',
+    ],
     'tagline' => 'Discover. Connect. Trade.',
     'subtagline' => 'Connecting People, Products and Opportunities.',
     'locale' => 'en_KE',
