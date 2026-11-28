@@ -1221,6 +1221,86 @@
         color: var(--mp-muted);
         margin-top: 0.45rem;
     }
+    .mp-thread-bubble.is-listing-context {
+        max-width: min(100%, 20rem);
+    }
+    .mp-thread-intro-note {
+        margin: 0.5rem 0 0;
+        font-size: 0.8rem;
+        color: var(--mp-slate);
+        line-height: 1.4;
+    }
+    .mp-thread-listing-preview {
+        display: grid;
+        grid-template-columns: 4.25rem 1fr;
+        gap: 0.65rem;
+        align-items: stretch;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius);
+        overflow: hidden;
+        background: var(--mp-white);
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .mp-thread-listing-preview:hover {
+        text-decoration: none;
+        border-color: rgba(27, 67, 50, 0.35);
+        box-shadow: var(--mp-shadow);
+    }
+    .mp-thread-listing-preview-media {
+        display: block;
+        min-height: 4.25rem;
+        background: var(--mp-input-bg, #f1f5f9);
+    }
+    .mp-thread-listing-preview-media img {
+        width: 100%;
+        height: 100%;
+        min-height: 4.25rem;
+        object-fit: cover;
+        display: block;
+    }
+    .mp-thread-listing-preview-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        padding: 0.45rem 0.55rem 0.5rem 0;
+        min-width: 0;
+    }
+    .mp-thread-listing-preview-eyebrow {
+        font-size: 0.62rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--mp-muted);
+    }
+    .mp-thread-listing-preview-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--mp-text-strong, var(--mp-midnight));
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .mp-thread-listing-preview-price {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--mp-emerald-dark, var(--mp-accent));
+    }
+    .mp-thread-listing-preview-meta {
+        font-size: 0.68rem;
+        color: var(--mp-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .mp-thread-listing-preview-link {
+        font-size: 0.65rem;
+        color: var(--mp-muted);
+        margin-top: 0.1rem;
+    }
 
     .mp-products-layout {
         display: grid;

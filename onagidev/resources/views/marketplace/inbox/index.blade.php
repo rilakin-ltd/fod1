@@ -31,7 +31,7 @@
                                 </p>
                                 @if ($latest)
                                     <p style="font-size:0.85rem;color:var(--mp-slate);margin-top:0.35rem;">
-                                        {{ \Illuminate\Support\Str::limit($latest->body, 100) }}
+                                        {{ \Illuminate\Support\Str::limit($latest->inboxPreviewText($conversation->listing), 100) }}
                                     </p>
                                 @endif
                             </div>

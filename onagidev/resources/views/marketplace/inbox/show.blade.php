@@ -2,6 +2,7 @@
 
 @php
     $pageTitle = 'Conversation';
+    $hasListingIntro = $conversation->messages->contains(fn ($m) => $m->isListingIntro());
 @endphp
 
 @section('content')
@@ -12,13 +13,7 @@
             </p>
 
             <div class="mp-form-card" style="margin-bottom:1rem;">
-                <strong style="color:var(--mp-text-strong, var(--mp-midnight));">{{ $conversation->listing?->title }}</strong>
-                <p style="font-size:0.85rem;color:var(--mp-muted);margin-top:0.35rem;">
-                    {{ $conversation->listing?->formattedPrice() }}
-                    ·
-                    <a href="{{ route('marketplace.products.show', $conversation->listing?->slug) }}">View product</a>
-                </p>
-                <p style="font-size:0.85rem;color:var(--mp-muted);">
+                <p style="font-size:0.85rem;color:var(--mp-muted);margin:0;">
                     {{ $conversation->otherPartyName(auth()->user()) }}
                 </p>
             </div>
@@ -28,12 +23,27 @@
             @endif
 
             <div class="mp-thread">
+                @if (! $hasListingIntro && $conversation->listing)
+                    <div class="mp-thread-bubble is-theirs is-listing-context">
+                        @include('marketplace.inbox.partials.listing-link-preview', ['listing' => $conversation->listing])
+                        <span class="mp-thread-meta">
+                            {{ $conversation->buyer?->name }} · Product context
+                        </span>
+                    </div>
+                @endif
+
                 @foreach ($conversation->messages as $message)
                     @php
                         $mine = $message->sender_id === auth()->id();
+                        $isIntro = $message->isListingIntro();
                     @endphp
-                    <div class="mp-thread-bubble {{ $mine ? 'is-mine' : 'is-theirs' }}">
-                        <p style="margin:0;white-space:pre-line;">{{ $message->body }}</p>
+                    <div class="mp-thread-bubble {{ $mine ? 'is-mine' : 'is-theirs' }} {{ $isIntro ? 'is-listing-context' : '' }}">
+                        @if ($isIntro)
+                            @include('marketplace.inbox.partials.listing-link-preview', ['listing' => $conversation->listing])
+                            <p class="mp-thread-intro-note">Customer contacted you about this product.</p>
+                        @else
+                            <p style="margin:0;white-space:pre-line;">{{ $message->body }}</p>
+                        @endif
                         <span class="mp-thread-meta">
                             {{ $message->sender?->name }} · {{ $message->created_at->format('M j, H:i') }}
                         </span>

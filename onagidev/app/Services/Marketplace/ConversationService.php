@@ -2,6 +2,7 @@
 
 namespace App\Services\Marketplace;
 
+use App\Enums\MessageKind;
 use App\Models\Conversation;
 use App\Models\Listing;
 use App\Models\Message;
@@ -37,9 +38,39 @@ class ConversationService
             ]
         );
 
+        if ($conversation->wasRecentlyCreated) {
+            $this->appendListingIntro($conversation, $buyer, $listing);
+        }
+
         $this->appendMessage($conversation, $buyer, $body);
 
         return $conversation->fresh(['listing', 'buyer', 'sellerProfile']);
+    }
+
+    public function appendListingIntro(Conversation $conversation, User $buyer, ?Listing $listing = null): Message
+    {
+        $listing ??= $conversation->listing ?? Listing::query()->with('images')->find($conversation->listing_id);
+        $productUrl = $listing
+            ? route('marketplace.products.show', $listing->slug)
+            : route('marketplace.products.index');
+
+        $introBody = $listing
+            ? "Customer contacted you about this product:\n{$productUrl}"
+            : "Customer contacted you about a listing:\n{$productUrl}";
+
+        $message = Message::query()->create([
+            'conversation_id' => $conversation->id,
+            'sender_id' => $buyer->id,
+            'kind' => MessageKind::ListingIntro,
+            'body' => $introBody,
+        ]);
+
+        $conversation->update([
+            'last_message_at' => now(),
+            'archived_at' => null,
+        ]);
+
+        return $message;
     }
 
     public function appendMessage(Conversation $conversation, User $sender, string $body): Message
@@ -58,6 +89,7 @@ class ConversationService
         $message = Message::query()->create([
             'conversation_id' => $conversation->id,
             'sender_id' => $sender->id,
+            'kind' => MessageKind::Text,
             'body' => $body,
         ]);
 
