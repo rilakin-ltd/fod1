@@ -5,10 +5,14 @@ namespace App\Http\Controllers\Marketplace;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Marketplace\StoreInboxMessageRequest;
 use App\Models\Conversation;
-use App\Models\SellerProfileMember;
+use App\Models\User;
 use App\Services\Marketplace\ConversationService;
+use App\Support\Marketplace\InboxConversationQuery;
 use App\Support\Marketplace\InboxMessagePresenter;
+use App\Support\Marketplace\InboxPresence;
 use App\Support\Marketplace\InboxRealtimeConfig;
+use App\Support\Marketplace\InboxSidebarPresenter;
+use App\Support\Marketplace\InboxTyping;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,29 +27,19 @@ class InboxController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
+        InboxPresence::touch($user);
 
-        $managedSellerIds = SellerProfileMember::query()
-            ->where('user_id', $user->id)
-            ->pluck('seller_profile_id');
-        if ($user->sellerProfile) {
-            $managedSellerIds = $managedSellerIds->push($user->sellerProfile->id);
-        }
-
-        $conversations = Conversation::query()
-            ->with(['listing.images', 'buyer', 'sellerProfile', 'latestMessage'])
-            ->where(function ($query) use ($user, $managedSellerIds) {
-                $query->where('buyer_id', $user->id);
-                if ($managedSellerIds->isNotEmpty()) {
-                    $query->orWhereIn('seller_profile_id', $managedSellerIds->unique());
-                }
-            })
-            ->when($request->boolean('archived'), fn ($q) => $q->whereNotNull('archived_at'))
-            ->when(! $request->boolean('archived'), fn ($q) => $q->whereNull('archived_at'))
-            ->orderByDesc('last_message_at')
+        $conversations = InboxConversationQuery::forUser($user, $request->boolean('archived'))
             ->paginate(20);
 
         return view('marketplace.inbox.index', [
             'conversations' => $conversations,
+            'activeConversationId' => null,
+            'inboxSummaryPoll' => [
+                'url' => route('marketplace.inbox.summary.poll'),
+                'pollMs' => (int) config('marketplace.inbox.poll_interval_ms', 2000),
+                'activeConversationId' => null,
+            ],
         ]);
     }
 
@@ -56,14 +50,30 @@ class InboxController extends Controller
             abort(403);
         }
 
-        $conversation->load(['listing.images', 'buyer', 'sellerProfile', 'messages.sender', 'messages.attachments']);
+        $conversation->load(['listing.images', 'buyer', 'sellerProfile.user', 'messages.sender', 'messages.attachments']);
+        InboxPresence::touch($user);
+        $conversation->markDeliveredFor($user);
         $conversation->markReadFor($user);
+
+        $conversationSidebar = InboxConversationQuery::forUser($user)
+            ->limit(40)
+            ->get();
 
         return view('marketplace.inbox.show', [
             'conversation' => $conversation,
+            'conversationSidebar' => $conversationSidebar,
+            'activeConversationId' => $conversation->id,
+            'counterpartyContact' => $conversation->counterpartyContact($user),
+            'inboxSummaryPoll' => [
+                'url' => route('marketplace.inbox.summary.poll'),
+                'pollMs' => (int) config('marketplace.inbox.poll_interval_ms', 2000),
+                'activeConversationId' => $conversation->id,
+            ],
             'inboxRealtime' => [
                 'conversationId' => $conversation->id,
                 'pollUrl' => route('marketplace.inbox.messages.poll', $conversation),
+                'typingUrl' => route('marketplace.inbox.typing', $conversation),
+                'summaryPollUrl' => route('marketplace.inbox.summary.poll'),
                 'pollMs' => (int) config('marketplace.inbox.poll_interval_ms', 2000),
                 'lastMessageId' => (int) ($conversation->messages->max('id') ?? 0),
                 'viewerId' => $user->id,
@@ -79,7 +89,10 @@ class InboxController extends Controller
             abort(403);
         }
 
+        InboxPresence::touch($user);
+
         $afterId = max(0, (int) $request->query('after', 0));
+        $markRead = $request->boolean('read');
 
         $messages = $conversation->messages()
             ->with(['sender', 'attachments'])
@@ -87,18 +100,60 @@ class InboxController extends Controller
             ->orderBy('id')
             ->get();
 
-        if ($messages->isNotEmpty()) {
+        $conversation->markDeliveredFor($user);
+        if ($markRead) {
             $conversation->markReadFor($user);
         }
 
         $conversation->loadMissing('listing.images');
 
         $lastId = $messages->max('id') ?? $afterId;
+        $counterparty = $conversation->counterpartyUser($user);
 
         return response()->json([
             'messages' => InboxMessagePresenter::payloadFor($messages, $conversation, $user),
             'last_id' => (int) $lastId,
+            'receipts' => InboxMessagePresenter::receiptUpdatesFor($conversation, $user),
+            'typing' => InboxTyping::isTyping($conversation, $user),
+            'typing_label' => InboxTyping::typingLabel($conversation, $user),
+            'presence' => InboxPresence::payload(
+                $counterparty ? User::query()->find($counterparty->id) : null
+            ),
         ]);
+    }
+
+    public function pollInboxSummary(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        InboxPresence::touch($user);
+
+        $activeId = max(0, (int) $request->query('active', 0));
+        $activeConversationId = $activeId > 0 ? $activeId : null;
+
+        $conversations = InboxConversationQuery::forUser($user)
+            ->limit(50)
+            ->get();
+
+        return response()->json([
+            'conversations' => InboxSidebarPresenter::payloadFor(
+                $conversations,
+                $user,
+                $activeConversationId
+            ),
+        ]);
+    }
+
+    public function pulseTyping(Request $request, Conversation $conversation): JsonResponse
+    {
+        $user = $request->user();
+        if (! $conversation->includesUser($user)) {
+            abort(403);
+        }
+
+        InboxPresence::touch($user);
+        InboxTyping::pulse($conversation, $user);
+
+        return response()->json(['ok' => true]);
     }
 
     public function storeMessage(StoreInboxMessageRequest $request, Conversation $conversation): RedirectResponse|JsonResponse
@@ -112,6 +167,8 @@ class InboxController extends Controller
         if (! is_array($files)) {
             $files = [$files];
         }
+
+        InboxPresence::touch($user);
 
         $message = $this->conversations->appendMessage(
             $conversation,

@@ -30,23 +30,44 @@ class ConversationService
             ]);
         }
 
-        $conversation = Conversation::query()->firstOrCreate(
-            [
-                'buyer_id' => $buyer->id,
-                'listing_id' => $listing->id,
-            ],
-            [
-                'seller_profile_id' => $listing->seller_profile_id,
-            ]
-        );
+        $sellerProfileId = (int) $listing->seller_profile_id;
 
-        if ($conversation->wasRecentlyCreated) {
+        $conversation = Conversation::query()
+            ->where('buyer_id', $buyer->id)
+            ->where('seller_profile_id', $sellerProfileId)
+            ->orderByDesc('last_message_at')
+            ->orderByDesc('id')
+            ->first();
+
+        if (! $conversation) {
+            $conversation = Conversation::query()->create([
+                'buyer_id' => $buyer->id,
+                'seller_profile_id' => $sellerProfileId,
+                'listing_id' => $listing->id,
+            ]);
             $this->appendListingIntro($conversation, $buyer, $listing);
+        } else {
+            if (! $this->hasListingIntroFor($conversation, $listing)) {
+                $this->appendListingIntro($conversation, $buyer, $listing);
+            }
+            if ((int) $conversation->listing_id !== (int) $listing->id) {
+                $conversation->update(['listing_id' => $listing->id]);
+            }
         }
 
         $this->appendMessage($conversation, $buyer, $body);
 
         return $conversation->fresh(['listing', 'buyer', 'sellerProfile']);
+    }
+
+    private function hasListingIntroFor(Conversation $conversation, Listing $listing): bool
+    {
+        $listingUrl = route('marketplace.products.show', $listing->slug);
+
+        return $conversation->messages()
+            ->where('kind', MessageKind::ListingIntro)
+            ->where('body', 'like', '%'.$listingUrl.'%')
+            ->exists();
     }
 
     public function appendListingIntro(Conversation $conversation, User $buyer, ?Listing $listing = null): Message
@@ -93,6 +114,21 @@ class ConversationService
             ]);
         }
 
+        if ($attachments === [] && $body !== '') {
+            $duplicate = Message::query()
+                ->where('conversation_id', $conversation->id)
+                ->where('sender_id', $sender->id)
+                ->where('kind', MessageKind::Text)
+                ->where('body', $body)
+                ->where('created_at', '>=', now()->subSeconds(12))
+                ->orderByDesc('id')
+                ->first();
+
+            if ($duplicate) {
+                return $duplicate->load(['sender', 'attachments']);
+            }
+        }
+
         $message = Message::query()->create([
             'conversation_id' => $conversation->id,
             'sender_id' => $sender->id,
@@ -110,7 +146,11 @@ class ConversationService
         ]);
 
         $message->load(['sender', 'attachments']);
-        event(new ConversationMessageSent($message, (int) $conversation->id));
+        try {
+            event(new ConversationMessageSent($message, (int) $conversation->id));
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         return $message;
     }

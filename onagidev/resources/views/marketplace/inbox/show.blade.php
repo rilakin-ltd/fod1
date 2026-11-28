@@ -7,51 +7,57 @@
 @endphp
 
 @section('content')
-    <section class="mp-section mp-inbox-conversation">
-        <div class="mp-container" style="max-width:760px;">
-            <p class="mp-breadcrumb">
-                <a href="{{ route('marketplace.inbox.index') }}">Inbox</a> / Conversation
-            </p>
+    <section class="mp-section mp-inbox-shell mp-inbox-shell--show">
+        <div class="mp-container mp-inbox-shell-inner">
+            @include('marketplace.inbox.partials.conversation-sidebar', [
+                'conversations' => $conversationSidebar,
+                'activeConversationId' => $activeConversationId,
+            ])
 
-            <div class="mp-form-card" style="margin-bottom:1rem;">
-                <p style="font-size:0.85rem;color:var(--mp-muted);margin:0;">
-                    {{ $conversation->otherPartyName(auth()->user()) }}
-                </p>
-            </div>
+            <div class="mp-inbox-main mp-inbox-conversation">
+                <div class="mp-inbox-conversation-top">
+                    <a href="{{ route('marketplace.inbox.index') }}" class="mp-inbox-back-link">← All chats</a>
 
-            @if (session('status'))
-                <div class="mp-alert mp-alert-success mp-inbox-status" role="status">{{ session('status') }}</div>
-            @endif
-
-            <div class="mp-inbox-thread-scroll">
-            <div
-                class="mp-thread"
-                id="mpInboxThread"
-                data-conversation-id="{{ $conversation->id }}"
-            >
-                @if (! $hasListingIntro && $conversation->listing)
-                    <div class="mp-thread-bubble is-theirs is-listing-context" data-legacy-listing-intro="1">
-                        @include('marketplace.inbox.partials.listing-link-preview', ['listing' => $conversation->listing])
-                        <span class="mp-thread-meta">
-                            {{ $conversation->buyer?->name }} · Product context
-                        </span>
-                    </div>
-                @endif
-
-                @foreach ($conversation->messages as $message)
-                    @include('marketplace.inbox.partials.message-bubble', [
-                        'message' => $message,
+                    @include('marketplace.inbox.partials.counterparty-panel', [
                         'conversation' => $conversation,
-                        'viewerId' => $viewerId,
+                        'counterpartyContact' => $counterpartyContact,
                     ])
-                @endforeach
-            </div>
-            </div>
-        </div>
 
-        <div class="mp-inbox-compose-dock">
-            <div class="mp-container mp-inbox-compose-dock-inner">
-                @include('marketplace.inbox.partials.compose-bar')
+                    @if (session('status'))
+                        <div class="mp-alert mp-alert-success mp-inbox-status" role="status">{{ session('status') }}</div>
+                    @endif
+                </div>
+
+                <div class="mp-inbox-thread-scroll">
+                    <div
+                        class="mp-thread"
+                        id="mpInboxThread"
+                        data-conversation-id="{{ $conversation->id }}"
+                    >
+                        @if (! $hasListingIntro && $conversation->listing)
+                            <div class="mp-thread-bubble is-theirs is-listing-context" data-legacy-listing-intro="1">
+                                @include('marketplace.inbox.partials.listing-link-preview', ['listing' => $conversation->listing])
+                                <span class="mp-thread-meta">
+                                    {{ $conversation->buyer?->name }} · Product context
+                                </span>
+                            </div>
+                        @endif
+
+                        @foreach ($conversation->messages as $message)
+                            @include('marketplace.inbox.partials.message-bubble', [
+                                'message' => $message,
+                                'conversation' => $conversation,
+                                'viewerId' => $viewerId,
+                            ])
+                        @endforeach
+                    </div>
+                </div>
+
+                <p class="mp-inbox-typing-line" id="mpInboxTypingLine" hidden></p>
+
+                <div class="mp-inbox-compose-dock mp-inbox-compose-dock--pinned">
+                    @include('marketplace.inbox.partials.compose-bar')
+                </div>
             </div>
         </div>
     </section>
@@ -60,4 +66,5 @@
 @push('scripts')
     @include('marketplace.inbox.partials.realtime-script', ['inboxRealtime' => $inboxRealtime])
     @include('marketplace.inbox.partials.compose-script')
+    @include('marketplace.inbox.partials.inbox-summary-script', ['inboxSummaryPoll' => $inboxSummaryPoll])
 @endpush

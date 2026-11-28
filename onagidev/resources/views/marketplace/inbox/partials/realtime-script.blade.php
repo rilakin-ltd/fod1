@@ -17,9 +17,21 @@ window.mpInboxRealtime = @json($inboxRealtime);
 
     var thread = document.getElementById('mpInboxThread');
     var scrollRoot = document.querySelector('.mp-inbox-thread-scroll');
+    var typingLine = document.getElementById('mpInboxTypingLine');
+    var presenceLine = document.getElementById('mpInboxPresenceLine');
     var lastId = parseInt(String(cfg.lastMessageId || 0), 10);
     var pollTimer = null;
     var pollInFlight = false;
+    var seenMessageIds = new Set();
+
+    if (thread) {
+        thread.querySelectorAll('[data-message-id]').forEach(function (el) {
+            var seedId = parseInt(String(el.getAttribute('data-message-id') || ''), 10);
+            if (seedId > 0) {
+                seenMessageIds.add(seedId);
+            }
+        });
+    }
 
     function scrollToBottom() {
         if (!scrollRoot) {
@@ -29,10 +41,76 @@ window.mpInboxRealtime = @json($inboxRealtime);
     }
 
     function hasMessageId(id) {
+        if (!id || seenMessageIds.has(id)) {
+            return true;
+        }
         if (!thread) {
             return false;
         }
         return !!thread.querySelector('[data-message-id="' + id + '"]');
+    }
+
+    function setReceiptStatus(receiptEl, status) {
+        if (!receiptEl || !status) {
+            return;
+        }
+        receiptEl.className = 'mp-msg-receipt mp-msg-receipt--' + status;
+        receiptEl.setAttribute('data-receipt-status', status);
+        var title = status === 'read' ? 'Read' : (status === 'delivered' ? 'Delivered' : 'Sent');
+        receiptEl.setAttribute('title', title);
+        receiptEl.setAttribute('aria-label', 'Message ' + title.toLowerCase());
+    }
+
+    function updateReceipts(receipts) {
+        if (!thread || !receipts || !receipts.length) {
+            return;
+        }
+        receipts.forEach(function (item) {
+            var bubble = thread.querySelector('[data-message-id="' + item.id + '"]');
+            if (!bubble) {
+                return;
+            }
+            var receipt = bubble.querySelector('.mp-msg-receipt');
+            if (receipt) {
+                setReceiptStatus(receipt, item.status);
+            }
+        });
+    }
+
+    function updatePresence(presence) {
+        if (!presenceLine || !presence) {
+            return;
+        }
+        var labelEl = document.getElementById('mpInboxPresenceLabel');
+        if (labelEl) {
+            labelEl.textContent = presence.label || '';
+        }
+        presenceLine.classList.toggle('is-online', !!presence.online);
+        if (presence.online && !presenceLine.querySelector('.mp-inbox-presence-dot')) {
+            var dot = document.createElement('span');
+            dot.className = 'mp-inbox-presence-dot';
+            dot.setAttribute('aria-hidden', 'true');
+            presenceLine.insertBefore(dot, presenceLine.firstChild);
+        }
+        if (!presence.online) {
+            var existing = presenceLine.querySelector('.mp-inbox-presence-dot');
+            if (existing) {
+                existing.remove();
+            }
+        }
+    }
+
+    function updateTyping(typing, label) {
+        if (!typingLine) {
+            return;
+        }
+        if (typing && label) {
+            typingLine.textContent = label;
+            typingLine.hidden = false;
+        } else {
+            typingLine.hidden = true;
+            typingLine.textContent = '';
+        }
     }
 
     function appendMessages(messages) {
@@ -42,9 +120,10 @@ window.mpInboxRealtime = @json($inboxRealtime);
         var added = false;
         messages.forEach(function (item) {
             var id = parseInt(String(item.id), 10);
-            if (!id || hasMessageId(id) || !item.html) {
+            if (!id || !item.html || hasMessageId(id)) {
                 return;
             }
+            seenMessageIds.add(id);
             thread.insertAdjacentHTML('beforeend', item.html);
             if (id > lastId) {
                 lastId = id;
@@ -64,13 +143,15 @@ window.mpInboxRealtime = @json($inboxRealtime);
     window.mpInboxSetLastMessageId = function (id) {
         lastId = parseInt(String(id), 10) || lastId;
     };
+    window.mpInboxSetReceiptStatus = setReceiptStatus;
 
     function poll() {
-        if (pollInFlight || document.visibilityState !== 'visible' || !cfg.pollUrl) {
+        if (pollInFlight || !cfg.pollUrl) {
             return;
         }
         pollInFlight = true;
-        var url = cfg.pollUrl + (cfg.pollUrl.indexOf('?') >= 0 ? '&' : '?') + 'after=' + encodeURIComponent(String(lastId));
+        var readAck = document.visibilityState === 'visible' ? '1' : '0';
+        var url = cfg.pollUrl + (cfg.pollUrl.indexOf('?') >= 0 ? '&' : '?') + 'after=' + encodeURIComponent(String(lastId)) + '&read=' + readAck;
         fetch(url, {
             headers: {
                 'Accept': 'application/json',
@@ -88,6 +169,18 @@ window.mpInboxRealtime = @json($inboxRealtime);
                 }
                 if (data.last_id) {
                     lastId = Math.max(lastId, parseInt(String(data.last_id), 10));
+                }
+                if (data.receipts) {
+                    updateReceipts(data.receipts);
+                }
+                if (data.typing !== undefined) {
+                    updateTyping(!!data.typing, data.typing_label || '');
+                }
+                if (data.presence) {
+                    updatePresence(data.presence);
+                }
+                if (typeof window.mpInboxPollSidebar === 'function') {
+                    window.mpInboxPollSidebar();
                 }
             })
             .catch(function () {})

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\MessageKind;
+use App\Enums\MessageReceiptStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -15,6 +16,7 @@ class Message extends Model
         'kind',
         'body',
         'read_at',
+        'delivered_at',
     ];
 
     protected function casts(): array
@@ -22,6 +24,7 @@ class Message extends Model
         return [
             'kind' => MessageKind::class,
             'read_at' => 'datetime',
+            'delivered_at' => 'datetime',
         ];
     }
 
@@ -66,5 +69,23 @@ class Message extends Model
     public function isRead(): bool
     {
         return $this->read_at !== null;
+    }
+
+    public function isDelivered(): bool
+    {
+        return $this->delivered_at !== null;
+    }
+
+    public function receiptStatusForSender(): MessageReceiptStatus
+    {
+        if ($this->read_at !== null) {
+            return MessageReceiptStatus::Read;
+        }
+
+        if ($this->delivered_at !== null) {
+            return MessageReceiptStatus::Delivered;
+        }
+
+        return MessageReceiptStatus::Sent;
     }
 }

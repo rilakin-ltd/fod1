@@ -17,6 +17,7 @@
     var preview = document.getElementById('mpInboxComposePreview');
     var maxFiles = 5;
     var pendingFiles = [];
+    var isSending = false;
 
     function syncSendState() {
         var hasText = input && input.value.trim() !== '';
@@ -152,8 +153,33 @@
         });
     }
 
+    var lastTypingPulse = 0;
+    function pulseTyping() {
+        var rt = window.mpInboxRealtime;
+        if (!rt || !rt.typingUrl) {
+            return;
+        }
+        var now = Date.now();
+        if (now - lastTypingPulse < 1500) {
+            return;
+        }
+        lastTypingPulse = now;
+        fetch(rt.typingUrl, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+            },
+            credentials: 'same-origin',
+        }).catch(function () {});
+    }
+
     if (input) {
-        input.addEventListener('input', syncSendState);
+        input.addEventListener('input', function () {
+            syncSendState();
+            pulseTyping();
+        });
         input.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -168,11 +194,21 @@
         assignInputFiles();
         e.preventDefault();
 
+        if (isSending) {
+            return;
+        }
+
         if (sendBtn && sendBtn.disabled) {
             return;
         }
 
-        var originalDisabled = sendBtn ? sendBtn.disabled : false;
+        var hasText = input && input.value.trim() !== '';
+        var hasFiles = pendingFiles.length > 0;
+        if (!hasText && !hasFiles) {
+            return;
+        }
+
+        isSending = true;
         if (sendBtn) {
             sendBtn.disabled = true;
         }
@@ -202,6 +238,9 @@
                         window.mpInboxSetLastMessageId(result.data.last_id);
                     }
                 }
+                if (typeof window.mpInboxPollSidebar === 'function') {
+                    window.mpInboxPollSidebar();
+                }
                 if (input) {
                     input.value = '';
                 }
@@ -211,12 +250,14 @@
                 syncSendState();
             })
             .catch(function () {
-                form.submit();
+                if (sendBtn) {
+                    sendBtn.disabled = false;
+                }
+                syncSendState();
             })
             .finally(function () {
-                if (sendBtn && !originalDisabled) {
-                    syncSendState();
-                }
+                isSending = false;
+                syncSendState();
             });
     });
 

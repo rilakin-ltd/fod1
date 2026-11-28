@@ -96,7 +96,7 @@ php artisan storage:link
 
 ### Phase 3 (communication)
 
-- Product-linked enquiries: one conversation per buyer + listing
+- Product enquiries: one inbox thread per buyer + seller (new products add a listing card in the same chat)
 - Inbox for buyers and sellers (`/inbox`, thread replies, archive)
 - Unread counts in header and mobile nav
 - Saved/favourite listings (`/saved`)

@@ -2,6 +2,7 @@
 
 namespace App\Support\Marketplace;
 
+use App\Enums\MessageKind;
 use App\Models\Conversation;
 use App\Models\Message;
 use App\Models\User;
@@ -33,5 +34,28 @@ class InboxMessagePresenter
         }
 
         return $items;
+    }
+
+    /**
+     * @return list<array{id: int, status: string}>
+     */
+    public static function receiptUpdatesFor(Conversation $conversation, User $viewer): array
+    {
+        $messages = $conversation->messages()
+            ->where('sender_id', $viewer->id)
+            ->where('kind', '!=', MessageKind::ListingIntro)
+            ->orderByDesc('id')
+            ->limit(80)
+            ->get(['id', 'delivered_at', 'read_at']);
+
+        $updates = [];
+        foreach ($messages as $message) {
+            $updates[] = [
+                'id' => (int) $message->id,
+                'status' => $message->receiptStatusForSender()->value,
+            ];
+        }
+
+        return $updates;
     }
 }

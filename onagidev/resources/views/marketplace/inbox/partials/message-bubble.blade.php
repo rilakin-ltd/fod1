@@ -17,6 +17,13 @@
         @endif
     @endif
     <span class="mp-thread-meta">
-        {{ $message->sender?->name }} · {{ $message->created_at->format('M j, H:i') }}
+        @if ($mine && ! $isIntro)
+            <span class="mp-thread-meta-text">{{ $message->created_at->format('H:i') }}</span>
+            @include('marketplace.inbox.partials.message-receipt', ['message' => $message])
+        @else
+            <span class="mp-thread-meta-text">
+                {{ $message->sender?->name }} · {{ $message->created_at->format('M j, H:i') }}
+            </span>
+        @endif
     </span>
 </div>

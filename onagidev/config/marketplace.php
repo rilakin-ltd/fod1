@@ -28,6 +28,10 @@ return [
     'inbox' => [
         /** Fallback polling interval (ms) when WebSockets are not used. */
         'poll_interval_ms' => (int) env('MARKETPLACE_INBOX_POLL_MS', 2000),
+        /** Users with last_seen_at within this window show as online. */
+        'presence_online_seconds' => (int) env('MARKETPLACE_INBOX_PRESENCE_SECONDS', 120),
+        /** Typing indicator cache TTL (seconds). */
+        'typing_ttl_seconds' => 5,
     ],
 
     'settings' => [
