@@ -51,7 +51,7 @@
                     <select id="constituency_id" name="constituency_id" class="mp-input" required disabled>
                         <option value="">Select constituency</option>
                     </select>
-                    <p class="mp-field-hint">Choose your county first, then your IEBC constituency.</p>
+               
                     @error('constituency_id')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
                 <div class="mp-field">

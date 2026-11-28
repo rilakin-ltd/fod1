@@ -115,8 +115,10 @@ class ListingBrowseController extends Controller
         $listing->loadMissing('sellerProfile.user');
         $isOwner = $user && $listing->sellerProfile
             && \App\Support\Marketplace\SellerAccess::canManageListings($user, $listing->sellerProfile);
-        $sellerPhone = ($user && $listing->sellerProfile?->show_public_phone)
-            ? $listing->sellerProfile->user?->phone
+        $profile = $listing->sellerProfile;
+        $sellerOffersPhone = (bool) $profile?->show_public_phone;
+        $sellerPhoneForViewer = ($user && $sellerOffersPhone)
+            ? $profile?->user?->phone
             : null;
 
         return view('marketplace.browse.product-show', [
@@ -124,7 +126,8 @@ class ListingBrowseController extends Controller
             'isOwner' => $isOwner,
             'isLiked' => $listing->isLikedBy($user),
             'isBookmarked' => $listing->isBookmarkedBy($user),
-            'sellerPhone' => $sellerPhone,
+            'sellerPhoneForViewer' => $sellerPhoneForViewer,
+            'sellerOffersPhone' => $sellerOffersPhone,
         ]);
     }
 

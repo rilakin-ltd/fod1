@@ -138,6 +138,154 @@
         border-color: var(--mp-border);
     }
     .mp-btn-outline:hover { background: var(--mp-bg); }
+    .mp-btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        background: #25d366;
+        color: #fff;
+        border: 1px solid #1ebe57;
+        font-weight: 700;
+    }
+    .mp-btn-whatsapp:hover {
+        background: #1ebe57;
+        color: #fff;
+    }
+    .mp-btn-whatsapp-icon {
+        display: inline-flex;
+        line-height: 0;
+    }
+    .mp-product-contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+        margin-top: 0.65rem;
+    }
+    .mp-product-contact-actions--stacked {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 20rem;
+    }
+    .mp-product-contact-actions--stacked .mp-btn {
+        justify-content: center;
+    }
+    .mp-btn-contact-picker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-weight: 700;
+    }
+    body.mp-contact-modal-open {
+        overflow: hidden;
+    }
+    .mp-contact-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1400;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    .mp-contact-modal[hidden] {
+        display: none !important;
+    }
+    .mp-contact-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 28, 21, 0.55);
+    }
+    .mp-contact-modal-panel {
+        position: relative;
+        width: min(420px, 100%);
+        background: var(--mp-bg);
+        border-radius: var(--mp-radius-lg);
+        border: 1px solid var(--mp-border);
+        box-shadow: var(--mp-shadow-lg, 0 18px 48px rgba(0, 0, 0, 0.18));
+        padding-bottom: 0.75rem;
+    }
+    .mp-contact-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--mp-border);
+    }
+    .mp-contact-modal-title {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+    }
+    .mp-contact-modal-close {
+        border: none;
+        background: transparent;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        color: var(--mp-muted);
+    }
+    .mp-contact-modal-intro {
+        margin: 0;
+        padding: 0.85rem 1rem 0.5rem;
+        font-size: 0.88rem;
+        color: var(--mp-muted);
+        line-height: 1.45;
+    }
+    .mp-contact-modal-options {
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem 0.75rem 0;
+    }
+    .mp-contact-modal-options li {
+        margin-bottom: 0.5rem;
+    }
+    .mp-contact-option {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 0.75rem 0.85rem;
+        border-radius: var(--mp-radius);
+        border: 1px solid var(--mp-border);
+        background: var(--mp-white);
+        text-decoration: none;
+        color: var(--mp-slate);
+        transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .mp-contact-option:hover {
+        border-color: var(--mp-accent, #1b4332);
+        background: rgba(27, 67, 50, 0.06);
+        color: var(--mp-text-strong, var(--mp-midnight));
+    }
+    .mp-contact-option-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 999px;
+        background: var(--mp-bg);
+        color: var(--mp-accent, #1b4332);
+        flex-shrink: 0;
+    }
+    .mp-contact-option-icon--wa {
+        background: rgba(37, 211, 102, 0.15);
+        color: #128c7e;
+    }
+    .mp-contact-option-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        text-align: left;
+        font-size: 0.82rem;
+        color: var(--mp-muted);
+    }
+    .mp-contact-option-text strong {
+        font-size: 0.95rem;
+        color: var(--mp-text-strong, var(--mp-midnight));
+    }
     .mp-header-actions {
         display: flex;
         align-items: center;
@@ -2354,6 +2502,20 @@
     }
     .mp-inbox-compose {
         margin-top: 0;
+    }
+    .mp-listing-enquiry {
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        max-width: 28rem;
+    }
+    .mp-listing-enquiry-title {
+        margin: 0 0 0.55rem;
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--mp-text-strong, var(--mp-midnight));
+    }
+    .mp-listing-enquiry .mp-field-error {
+        margin-top: 0.45rem;
     }
     .mp-inbox-compose-preview {
         display: flex;

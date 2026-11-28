@@ -192,6 +192,38 @@ class SellerProfile extends Model
         return 'https://www.openstreetmap.org/?mlat='.$this->latitude.'&mlon='.$this->longitude.'#map=18/'.$this->latitude.'/'.$this->longitude;
     }
 
+    public function whatsappDigits(): string
+    {
+        return preg_replace('/\D+/', '', (string) $this->whatsapp) ?? '';
+    }
+
+    public function whatsappUrl(?string $prefillText = null): ?string
+    {
+        $digits = $this->whatsappDigits();
+        if ($digits === '') {
+            return null;
+        }
+
+        $url = 'https://wa.me/'.$digits;
+        if ($prefillText !== null && trim($prefillText) !== '') {
+            $url .= '?text='.rawurlencode($prefillText);
+        }
+
+        return $url;
+    }
+
+    public function whatsappUrlForListing(Listing $listing): ?string
+    {
+        $productUrl = route('marketplace.products.show', $listing->slug, absolute: true);
+        $lines = [
+            "Hello, I'm interested in this listing:",
+            $listing->title,
+            $productUrl,
+        ];
+
+        return $this->whatsappUrl(implode("\n", $lines));
+    }
+
     public function avatarUrl(): ?string
     {
         return $this->avatar_path

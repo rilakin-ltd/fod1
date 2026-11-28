@@ -55,36 +55,41 @@
                         'isOwner' => $isOwner,
                     ])
 
-                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;margin-top:0.65rem;">
-
-                        @if ($listing->sellerProfile->whatsapp)
-                            <a href="https://wa.me/{{ preg_replace('/\D+/', '', $listing->sellerProfile->whatsapp) }}" class="mp-btn mp-btn-outline" target="_blank" rel="noopener">WhatsApp</a>
-                        @endif
-
-                        @auth
-                            @if ($sellerPhone)
-                                <a href="tel:{{ $sellerPhone }}" class="mp-btn mp-btn-outline">{{ $sellerPhone }}</a>
+                    @php
+                        $whatsappProductUrl = $listing->sellerProfile->whatsappUrlForListing($listing);
+                        $hasContactOptions = ! $isOwner && (
+                            $whatsappProductUrl
+                            || ($sellerOffersPhone ?? false)
+                        );
+                    @endphp
+                    @if ($hasContactOptions)
+                        <div class="mp-product-contact-actions mp-product-contact-actions--stacked">
+                            @if ($whatsappProductUrl)
+                                @include('marketplace.partials.whatsapp-contact-link', [
+                                    'href' => $whatsappProductUrl,
+                                ])
                             @endif
-                        @else
-                            <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-outline">Sign in to show phone</a>
-                        @endauth
-                    </div>
+                            <button type="button" class="mp-btn mp-btn-outline mp-btn-contact-picker" data-mp-contact-open>
+                                <i data-lucide="phone" style="width:18px;height:18px;"></i>
+                                Contact
+                            </button>
+                        </div>
+                        @include('marketplace.partials.contact-seller-modal', [
+                            'whatsappUrl' => $whatsappProductUrl,
+                            'phone' => $sellerPhoneForViewer ?? null,
+                            'showPhoneSignIn' => ! auth()->check() && ($sellerOffersPhone ?? false),
+                            'loginUrl' => route('marketplace.login'),
+                            'sellerName' => $listing->sellerProfile->display_name,
+                        ])
+                    @endif
 
                     @auth
                         @if ($isOwner)
                             <p style="color:var(--mp-muted);font-size:0.9rem;">This is your listing.</p>
                         @else
-                            <form method="post" action="{{ route('marketplace.products.enquiry', $listing->slug) }}" class="mp-form-card">
-                                @csrf
-                                <h2 style="font-size:1rem;font-weight:800;margin-bottom:0.75rem;color:var(--mp-text-strong, var(--mp-midnight));">Send enquiry</h2>
-                                <div class="mp-field">
-                                    <label for="body">Message to seller</label>
-                                    <textarea id="body" name="body" class="mp-input" rows="4" required placeholder="Is this item still available?">{{ old('body') }}</textarea>
-                                    @error('body')<p class="mp-field-error">{{ $message }}</p>@enderror
-                                    @error('message')<p class="mp-field-error">{{ $message }}</p>@enderror
-                                </div>
-                                <button type="submit" class="mp-btn mp-btn-primary">Send enquiry</button>
-                            </form>
+                            @include('marketplace.partials.listing-enquiry-compose', [
+                                'action' => route('marketplace.products.enquiry', $listing->slug),
+                            ])
                         @endif
                     @else
                         <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-primary">Sign in to send enquiry</a>
@@ -98,3 +103,7 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    @include('marketplace.partials.contact-seller-modal-script')
+@endpush

@@ -55,6 +55,7 @@ class DemoListingSeeder extends Seeder
                 'status' => SellerStatus::Active,
                 'verified_at' => now(),
                 'show_public_phone' => true,
+                'whatsapp' => '+254712345678',
             ]
         );
 
