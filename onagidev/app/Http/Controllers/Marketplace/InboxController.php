@@ -119,7 +119,7 @@ class InboxController extends Controller
             'typing' => InboxTyping::isTyping($conversation, $user),
             'typing_label' => InboxTyping::typingLabel($conversation, $user),
             'presence' => InboxPresence::payload(
-                $counterparty ? User::query()->find($counterparty->id) : null
+                $counterparty instanceof User ? $counterparty->fresh() : $counterparty
             ),
         ]);
     }

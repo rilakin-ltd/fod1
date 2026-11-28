@@ -124,12 +124,25 @@ window.mpInboxNavUnread = {
     window.mpInboxSetUnreadCount = setUnreadCount;
     window.mpInboxPollNavUnread = poll;
 
-    var interval = parseInt(String(cfg.pollMs || 2000), 10);
-    if (interval < 1200) {
-        interval = 1200;
+    function startPolling() {
+        var interval = parseInt(String(cfg.pollMs || 2000), 10);
+        if (interval < 1200) {
+            interval = 1200;
+        }
+        if (pollTimer) {
+            clearInterval(pollTimer);
+        }
+        pollTimer = setInterval(poll, interval);
+        poll();
     }
-    pollTimer = setInterval(poll, interval);
-    poll();
+
+    if (document.readyState === 'complete') {
+        window.setTimeout(startPolling, 400);
+    } else {
+        window.addEventListener('load', function () {
+            window.setTimeout(startPolling, 400);
+        }, { once: true });
+    }
 
     document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') {

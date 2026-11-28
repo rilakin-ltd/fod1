@@ -256,14 +256,24 @@ window.mpInboxRealtime = @json($inboxRealtime);
         }
     });
 
-    if (cfg.echo) {
-        if (typeof window.Echo === 'function') {
-            setupEcho();
+    function bootRealtime() {
+        if (cfg.echo) {
+            if (typeof window.Echo === 'function') {
+                setupEcho();
+            } else {
+                window.addEventListener('load', setupEcho, { once: true });
+            }
         } else {
-            window.addEventListener('load', setupEcho);
+            startPolling();
         }
+    }
+
+    if (document.readyState === 'complete') {
+        window.setTimeout(bootRealtime, 500);
     } else {
-        startPolling();
+        window.addEventListener('load', function () {
+            window.setTimeout(bootRealtime, 500);
+        }, { once: true });
     }
 
     scrollToBottom();
