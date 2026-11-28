@@ -179,6 +179,9 @@ window.mpInboxRealtime = @json($inboxRealtime);
                 if (data.presence) {
                     updatePresence(data.presence);
                 }
+                if (data.unread_count !== undefined && typeof window.mpInboxSetUnreadCount === 'function') {
+                    window.mpInboxSetUnreadCount(data.unread_count);
+                }
                 if (typeof window.mpInboxPollSidebar === 'function') {
                     window.mpInboxPollSidebar();
                 }

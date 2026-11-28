@@ -31,6 +31,7 @@
         }
     </script>
     @include('marketplace.partials.password-toggle-script')
+    @include('marketplace.partials.inbox-nav-unread-script')
     @include('partials.theme-script')
     @include('marketplace.partials.listing-gallery-script')
     @stack('scripts')

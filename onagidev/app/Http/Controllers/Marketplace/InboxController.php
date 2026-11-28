@@ -8,6 +8,7 @@ use App\Models\Conversation;
 use App\Models\User;
 use App\Services\Marketplace\ConversationService;
 use App\Support\Marketplace\InboxConversationQuery;
+use App\Support\Marketplace\InboxStats;
 use App\Support\Marketplace\InboxMessagePresenter;
 use App\Support\Marketplace\InboxPresence;
 use App\Support\Marketplace\InboxRealtimeConfig;
@@ -113,6 +114,7 @@ class InboxController extends Controller
         return response()->json([
             'messages' => InboxMessagePresenter::payloadFor($messages, $conversation, $user),
             'last_id' => (int) $lastId,
+            'unread_count' => InboxStats::unreadCount($user),
             'receipts' => InboxMessagePresenter::receiptUpdatesFor($conversation, $user),
             'typing' => InboxTyping::isTyping($conversation, $user),
             'typing_label' => InboxTyping::typingLabel($conversation, $user),
@@ -140,6 +142,17 @@ class InboxController extends Controller
                 $user,
                 $activeConversationId
             ),
+            'unread_count' => InboxStats::unreadCount($user),
+        ]);
+    }
+
+    public function pollUnreadCount(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        InboxPresence::touch($user);
+
+        return response()->json([
+            'unread_count' => InboxStats::unreadCount($user),
         ]);
     }
 
@@ -186,6 +199,7 @@ class InboxController extends Controller
                     'html' => InboxMessagePresenter::bubbleHtml($message, $conversation, $user),
                 ],
                 'last_id' => (int) $message->id,
+                'unread_count' => InboxStats::unreadCount($user),
             ]);
         }
 

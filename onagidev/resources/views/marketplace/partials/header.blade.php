@@ -21,13 +21,11 @@
 
         <div class="mp-header-actions">
             @auth
-                <a href="{{ route('marketplace.inbox.index') }}" class="mp-header-nav-link mp-btn-with-icon">
+                <a href="{{ route('marketplace.inbox.index') }}" class="mp-header-nav-link mp-btn-with-icon mp-header-inbox-link">
                     <i data-lucide="inbox" class="mp-btn-icon" aria-hidden="true"></i>
-                    <span>
-                        Inbox
-                        @if (!empty($inboxUnreadCount) && $inboxUnreadCount > 0)
-                            ({{ $inboxUnreadCount }})
-                        @endif
+                    <span>Inbox</span>
+                    <span class="mp-inbox-nav-badge-slot" data-mp-inbox-badge-slot="header">
+                        @include('marketplace.partials.inbox-unread-badge')
                     </span>
                 </a>
                 <a href="{{ route('marketplace.account') }}" class="mp-header-nav-link mp-btn-with-icon">

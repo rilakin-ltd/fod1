@@ -176,6 +176,46 @@
         height: 1rem;
         flex-shrink: 0;
     }
+    .mp-header-inbox-link {
+        position: relative;
+    }
+    .mp-inbox-unread-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.15rem;
+        height: 1.15rem;
+        padding: 0 0.32rem;
+        border-radius: 999px;
+        background: #e02424;
+        color: #fff;
+        font-size: 0.62rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        box-sizing: border-box;
+        flex-shrink: 0;
+    }
+    html[data-theme='dark'] .mp-inbox-unread-badge {
+        background: #e02424;
+        color: #fff;
+    }
+    .mp-mobile-nav-icon-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .mp-inbox-unread-badge--mobile {
+        position: absolute;
+        top: -0.35rem;
+        right: -0.55rem;
+        min-width: 1rem;
+        height: 1rem;
+        padding: 0 0.28rem;
+        font-size: 0.58rem;
+        pointer-events: none;
+    }
 
     /* Hero search (mobile-first home) */
     .mp-hero {
@@ -1318,10 +1358,47 @@
         flex-shrink: 0;
     }
     .mp-inbox-sidebar-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
         font-size: 1rem;
         font-weight: 800;
         color: var(--mp-text-strong, var(--mp-midnight));
         margin: 0;
+    }
+    .mp-inbox-sidebar-unread-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.15rem;
+        height: 1.15rem;
+        padding: 0 0.32rem;
+        border-radius: 999px;
+        background: #16a34a;
+        color: #fff;
+        font-size: 0.62rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        box-sizing: border-box;
+        flex-shrink: 0;
+    }
+    html[data-theme='dark'] .mp-inbox-sidebar-unread-badge {
+        background: #22c55e;
+        color: #fff;
+    }
+    .mp-inbox-sidebar-item-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem;
+        min-height: 1.15rem;
+    }
+    .mp-inbox-sidebar-row-unread-slot {
+        display: inline-flex;
+        align-items: center;
+        margin-left: auto;
+        flex-shrink: 0;
     }
     .mp-inbox-sidebar-list {
         display: flex;

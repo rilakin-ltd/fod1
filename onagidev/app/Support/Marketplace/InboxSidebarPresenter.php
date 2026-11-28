@@ -65,6 +65,7 @@ class InboxSidebarPresenter
             'typing' => InboxTyping::isTyping($conversation, $viewer),
             'is_active' => $activeConversationId !== null && (int) $activeConversationId === (int) $conversation->id,
             'presence' => InboxPresence::payload($counterparty),
+            'unread_count' => (int) ($conversation->unread_messages_count ?? 0),
         ];
     }
 }

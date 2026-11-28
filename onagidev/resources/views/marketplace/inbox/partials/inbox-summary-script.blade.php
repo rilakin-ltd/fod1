@@ -68,9 +68,20 @@ window.mpInboxSummary = @json($inboxSummaryPoll);
             '<span class="mp-inbox-sidebar-item-preview">' +
                 '<span class="mp-inbox-sidebar-item-preview-text"></span>' +
             '</span>' +
-            '<span class="mp-inbox-sidebar-item-time"></span>';
+            '<span class="mp-inbox-sidebar-item-foot">' +
+                '<span class="mp-inbox-sidebar-item-time"></span>' +
+                '<span class="mp-inbox-sidebar-row-unread-slot" data-sidebar-unread-row="' + String(item.id) + '"></span>' +
+            '</span>';
         nav.appendChild(row);
         return row;
+    }
+
+    function updateRowUnread(row, count) {
+        if (typeof window.mpInboxUpdateSidebarRowUnread !== 'function') {
+            return;
+        }
+        var slot = row.querySelector('.mp-inbox-sidebar-row-unread-slot');
+        window.mpInboxUpdateSidebarRowUnread(slot, count);
     }
 
     function updateRow(row, item) {
@@ -85,6 +96,10 @@ window.mpInboxSummary = @json($inboxSummaryPoll);
         var previewWrap = row.querySelector('.mp-inbox-sidebar-item-preview');
         var previewText = row.querySelector('.mp-inbox-sidebar-item-preview-text');
         var time = row.querySelector('.mp-inbox-sidebar-item-time');
+
+        if (item.unread_count !== undefined) {
+            updateRowUnread(row, item.unread_count);
+        }
 
         if (title) {
             title.textContent = item.title || '';
@@ -129,7 +144,13 @@ window.mpInboxSummary = @json($inboxSummaryPoll);
     }
 
     function applySummary(data) {
-        if (!data || !data.conversations) {
+        if (!data) {
+            return;
+        }
+        if (data.unread_count !== undefined && typeof window.mpInboxSetUnreadCount === 'function') {
+            window.mpInboxSetUnreadCount(data.unread_count);
+        }
+        if (!data.conversations) {
             return;
         }
         ensureNav();

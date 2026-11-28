@@ -241,6 +241,11 @@
                 if (typeof window.mpInboxPollSidebar === 'function') {
                     window.mpInboxPollSidebar();
                 }
+                if (result.data && result.data.unread_count !== undefined && typeof window.mpInboxSetUnreadCount === 'function') {
+                    window.mpInboxSetUnreadCount(result.data.unread_count);
+                } else if (typeof window.mpInboxPollNavUnread === 'function') {
+                    window.mpInboxPollNavUnread();
+                }
                 if (input) {
                     input.value = '';
                 }

@@ -2,10 +2,16 @@
     /** @var iterable<\App\Models\Conversation> $conversations */
     /** @var int|null $activeConversationId */
     $viewer = auth()->user();
+    $sidebarUnreadTotal = \App\Support\Marketplace\InboxStats::unreadCount($viewer);
 @endphp
 <aside class="mp-inbox-sidebar" aria-label="Conversations">
     <div class="mp-inbox-sidebar-head">
-        <h1 class="mp-inbox-sidebar-title">Inbox</h1>
+        <h1 class="mp-inbox-sidebar-title">
+            Inbox
+            <span class="mp-inbox-nav-badge-slot" data-mp-inbox-badge-slot="sidebar-head">
+                @include('marketplace.partials.inbox-sidebar-unread-badge', ['count' => $sidebarUnreadTotal])
+            </span>
+        </h1>
     </div>
     @if ($conversations->count() === 0)
         <p class="mp-inbox-sidebar-empty">No conversations yet.</p>
@@ -36,9 +42,16 @@
                             </span>
                         </span>
                     @endif
-                    @if ($item->last_message_at)
-                        <span class="mp-inbox-sidebar-item-time">{{ $item->last_message_at->diffForHumans() }}</span>
-                    @endif
+                    <span class="mp-inbox-sidebar-item-foot">
+                        @if ($item->last_message_at)
+                            <span class="mp-inbox-sidebar-item-time">{{ $item->last_message_at->diffForHumans() }}</span>
+                        @endif
+                        <span class="mp-inbox-sidebar-row-unread-slot" data-sidebar-unread-row="{{ $item->id }}">
+                            @include('marketplace.partials.inbox-sidebar-unread-badge', [
+                                'count' => (int) ($item->unread_messages_count ?? 0),
+                            ])
+                        </span>
+                    </span>
                 </a>
             @endforeach
         </nav>

@@ -75,6 +75,7 @@ Route::name('marketplace.')->group(function () {
 
         Route::get('/inbox', [InboxController::class, 'index'])->name('inbox.index');
         Route::get('/inbox/summary/poll', [InboxController::class, 'pollInboxSummary'])->name('inbox.summary.poll');
+        Route::get('/inbox/unread/poll', [InboxController::class, 'pollUnreadCount'])->name('inbox.unread.poll');
         Route::get('/inbox/{conversation}', [InboxController::class, 'show'])->name('inbox.show');
         Route::get('/inbox/{conversation}/messages/poll', [InboxController::class, 'pollMessages'])->name('inbox.messages.poll');
         Route::post('/inbox/{conversation}/typing', [InboxController::class, 'pulseTyping'])->name('inbox.typing');

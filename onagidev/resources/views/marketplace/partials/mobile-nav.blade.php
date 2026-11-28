@@ -14,12 +14,14 @@
         <i data-lucide="bookmark" style="width:20px;height:20px;"></i>
         Library
     </a>
-    <a href="{{ auth()->check() ? route('marketplace.inbox.index') : route('marketplace.login') }}" class="{{ str_contains($routeName, 'inbox') ? 'is-active' : '' }}">
-        <i data-lucide="inbox" style="width:20px;height:20px;"></i>
+    <a href="{{ auth()->check() ? route('marketplace.inbox.index') : route('marketplace.login') }}" class="mp-mobile-nav-inbox {{ str_contains($routeName, 'inbox') ? 'is-active' : '' }}">
+        <span class="mp-mobile-nav-icon-wrap mp-inbox-nav-badge-slot" data-mp-inbox-badge-slot="mobile">
+            <i data-lucide="inbox" style="width:20px;height:20px;"></i>
+            @auth
+                @include('marketplace.partials.inbox-unread-badge', ['badgeClass' => 'mp-inbox-unread-badge--mobile'])
+            @endauth
+        </span>
         Inbox
-        @if (auth()->check() && !empty($inboxUnreadCount) && $inboxUnreadCount > 0)
-            ·{{ $inboxUnreadCount }}
-        @endif
     </a>
     <a href="{{ auth()->check() ? route('marketplace.account') : route('marketplace.login') }}" class="{{ str_contains($routeName, 'account') ? 'is-active' : '' }}">
         <i data-lucide="user" style="width:20px;height:20px;"></i>

@@ -1,6 +1,5 @@
 @php
     $contact = $counterpartyContact ?? [];
-    $listing = $conversation->listing;
 @endphp
 <header class="mp-inbox-contact-panel">
     <div class="mp-inbox-contact-main">
@@ -24,7 +23,6 @@
             </span>
         @endif
         <div class="mp-inbox-contact-text">
-            <p class="mp-inbox-contact-eyebrow">{{ $contact['label'] ?? 'Contact' }}</p>
             <h2 class="mp-inbox-contact-name">{{ $contact['display_name'] ?? 'Contact' }}</h2>
             @php $presence = $contact['presence'] ?? []; @endphp
             <p
@@ -36,11 +34,6 @@
                 @endif
                 <span class="mp-inbox-presence-label" id="mpInboxPresenceLabel">{{ $presence['label'] ?? 'Last active recently' }}</span>
             </p>
-            @if ($listing)
-                <p class="mp-inbox-contact-listing">
-                    Re: <a href="{{ route('marketplace.products.show', $listing->slug) }}">{{ \Illuminate\Support\Str::limit($listing->title, 50) }}</a>
-                </p>
-            @endif
         </div>
     </div>
     <dl class="mp-inbox-contact-details">
@@ -63,5 +56,4 @@
             </div>
         @endif
     </dl>
-    <p class="mp-inbox-contact-note">You can use these details to reach them outside the marketplace if needed.</p>
 </header>

@@ -23,6 +23,11 @@ class InboxConversationQuery
 
         return Conversation::query()
             ->with(['listing.images', 'buyer', 'sellerProfile.user', 'latestMessage'])
+            ->withCount([
+                'messages as unread_messages_count' => function ($query) use ($user) {
+                    $query->where('sender_id', '!=', $user->id)->whereNull('read_at');
+                },
+            ])
             ->where(function ($query) use ($user, $managedSellerIds) {
                 $query->where('buyer_id', $user->id);
                 if ($managedSellerIds->isNotEmpty()) {
