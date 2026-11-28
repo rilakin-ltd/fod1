@@ -3,10 +3,11 @@
 @php
     $pageTitle = 'Conversation';
     $hasListingIntro = $conversation->messages->contains(fn ($m) => $m->isListingIntro());
+    $viewerId = auth()->id();
 @endphp
 
 @section('content')
-    <section class="mp-section">
+    <section class="mp-section mp-inbox-conversation">
         <div class="mp-container" style="max-width:760px;">
             <p class="mp-breadcrumb">
                 <a href="{{ route('marketplace.inbox.index') }}">Inbox</a> / Conversation
@@ -19,12 +20,17 @@
             </div>
 
             @if (session('status'))
-                <div class="mp-alert mp-alert-success">{{ session('status') }}</div>
+                <div class="mp-alert mp-alert-success mp-inbox-status" role="status">{{ session('status') }}</div>
             @endif
 
-            <div class="mp-thread">
+            <div class="mp-inbox-thread-scroll">
+            <div
+                class="mp-thread"
+                id="mpInboxThread"
+                data-conversation-id="{{ $conversation->id }}"
+            >
                 @if (! $hasListingIntro && $conversation->listing)
-                    <div class="mp-thread-bubble is-theirs is-listing-context">
+                    <div class="mp-thread-bubble is-theirs is-listing-context" data-legacy-listing-intro="1">
                         @include('marketplace.inbox.partials.listing-link-preview', ['listing' => $conversation->listing])
                         <span class="mp-thread-meta">
                             {{ $conversation->buyer?->name }} · Product context
@@ -33,38 +39,25 @@
                 @endif
 
                 @foreach ($conversation->messages as $message)
-                    @php
-                        $mine = $message->sender_id === auth()->id();
-                        $isIntro = $message->isListingIntro();
-                    @endphp
-                    <div class="mp-thread-bubble {{ $mine ? 'is-mine' : 'is-theirs' }} {{ $isIntro ? 'is-listing-context' : '' }}">
-                        @if ($isIntro)
-                            @include('marketplace.inbox.partials.listing-link-preview', ['listing' => $conversation->listing])
-                            <p class="mp-thread-intro-note">Customer contacted you about this product.</p>
-                        @else
-                            <p style="margin:0;white-space:pre-line;">{{ $message->body }}</p>
-                        @endif
-                        <span class="mp-thread-meta">
-                            {{ $message->sender?->name }} · {{ $message->created_at->format('M j, H:i') }}
-                        </span>
-                    </div>
+                    @include('marketplace.inbox.partials.message-bubble', [
+                        'message' => $message,
+                        'conversation' => $conversation,
+                        'viewerId' => $viewerId,
+                    ])
                 @endforeach
             </div>
+            </div>
+        </div>
 
-            <form method="post" action="{{ route('marketplace.inbox.messages.store', $conversation) }}" class="mp-form-card" style="margin-top:1rem;">
-                @csrf
-                <div class="mp-field">
-                    <label for="body">Your message</label>
-                    <textarea id="body" name="body" class="mp-input" rows="4" required placeholder="Type your message...">{{ old('body') }}</textarea>
-                    @error('body')<p class="mp-field-error">{{ $message }}</p>@enderror
-                </div>
-                <button type="submit" class="mp-btn mp-btn-primary">Send</button>
-            </form>
-
-            <form method="post" action="{{ route('marketplace.inbox.archive', $conversation) }}" style="margin-top:0.75rem;">
-                @csrf
-                <button type="submit" class="mp-btn mp-btn-outline">Archive conversation</button>
-            </form>
+        <div class="mp-inbox-compose-dock">
+            <div class="mp-container mp-inbox-compose-dock-inner">
+                @include('marketplace.inbox.partials.compose-bar')
+            </div>
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    @include('marketplace.inbox.partials.realtime-script', ['inboxRealtime' => $inboxRealtime])
+    @include('marketplace.inbox.partials.compose-script')
+@endpush

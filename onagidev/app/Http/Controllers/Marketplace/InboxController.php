@@ -3,9 +3,13 @@
 namespace App\Http\Controllers\Marketplace;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Marketplace\StoreInboxMessageRequest;
 use App\Models\Conversation;
 use App\Models\SellerProfileMember;
 use App\Services\Marketplace\ConversationService;
+use App\Support\Marketplace\InboxMessagePresenter;
+use App\Support\Marketplace\InboxRealtimeConfig;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -52,26 +56,81 @@ class InboxController extends Controller
             abort(403);
         }
 
-        $conversation->load(['listing.images', 'buyer', 'sellerProfile', 'messages.sender']);
+        $conversation->load(['listing.images', 'buyer', 'sellerProfile', 'messages.sender', 'messages.attachments']);
         $conversation->markReadFor($user);
 
         return view('marketplace.inbox.show', [
             'conversation' => $conversation,
+            'inboxRealtime' => [
+                'conversationId' => $conversation->id,
+                'pollUrl' => route('marketplace.inbox.messages.poll', $conversation),
+                'pollMs' => (int) config('marketplace.inbox.poll_interval_ms', 2000),
+                'lastMessageId' => (int) ($conversation->messages->max('id') ?? 0),
+                'viewerId' => $user->id,
+                'echo' => InboxRealtimeConfig::echoClientConfig(),
+            ],
         ]);
     }
 
-    public function storeMessage(Request $request, Conversation $conversation): RedirectResponse
+    public function pollMessages(Request $request, Conversation $conversation): JsonResponse
     {
         $user = $request->user();
         if (! $conversation->includesUser($user)) {
             abort(403);
         }
 
-        $request->validate([
-            'body' => ['required', 'string', 'max:2000'],
-        ]);
+        $afterId = max(0, (int) $request->query('after', 0));
 
-        $this->conversations->appendMessage($conversation, $user, $request->string('body')->toString());
+        $messages = $conversation->messages()
+            ->with(['sender', 'attachments'])
+            ->where('id', '>', $afterId)
+            ->orderBy('id')
+            ->get();
+
+        if ($messages->isNotEmpty()) {
+            $conversation->markReadFor($user);
+        }
+
+        $conversation->loadMissing('listing.images');
+
+        $lastId = $messages->max('id') ?? $afterId;
+
+        return response()->json([
+            'messages' => InboxMessagePresenter::payloadFor($messages, $conversation, $user),
+            'last_id' => (int) $lastId,
+        ]);
+    }
+
+    public function storeMessage(StoreInboxMessageRequest $request, Conversation $conversation): RedirectResponse|JsonResponse
+    {
+        $user = $request->user();
+        if (! $conversation->includesUser($user)) {
+            abort(403);
+        }
+
+        $files = $request->file('attachments', []) ?? [];
+        if (! is_array($files)) {
+            $files = [$files];
+        }
+
+        $message = $this->conversations->appendMessage(
+            $conversation,
+            $user,
+            $request->string('body')->toString(),
+            $files
+        );
+
+        $conversation->loadMissing('listing.images');
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => [
+                    'id' => $message->id,
+                    'html' => InboxMessagePresenter::bubbleHtml($message, $conversation, $user),
+                ],
+                'last_id' => (int) $message->id,
+            ]);
+        }
 
         return redirect()
             ->route('marketplace.inbox.show', $conversation)

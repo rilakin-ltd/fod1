@@ -11,6 +11,7 @@ use App\Services\Marketplace\ListingCatalogueAttributesValidator;
 use App\Support\Marketplace\InboxStats;
 use App\Support\PhoneCountryCatalog;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -36,6 +37,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::defaultView('marketplace.partials.pagination');
         Paginator::defaultSimpleView('marketplace.partials.pagination');
+
+        Broadcast::routes(['middleware' => ['web', 'auth']]);
 
         Gate::policy(Listing::class, ListingPolicy::class);
 

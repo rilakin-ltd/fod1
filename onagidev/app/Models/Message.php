@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\MessageKind;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Message extends Model
 {
@@ -37,7 +38,19 @@ class Message extends Model
             return 'Enquiry about: '.$title;
         }
 
-        return $this->body;
+        if (trim((string) $this->body) === '' && $this->relationLoaded('attachments') && $this->attachments->isNotEmpty()) {
+            return 'Sent an attachment';
+        }
+
+        return (string) $this->body;
+    }
+
+    /**
+     * @return HasMany<MessageAttachment, $this>
+     */
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(MessageAttachment::class);
     }
 
     public function conversation(): BelongsTo

@@ -75,6 +75,7 @@ Route::name('marketplace.')->group(function () {
 
         Route::get('/inbox', [InboxController::class, 'index'])->name('inbox.index');
         Route::get('/inbox/{conversation}', [InboxController::class, 'show'])->name('inbox.show');
+        Route::get('/inbox/{conversation}/messages/poll', [InboxController::class, 'pollMessages'])->name('inbox.messages.poll');
         Route::post('/inbox/{conversation}/messages', [InboxController::class, 'storeMessage'])->name('inbox.messages.store');
         Route::post('/inbox/{conversation}/archive', [InboxController::class, 'archive'])->name('inbox.archive');
 

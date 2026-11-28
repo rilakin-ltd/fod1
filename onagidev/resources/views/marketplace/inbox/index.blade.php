@@ -7,12 +7,7 @@
 @section('content')
     <section class="mp-section">
         <div class="mp-container" style="max-width:800px;">
-            <div class="mp-section-head">
-                <h1 class="mp-page-title">Inbox</h1>
-                <a href="{{ route('marketplace.inbox.index', ['archived' => request('archived') ? null : 1]) }}" class="mp-btn mp-btn-outline">
-                    {{ request('archived') ? 'Active' : 'Archived' }}
-                </a>
-            </div>
+            <h1 class="mp-page-title">Inbox</h1>
 
             @if ($conversations->isEmpty())
                 <div class="mp-empty">No conversations yet. Send an enquiry from a product page.</div>

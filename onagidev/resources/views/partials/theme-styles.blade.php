@@ -350,9 +350,41 @@
     html[data-theme='dark'] .mp-check,
     html[data-theme='dark'] .mp-auth-switch,
     html[data-theme='dark'] .mp-listing-card-body,
-    html[data-theme='dark'] .mp-inbox-row,
-    html[data-theme='dark'] .mp-thread-bubble {
+    html[data-theme='dark'] .mp-inbox-row {
         color: var(--mp-slate);
+    }
+
+    /* Inbox thread: keep light "sent" bubbles readable (dark text on mint card) */
+    html[data-theme='dark'] .mp-thread-bubble.is-theirs {
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-thread-bubble.is-mine:not(.is-listing-context) {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #081c15;
+    }
+    html[data-theme='dark'] .mp-thread-bubble.is-mine:not(.is-listing-context) .mp-thread-meta {
+        color: #1b4332;
+    }
+    html[data-theme='dark'] .mp-thread-bubble.is-listing-context .mp-thread-intro-note,
+    html[data-theme='dark'] .mp-thread-bubble.is-listing-context .mp-thread-meta {
+        color: var(--mp-muted);
+    }
+    html[data-theme='dark'] .mp-thread-bubble.is-listing-context .mp-thread-listing-preview {
+        background: var(--mp-white);
+        border-color: var(--mp-border);
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-thread-bubble.is-listing-context .mp-thread-listing-preview-title {
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .mp-thread-bubble.is-listing-context .mp-thread-listing-preview-price {
+        color: var(--color-link);
+    }
+    html[data-theme='dark'] .mp-thread-bubble.is-listing-context .mp-thread-listing-preview-eyebrow,
+    html[data-theme='dark'] .mp-thread-bubble.is-listing-context .mp-thread-listing-preview-meta,
+    html[data-theme='dark'] .mp-thread-bubble.is-listing-context .mp-thread-listing-preview-link {
+        color: var(--mp-muted);
     }
 
     html[data-theme='dark'] .mp-category-card:hover i {

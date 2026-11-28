@@ -3,10 +3,12 @@
 namespace App\Services\Marketplace;
 
 use App\Enums\MessageKind;
+use App\Events\Marketplace\ConversationMessageSent;
 use App\Models\Conversation;
 use App\Models\Listing;
 use App\Models\Message;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
 
 class ConversationService
@@ -73,14 +75,19 @@ class ConversationService
         return $message;
     }
 
-    public function appendMessage(Conversation $conversation, User $sender, string $body): Message
+    /**
+     * @param  list<UploadedFile>  $attachments
+     */
+    public function appendMessage(Conversation $conversation, User $sender, string $body, array $attachments = []): Message
     {
         if (! $conversation->includesUser($sender)) {
             abort(403);
         }
 
         $body = trim($body);
-        if ($body === '') {
+        $attachments = array_values(array_filter($attachments, fn ($file) => $file instanceof UploadedFile));
+
+        if ($body === '' && $attachments === []) {
             throw ValidationException::withMessages([
                 'body' => 'Message cannot be empty.',
             ]);
@@ -93,10 +100,17 @@ class ConversationService
             'body' => $body,
         ]);
 
+        if ($attachments !== []) {
+            app(MessageAttachmentUploader::class)->attachMany($conversation, $message, $attachments);
+        }
+
         $conversation->update([
             'last_message_at' => now(),
             'archived_at' => null,
         ]);
+
+        $message->load(['sender', 'attachments']);
+        event(new ConversationMessageSent($message, (int) $conversation->id));
 
         return $message;
     }

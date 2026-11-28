@@ -25,6 +25,11 @@ return [
     |--------------------------------------------------------------------------
     */
 
+    'inbox' => [
+        /** Fallback polling interval (ms) when WebSockets are not used. */
+        'poll_interval_ms' => (int) env('MARKETPLACE_INBOX_POLL_MS', 2000),
+    ],
+
     'settings' => [
         'subscription_enforcement' => false,
         'free_trial_enabled' => true,
