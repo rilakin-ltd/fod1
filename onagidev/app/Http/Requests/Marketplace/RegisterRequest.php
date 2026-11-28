@@ -31,6 +31,19 @@ class RegisterRequest extends FormRequest
             'phone_national' => ['required', 'string', 'regex:/^[0-9]{6,12}$/'],
             'phone' => ['required', 'string', 'max:20', 'unique:users,phone', 'regex:/^\+[1-9]\d{6,14}$/'],
             'password' => ['required', 'confirmed', Password::defaults()],
+            'accept_terms' => ['accepted'],
+            'accept_privacy' => ['accepted'],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'accept_terms.accepted' => 'You must agree to the Terms and Conditions to create an account.',
+            'accept_privacy.accepted' => 'You must agree to the Privacy Policy to create an account.',
         ];
     }
 }

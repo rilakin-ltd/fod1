@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Marketplace;
 
 use App\Enums\SellerType;
+use App\Support\PhoneCountryCatalog;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -27,6 +28,23 @@ class SellerOnboardingRequest extends FormRequest
                 'shop_number' => null,
             ]);
         }
+
+        $national = trim((string) $this->input('whatsapp_national', ''));
+        if ($national === '') {
+            $this->merge(['whatsapp' => null]);
+
+            return;
+        }
+
+        $catalog = app(PhoneCountryCatalog::class);
+        $this->merge([
+            'whatsapp' => $catalog->compose(
+                $this->string('whatsapp_country')->toString() ?: $catalog->defaultCountryCode(),
+                $national,
+                'whatsapp_country',
+                'whatsapp_national',
+            ),
+        ]);
     }
 
     /**
@@ -37,6 +55,7 @@ class SellerOnboardingRequest extends FormRequest
         $type = SellerType::tryFrom($this->string('seller_type')->toString());
         $needsPremises = $type?->usesPhysicalPremises() ?? false;
         $needsShopNo = in_array($type, [SellerType::RetailShop, SellerType::Wholesaler], true);
+        $catalog = app(PhoneCountryCatalog::class);
 
         return [
             'seller_type' => ['required', Rule::enum(SellerType::class)],
@@ -71,10 +90,31 @@ class SellerOnboardingRequest extends FormRequest
                 'max:40',
             ],
             'description' => ['nullable', 'string', 'max:2000'],
-            'whatsapp' => ['nullable', 'string', 'max:20'],
+            'whatsapp_country' => [
+                'nullable',
+                'required_with:whatsapp_national',
+                'string',
+                'size:2',
+                Rule::in($catalog->countryCodes()),
+            ],
+            'whatsapp_national' => ['nullable', 'string', 'regex:/^[0-9]{6,12}$/', 'required_with:whatsapp_country'],
+            'whatsapp' => ['nullable', 'string', 'max:20', 'regex:/^\+[1-9]\d{6,14}$/'],
             'website' => ['nullable', 'url', 'max:255'],
             'show_public_email' => ['sometimes', 'boolean'],
             'show_public_phone' => ['sometimes', 'boolean'],
+            'accept_terms' => ['accepted'],
+            'accept_privacy' => ['accepted'],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'accept_terms.accepted' => 'You must agree to the Terms and Conditions to continue.',
+            'accept_privacy.accepted' => 'You must agree to the Privacy Policy to continue.',
         ];
     }
 }

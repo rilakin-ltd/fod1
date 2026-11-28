@@ -45,19 +45,23 @@ class PhoneCountryCatalog
         return null;
     }
 
-    public function compose(string $countryCode, string $nationalNumber): string
-    {
+    public function compose(
+        string $countryCode,
+        string $nationalNumber,
+        string $countryField = 'phone_country',
+        string $nationalField = 'phone_national',
+    ): string {
         $dial = $this->dialForCountry($countryCode);
         if ($dial === null) {
             throw ValidationException::withMessages([
-                'phone_country' => 'Select a valid country calling code.',
+                $countryField => 'Select a valid country calling code.',
             ]);
         }
 
         $national = preg_replace('/\D+/', '', $nationalNumber) ?? '';
         if ($national === '') {
             throw ValidationException::withMessages([
-                'phone_national' => 'Enter your phone number without the country code.',
+                $nationalField => 'Enter your phone number without the country code.',
             ]);
         }
 

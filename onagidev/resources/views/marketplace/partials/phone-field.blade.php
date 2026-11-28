@@ -6,13 +6,16 @@
     'selectedCountry' => null,
     'nationalValue' => '',
     'showHint' => true,
+    'countryField' => 'phone_country',
+    'nationalField' => 'phone_national',
+    'composedField' => 'phone',
 ])
 
 @php
     $countries = $phoneCountries ?? [];
     $defaultCountry = $phoneDefaultCountry ?? 'KE';
-    $selectedCountry = old('phone_country', $selectedCountry ?? $defaultCountry);
-    $nationalValue = old('phone_national', $nationalValue);
+    $selectedCountry = old($countryField, $selectedCountry ?? $defaultCountry);
+    $nationalValue = old($nationalField, $nationalValue);
     $nationalId = $idPrefix.'-national';
     $countryId = $idPrefix.'-country';
 @endphp
@@ -29,7 +32,7 @@
 
         <select
             id="{{ $countryId }}"
-            name="phone_country"
+            name="{{ $countryField }}"
             class="mp-input mp-phone-country-select {{ $variant === 'auth' ? 'mp-input--auth' : '' }}"
             aria-label="Country calling code"
             @if ($required) required @endif
@@ -43,7 +46,7 @@
 
         <input
             id="{{ $nationalId }}"
-            name="phone_national"
+            name="{{ $nationalField }}"
             type="tel"
             inputmode="numeric"
             class="mp-input mp-phone-national-input {{ $variant === 'auth' ? 'mp-input--auth' : '' }}"
@@ -60,13 +63,13 @@
         </p>
     @endif
 
-    @error('phone_country')
+    @error($countryField)
         <p class="mp-field-error">{{ $message }}</p>
     @enderror
-    @error('phone_national')
+    @error($nationalField)
         <p class="mp-field-error">{{ $message }}</p>
     @enderror
-    @error('phone')
+    @error($composedField)
         <p class="mp-field-error">{{ $message }}</p>
     @enderror
 </div>

@@ -138,6 +138,8 @@
                             'variant' => 'auth',
                         ])
 
+                        @include('marketplace.partials.legal-consent-fields', ['variant' => 'auth'])
+
                         <button type="submit" class="mp-btn mp-btn-primary mp-btn-block mp-btn-pill">Sign up</button>
                     </form>
 

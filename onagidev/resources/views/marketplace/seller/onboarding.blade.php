@@ -62,11 +62,19 @@
                     <textarea id="description" name="description" class="mp-input" rows="4">{{ old('description') }}</textarea>
                     @error('description')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
-                <div class="mp-field">
-                    <label for="whatsapp">WhatsApp (optional)</label>
-                    <input id="whatsapp" name="whatsapp" type="tel" class="mp-input" value="{{ old('whatsapp') }}">
-                    @error('whatsapp')<p class="mp-field-error">{{ $message }}</p>@enderror
-                </div>
+                @php
+                    $whatsappSplit = app(\App\Support\PhoneCountryCatalog::class)->splitPhone(old('whatsapp'));
+                @endphp
+                @include('marketplace.partials.phone-field', [
+                    'idPrefix' => 'whatsapp',
+                    'label' => 'WhatsApp (optional)',
+                    'required' => false,
+                    'countryField' => 'whatsapp_country',
+                    'nationalField' => 'whatsapp_national',
+                    'composedField' => 'whatsapp',
+                    'selectedCountry' => $whatsappSplit['country_code'],
+                    'nationalValue' => $whatsappSplit['national'],
+                ])
                 <div class="mp-field">
                     <label for="website">Website (optional)</label>
                     <input id="website" name="website" type="url" class="mp-input" value="{{ old('website') }}" placeholder="https://">
@@ -74,16 +82,19 @@
                 </div>
                 <div class="mp-field">
                     <label class="mp-check">
-                        <input type="checkbox" name="show_public_phone" value="1" checked>
+                        <input type="checkbox" name="show_public_phone" value="1" @checked(old('show_public_phone', true))>
                         Show my phone number on public listings (when enabled)
                     </label>
                 </div>
                 <div class="mp-field">
                     <label class="mp-check">
-                        <input type="checkbox" name="show_public_email" value="1" {{ old('show_public_email') ? 'checked' : '' }}>
+                        <input type="checkbox" name="show_public_email" value="1" @checked(old('show_public_email', true))>
                         Show my email on public shop profile
                     </label>
                 </div>
+
+                @include('marketplace.partials.legal-consent-fields')
+
                 <button type="submit" class="mp-btn mp-btn-primary mp-btn-block">Save seller profile</button>
             </form>
         </div>
