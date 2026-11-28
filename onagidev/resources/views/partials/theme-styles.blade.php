@@ -671,4 +671,12 @@
     html[data-theme='dark'] .mp-share-option:hover {
         background: var(--mp-white);
     }
+    html[data-theme='dark'] .mp-shop-stats-toolbar {
+        background: var(--mp-input-bg);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-review-modal-panel {
+        background: var(--mp-bg);
+        border-color: var(--mp-border);
+    }
 </style>

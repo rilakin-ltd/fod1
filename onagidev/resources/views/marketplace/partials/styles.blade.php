@@ -507,19 +507,151 @@
     }
 
     /* Shop profile stats & reviews */
+    .mp-shop-stats-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        margin: 1.25rem 0 1.5rem;
+        max-width: 100%;
+        background: var(--mp-surface, #f8fafc);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius-lg);
+        overflow: hidden;
+    }
     .mp-shop-stats-bar {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 0.75rem 1rem;
-        margin: 1.25rem 0 1.5rem;
+        flex: 1;
+        min-width: min(100%, 280px);
+        margin: 0;
         padding: 1rem;
-        background: var(--mp-surface, #f8fafc);
-        border: 1px solid var(--mp-border);
-        border-radius: var(--mp-radius-lg);
-        max-width: 720px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
     }
     @media (min-width: 640px) {
         .mp-shop-stats-bar { grid-template-columns: repeat(4, 1fr); }
+    }
+    .mp-shop-stats-rating-cell {
+        grid-column: 1 / -1;
+    }
+    @media (min-width: 640px) {
+        .mp-shop-stats-rating-cell {
+            grid-column: auto;
+        }
+    }
+    .mp-shop-rating-inline {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.65rem;
+    }
+    .mp-shop-review-cta {
+        border: none;
+        background: transparent;
+        padding: 0;
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--mp-accent, #1b4332);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        cursor: pointer;
+    }
+    .mp-shop-review-cta:hover {
+        color: var(--mp-emerald-dark, #14532d);
+    }
+    .mp-shop-stats-share {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding: 0.65rem 1rem;
+        border-left: 1px solid var(--mp-border);
+        background: transparent;
+    }
+    @media (max-width: 639px) {
+        .mp-shop-stats-share {
+            width: 100%;
+            margin-left: 0;
+            border-left: none;
+            border-top: 1px solid var(--mp-border);
+            justify-content: flex-end;
+        }
+    }
+    .mp-shop-stats-share-btn {
+        white-space: nowrap;
+    }
+    body.mp-review-modal-open {
+        overflow: hidden;
+    }
+    .mp-review-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1400;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    .mp-review-modal[hidden] {
+        display: none !important;
+    }
+    .mp-review-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 28, 21, 0.55);
+    }
+    .mp-review-modal-panel {
+        position: relative;
+        width: min(440px, 100%);
+        max-height: min(90vh, 560px);
+        overflow: auto;
+        background: var(--mp-bg);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius-lg);
+        box-shadow: var(--mp-shadow-lg, 0 18px 48px rgba(0, 0, 0, 0.18));
+    }
+    .mp-review-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--mp-border);
+    }
+    .mp-review-modal-title {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+    }
+    .mp-review-modal-close {
+        border: none;
+        background: transparent;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        color: var(--mp-muted);
+    }
+    .mp-seller-review-form--modal {
+        padding: 1rem;
+        margin: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+    .mp-seller-review-form-hint {
+        margin-top: 0;
+    }
+    .mp-review-modal-guest {
+        padding: 1rem 1.1rem 1.25rem;
+    }
+    .mp-review-modal-guest-text {
+        margin: 0 0 1rem;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--mp-muted);
     }
     .mp-shop-stats-bar dt {
         font-size: 0.7rem;
@@ -2516,10 +2648,6 @@
     }
     .mp-listing-enquiry .mp-field-error {
         margin-top: 0.45rem;
-    }
-    .mp-shop-share-row {
-        margin-top: 0.35rem;
-        margin-bottom: 0.85rem;
     }
     body.mp-share-sheet-open {
         overflow: hidden;

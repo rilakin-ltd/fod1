@@ -2,11 +2,16 @@
     /** @var \App\Models\SellerProfile $shop */
     /** @var \App\Models\SellerReview|null $viewerShopReview */
     $existing = $viewerShopReview;
+    $inModal = $inModal ?? false;
 @endphp
-<form method="post" action="{{ route('marketplace.shops.reviews.store', $shop) }}" class="mp-form-card mp-seller-review-form">
+<form method="post" action="{{ route('marketplace.shops.reviews.store', $shop) }}" class="mp-seller-review-form {{ $inModal ? 'mp-seller-review-form--modal' : 'mp-form-card' }}">
     @csrf
-    <h2 class="mp-seller-review-form-title">{{ $existing ? 'Update your review' : 'Rate this seller' }}</h2>
-    <p class="mp-field-hint">Share 1-5 stars based on your experience as a customer.</p>
+    @unless ($inModal)
+        <h2 class="mp-seller-review-form-title">{{ $existing ? 'Update your review' : 'Rate this seller' }}</h2>
+        <p class="mp-field-hint">Share 1-5 stars based on your experience as a customer.</p>
+    @else
+        <p class="mp-field-hint mp-seller-review-form-hint">Share 1–5 stars based on your experience as a customer.</p>
+    @endunless
 
     <fieldset class="mp-star-picker">
         <legend class="mp-sr-only">Your rating</legend>
