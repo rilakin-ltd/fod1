@@ -6,7 +6,7 @@
 
 @section('content')
     <section class="mp-section">
-        <div class="mp-container mp-auth-wrap" style="max-width:640px;">
+        <div class="mp-container mp-auth-wrap" style="max-width:720px;">
             <h1 class="mp-page-title">Set up your seller profile</h1>
             <p class="mp-breadcrumb">
                 Create your public shop on FODM. Retailers list products; consultants, graduates, and other professionals can offer services too.
@@ -34,16 +34,29 @@
                     <select id="county_id" name="county_id" class="mp-input" required>
                         <option value="">Select county</option>
                         @foreach ($counties as $county)
-                            <option value="{{ $county->id }}" @selected(old('county_id') == $county->id)>{{ $county->name }}</option>
+                            <option value="{{ $county->id }}" @selected(old('county_id') == $county->id)>
+                                @if ($county->iebc_code){{ $county->iebc_code }} - @endif{{ $county->name }}
+                            </option>
                         @endforeach
                     </select>
                     @error('county_id')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
                 <div class="mp-field">
-                    <label for="town">Town or locality</label>
+                    <label for="constituency_id">Constituency</label>
+                    <select id="constituency_id" name="constituency_id" class="mp-input" required disabled>
+                        <option value="">Select constituency</option>
+                    </select>
+                    <p class="mp-field-hint">Choose your county first, then your IEBC constituency.</p>
+                    @error('constituency_id')<p class="mp-field-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="mp-field">
+                    <label for="town">Town, ward, or locality</label>
                     <input id="town" name="town" type="text" class="mp-input" value="{{ old('town') }}" required>
                     @error('town')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
+
+                @include('marketplace.partials.physical-premises-fields')
+
                 <div class="mp-field">
                     <label for="description">Business description (optional)</label>
                     <textarea id="description" name="description" class="mp-input" rows="4">{{ old('description') }}</textarea>
@@ -76,3 +89,12 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    @include('marketplace.partials.county-constituency-script', [
+        'constituenciesByCountyId' => $constituenciesByCountyId,
+    ])
+@endpush
+@include('marketplace.partials.physical-premises-script', [
+    'physicalPremisesTypes' => $physicalPremisesTypes,
+])

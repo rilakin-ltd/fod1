@@ -22,7 +22,14 @@ class SellerProfile extends Model
         'cover_path',
         'cover_aspect',
         'county_id',
+        'constituency_id',
         'town',
+        'building_name',
+        'building_address',
+        'latitude',
+        'longitude',
+        'floor',
+        'shop_number',
         'description',
         'whatsapp',
         'website',
@@ -40,6 +47,8 @@ class SellerProfile extends Model
             'show_public_email' => 'boolean',
             'show_public_phone' => 'boolean',
             'verified_at' => 'datetime',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 
@@ -85,6 +94,11 @@ class SellerProfile extends Model
     public function county(): BelongsTo
     {
         return $this->belongsTo(County::class);
+    }
+
+    public function constituency(): BelongsTo
+    {
+        return $this->belongsTo(Constituency::class);
     }
 
     public function listings(): HasMany
@@ -143,6 +157,39 @@ class SellerProfile extends Model
     public function isServiceOriented(): bool
     {
         return $this->seller_type?->isServiceOriented() ?? false;
+    }
+
+    public function usesPhysicalPremises(): bool
+    {
+        return $this->seller_type?->usesPhysicalPremises() ?? false;
+    }
+
+    public function formattedPhysicalPremises(): ?string
+    {
+        if ($this->latitude === null || $this->longitude === null) {
+            return null;
+        }
+
+        $parts = array_filter([
+            $this->building_name,
+            $this->shop_number ? 'Shop '.$this->shop_number : null,
+            $this->floor ? 'Floor '.$this->floor : null,
+        ]);
+
+        if ($parts !== []) {
+            return implode(' · ', $parts);
+        }
+
+        return $this->building_address ?: null;
+    }
+
+    public function mapUrl(): ?string
+    {
+        if ($this->latitude === null || $this->longitude === null) {
+            return null;
+        }
+
+        return 'https://www.openstreetmap.org/?mlat='.$this->latitude.'&mlon='.$this->longitude.'#map=18/'.$this->latitude.'/'.$this->longitude;
     }
 
     public function avatarUrl(): ?string

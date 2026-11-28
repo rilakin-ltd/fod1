@@ -53,6 +53,22 @@ return [
 
     'category_catalogue_path' => resource_path('data/fodm-marketplace-categories.json'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Kenya counties & constituencies (JSON)
+    |--------------------------------------------------------------------------
+    | Source: VotePulse IEBC tables — https://votepulse.co.ke/kenya-elections/counties
+    | Regenerate: python scripts/scrape_kenya_locations.py
+    | Validate: php artisan marketplace:validate-kenya-locations
+    */
+
+    'kenya_locations_path' => resource_path('data/kenya-counties-constituencies.json'),
+
+    'geocoding_user_agent' => env(
+        'MARKETPLACE_GEOCODING_USER_AGENT',
+        'FODM Marketplace (Kenya; contact=admin@onagidev.net)'
+    ),
+
     'seo' => [
         'default_title' => 'FODM Marketplace | Discover. Connect. Trade.',
         'default_description' => 'Find products, equipment and businesses across Kenya. List for free during our launch phase. Forum of Onagi Development Marketplace.',

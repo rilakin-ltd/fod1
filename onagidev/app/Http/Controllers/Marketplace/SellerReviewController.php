@@ -29,6 +29,6 @@ class SellerReviewController extends Controller
             ]
         );
 
-        return back()->with('status', 'Thank you — your review was saved.');
+        return back()->with('status', 'Thank you - your review was saved.');
     }
 }

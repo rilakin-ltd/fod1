@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class County extends Model
 {
     protected $fillable = [
+        'iebc_code',
         'name',
         'slug',
         'sort_order',
@@ -19,6 +20,11 @@ class County extends Model
         return [
             'is_active' => 'boolean',
         ];
+    }
+
+    public function constituencies(): HasMany
+    {
+        return $this->hasMany(Constituency::class);
     }
 
     public function sellerProfiles(): HasMany

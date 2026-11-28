@@ -56,6 +56,21 @@
                 </div>
             </dl>
 
+            @if ($shop->usesPhysicalPremises() && $shop->formattedPhysicalPremises())
+                <div class="mp-shop-premises">
+                    <strong>Location:</strong>
+                    {{ $shop->formattedPhysicalPremises() }}
+                    @if ($shop->building_address && $shop->building_name)
+                        <span style="display:block;color:var(--mp-muted);margin-top:0.25rem;font-size:0.85rem;">{{ $shop->building_address }}</span>
+                    @endif
+                    @if ($shop->mapUrl())
+                        <span style="display:block;margin-top:0.35rem;">
+                            <a href="{{ $shop->mapUrl() }}" target="_blank" rel="noopener noreferrer">View on map</a>
+                        </span>
+                    @endif
+                </div>
+            @endif
+
             @if ($shop->description)
                 <p style="margin-bottom:1.5rem;line-height:1.75;max-width:720px;color:var(--mp-slate);">{{ $shop->description }}</p>
             @endif

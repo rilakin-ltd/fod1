@@ -115,7 +115,7 @@
         <ul class="mp-dashboard-tips-list">
             <li>Add clear photos for products; for services, highlight qualifications and availability.</li>
             <li>Use <strong>Graduate / professional</strong> or <strong>Consultant</strong> seller types if you offer expertise.</li>
-            <li>Respond quickly from your inbox — buyers choose responsive sellers.</li>
+            <li>Respond quickly from your inbox - buyers choose responsive sellers.</li>
         </ul>
     </section>
 @endsection

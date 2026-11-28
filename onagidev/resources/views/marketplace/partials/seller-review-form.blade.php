@@ -6,7 +6,7 @@
 <form method="post" action="{{ route('marketplace.shops.reviews.store', $shop) }}" class="mp-form-card mp-seller-review-form">
     @csrf
     <h2 class="mp-seller-review-form-title">{{ $existing ? 'Update your review' : 'Rate this seller' }}</h2>
-    <p class="mp-field-hint">Share 1–5 stars based on your experience as a customer.</p>
+    <p class="mp-field-hint">Share 1-5 stars based on your experience as a customer.</p>
 
     <fieldset class="mp-star-picker">
         <legend class="mp-sr-only">Your rating</legend>

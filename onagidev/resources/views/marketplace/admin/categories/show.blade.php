@@ -30,18 +30,18 @@
             <h2>Node details</h2>
             <dl class="mp-admin-dl">
                 <dt>Slug</dt>
-                <dd>{{ $node['slug'] ?? '—' }}</dd>
+                <dd>{{ $node['slug'] ?? '-' }}</dd>
                 <dt>Listing type</dt>
-                <dd>{{ $node['listing_type'] ?? '—' }}</dd>
+                <dd>{{ $node['listing_type'] ?? '-' }}</dd>
                 <dt>Active</dt>
                 <dd>{{ ($node['active'] ?? true) ? 'Yes' : 'No' }}</dd>
                 <dt>Selectable</dt>
                 <dd>{{ ($node['selectable'] ?? false) ? 'Yes' : 'No' }}</dd>
                 <dt>Field profile</dt>
-                <dd><code>{{ $node['field_profile_id'] ?? $node['field_profile'] ?? '—' }}</code></dd>
+                <dd><code>{{ $node['field_profile_id'] ?? $node['field_profile'] ?? '-' }}</code></dd>
                 @if (($node['is_other'] ?? false) || str_ends_with($nodeId, '.other'))
                     <dt>Other leaf</dt>
-                    <dd>Yes — requires detail text on listings</dd>
+                    <dd>Yes - requires detail text on listings</dd>
                 @endif
             </dl>
         </section>
@@ -69,7 +69,7 @@
             </p>
             <dl class="mp-admin-dl">
                 <dt>Listing type</dt>
-                <dd><code>{{ $form['listing_type'] ?? '—' }}</code></dd>
+                <dd><code>{{ $form['listing_type'] ?? '-' }}</code></dd>
                 <dt>Category fields</dt>
                 <dd>{{ count($form['category_fields'] ?? []) }} fields</dd>
             </dl>
@@ -129,7 +129,7 @@
                             <tr class="{{ $child['active'] ? '' : 'is-muted' }}">
                                 <td>{{ $child['name'] }}</td>
                                 <td><code>{{ $child['id'] }}</code></td>
-                                <td>{{ $child['listing_type'] ?? '—' }}</td>
+                                <td>{{ $child['listing_type'] ?? '-' }}</td>
                                 <td>
                                     @if (! $child['active'])<span class="mp-admin-pill mp-admin-pill-muted">inactive</span>@endif
                                     @if ($child['selectable'])<span class="mp-admin-pill">selectable</span>@endif

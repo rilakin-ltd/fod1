@@ -4,6 +4,7 @@ use App\Http\Controllers\Marketplace\AccountController;
 use App\Http\Controllers\Marketplace\Api\CategoryCatalogueController;
 use App\Http\Controllers\Marketplace\Api\ListingCatalogueController;
 use App\Http\Controllers\Marketplace\EnquiryController;
+use App\Http\Controllers\Marketplace\GeocodeController;
 use App\Http\Controllers\Marketplace\FavouriteController;
 use App\Http\Controllers\Marketplace\InboxController;
 use App\Http\Controllers\Marketplace\Admin\CategoryCatalogueAdminController;
@@ -69,6 +70,11 @@ Route::name('marketplace.')->group(function () {
         Route::post('/account/phone', [AccountController::class, 'updatePhone'])->name('account.phone.update');
         Route::get('/seller/onboarding', [SellerOnboardingController::class, 'create'])->name('seller.onboarding');
         Route::post('/seller/onboarding', [SellerOnboardingController::class, 'store'])->name('seller.onboarding.store');
+
+        Route::middleware('throttle:40,1')->prefix('geocode')->name('geocode.')->group(function () {
+            Route::get('/search', [GeocodeController::class, 'search'])->name('search');
+            Route::get('/reverse', [GeocodeController::class, 'reverse'])->name('reverse');
+        });
         Route::get('/sell', SellController::class)->name('sell');
 
         Route::get('/saved', [FavouriteController::class, 'index'])->name('saved.index');

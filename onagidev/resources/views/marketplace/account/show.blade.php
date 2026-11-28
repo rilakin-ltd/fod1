@@ -29,7 +29,7 @@
                 <input type="hidden" name="cover_aspect" id="cover_aspect" value="{{ old('cover_aspect', $user->cover_aspect ?? 'banner-standard') }}">
                 <h2 class="mp-account-section-title">Profile photos</h2>
                 <p class="mp-field-hint" style="margin-top:0;">
-                    Your personal picture and cover (for your account). They are <strong>not</strong> the same as your shop logo and cover — sellers manage those under
+                    Your personal picture and cover (for your account). They are <strong>not</strong> the same as your shop logo and cover  - sellers manage those under
                     @if ($user->hasSellerAccess())
                         <a href="{{ route('marketplace.seller.branding.edit') }}">Shop branding</a>.
                     @else
@@ -142,7 +142,7 @@
                     </p>
                     @if ($user->sellerProfile->isServiceOriented())
                         <p style="font-size:0.9rem;color:var(--mp-muted);margin-top:0.5rem;">
-                            Your profile supports service listings — post consulting, graduate talent, and other professional offers from the dashboard.
+                            Your profile supports service listings  - post consulting, graduate talent, and other professional offers from the dashboard.
                         </p>
                     @endif
                 </div>

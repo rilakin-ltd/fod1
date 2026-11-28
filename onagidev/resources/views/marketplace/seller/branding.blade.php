@@ -9,7 +9,7 @@
         <div>
             <h1 class="mp-page-title">Shop branding</h1>
             <p class="mp-breadcrumb">
-                Logo and cover for your public storefront — separate from personal account photos.
+                Logo and cover for your public storefront - separate from personal account photos.
             </p>
         </div>
         <a href="{{ route('marketplace.shops.show', $seller->slug) }}" class="mp-btn mp-btn-outline" target="_blank" rel="noopener">Preview storefront</a>

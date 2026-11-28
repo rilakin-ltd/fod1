@@ -8,7 +8,7 @@
     <header class="mp-seller-header">
         <div>
             <h1 class="mp-page-title">Pending listings</h1>
-            <p class="mp-breadcrumb">Moderation queue — approve or reject with a reason.</p>
+            <p class="mp-breadcrumb">Moderation queue - approve or reject with a reason.</p>
         </div>
     </header>
 

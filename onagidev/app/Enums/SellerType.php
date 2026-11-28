@@ -39,6 +39,19 @@ enum SellerType: string
         };
     }
 
+    public function usesPhysicalPremises(): bool
+    {
+        return match ($this) {
+            self::RetailShop,
+            self::Wholesaler,
+            self::Manufacturer,
+            self::Distributor,
+            self::Farmer,
+            self::Organisation => true,
+            default => false,
+        };
+    }
+
     /**
      * @return list<array{value: string, label: string}>
      */

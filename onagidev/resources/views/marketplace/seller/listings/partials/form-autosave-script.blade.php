@@ -165,7 +165,7 @@
 
             if (restoredBanner) {
                 var when = payload.savedAt ? new Date(payload.savedAt).toLocaleString() : 'earlier';
-                restoredBanner.textContent = 'Restored your unsaved draft from ' + when + '. Photos are not stored offline—re-select files if needed.';
+                restoredBanner.textContent = 'Restored your unsaved draft from ' + when + '. Photos are not stored offline - re-select files if needed.';
                 restoredBanner.hidden = false;
             }
             setStatus('Draft restored from this device.');

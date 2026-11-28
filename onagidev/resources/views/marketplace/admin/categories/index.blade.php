@@ -10,7 +10,7 @@
         <div>
             <h1 class="mp-page-title">Category catalogue</h1>
             <p class="mp-breadcrumb">
-                Live taxonomy from <code>fodm-marketplace-categories.json</code> — read-only overview for admins.
+                Live taxonomy from <code>fodm-marketplace-categories.json</code> - read-only overview for admins.
             </p>
         </div>
     </header>
@@ -89,7 +89,7 @@
                                 <tr>
                                     <td>{{ $row['name'] }}</td>
                                     <td><code>{{ $row['id'] }}</code></td>
-                                    <td>{{ $row['listing_type'] ?? '—' }}</td>
+                                    <td>{{ $row['listing_type'] ?? '-' }}</td>
                                     <td>
                                         @if (! $row['active'])<span class="mp-admin-pill mp-admin-pill-muted">inactive</span>@endif
                                         @if ($row['selectable'])<span class="mp-admin-pill">selectable</span>@endif
@@ -127,7 +127,7 @@
                         <tr class="{{ $root['active'] ? '' : 'is-muted' }}">
                             <td>{{ $root['name'] }}</td>
                             <td><code>{{ $root['id'] }}</code></td>
-                            <td>{{ $root['slug'] ?? '—' }}</td>
+                            <td>{{ $root['slug'] ?? '-' }}</td>
                             <td>{{ $root['child_count'] }}</td>
                             <td>
                                 <a href="{{ route('marketplace.admin.categories.show', $root['id']) }}" class="mp-btn mp-btn-outline mp-btn-sm">Browse</a>

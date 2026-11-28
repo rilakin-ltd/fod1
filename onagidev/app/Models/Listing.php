@@ -258,7 +258,7 @@ class Listing extends Model
                 : 'Negotiable',
             default => $this->price !== null
                 ? $symbol . ' ' . number_format((float) $this->price)
-                : $symbol . ' —',
+                : $symbol . ' -',
         };
     }
 

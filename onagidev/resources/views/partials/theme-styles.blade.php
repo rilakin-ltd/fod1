@@ -531,4 +531,77 @@
     html[data-theme='dark'] .navbar:not(.scrolled) .navbar-links a:hover {
         color: #ffffff;
     }
+
+    /* Seller onboarding: building & map (physical premises) */
+    html[data-theme='dark'] .mp-premises-fields {
+        background: var(--mp-input-bg);
+        border-color: var(--mp-border);
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-premises-title {
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .mp-premises-fields .mp-field-hint,
+    html[data-theme='dark'] .mp-premises-fields #premises_map_hint {
+        color: var(--color-text-muted);
+    }
+    html[data-theme='dark'] .mp-premises-fields .mp-input {
+        background: var(--mp-white);
+        border-color: var(--mp-border);
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-premises-fields .mp-input:focus {
+        background: var(--mp-white);
+        border-color: rgba(143, 212, 168, 0.55);
+        outline-color: rgba(143, 212, 168, 0.35);
+    }
+    html[data-theme='dark'] .mp-premises-search-row .mp-btn {
+        background: var(--mp-white);
+        color: var(--color-heading);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-premises-search-row .mp-btn:hover {
+        background: rgba(143, 212, 168, 0.12);
+        color: var(--color-link);
+        border-color: rgba(143, 212, 168, 0.4);
+    }
+    html[data-theme='dark'] .mp-premises-results {
+        background: var(--mp-white);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-premises-result {
+        color: var(--mp-slate);
+        border-bottom-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-premises-result:hover {
+        background: rgba(143, 212, 168, 0.1);
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .mp-premises-map {
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-premises-map .leaflet-bar a {
+        background: var(--mp-white);
+        color: var(--color-heading);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-premises-map .leaflet-bar a:hover {
+        background: var(--mp-input-bg);
+        color: var(--color-link);
+    }
+    html[data-theme='dark'] .mp-premises-map .leaflet-control-attribution {
+        background: rgba(20, 31, 27, 0.92);
+        color: var(--color-text-muted);
+    }
+    html[data-theme='dark'] .mp-premises-map .leaflet-control-attribution a {
+        color: var(--color-link);
+    }
+    html[data-theme='dark'] .mp-shop-premises {
+        background: var(--mp-input-bg);
+        border-color: var(--mp-border);
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-shop-premises a {
+        color: var(--color-link);
+    }
 </style>
