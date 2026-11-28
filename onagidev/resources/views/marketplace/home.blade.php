@@ -49,11 +49,49 @@
                 <a href="{{ route('marketplace.products.index') }}">View all</a>
             </div>
             @if ($recentListings->isEmpty())
-                <div class="mp-empty">No published listings yet. Be the first seller to post a product.</div>
+                <div class="mp-empty">No listings yet.</div>
             @else
                 <div class="mp-listings">
                     @foreach ($recentListings as $listing)
                         @include('marketplace.partials.listing-card', ['listing' => $listing])
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </section>
+
+    <section class="mp-section">
+        <div class="mp-container">
+            <div class="mp-section-head">
+                <h2>Popular shops, retailers &amp; producers</h2>
+                <a href="{{ route('marketplace.shops.index') }}">View all sellers</a>
+            </div>
+            <p class="mp-section-lead">Ranked by listings, product views, and star reviews.</p>
+            @if ($popularRetailers->isEmpty())
+                <div class="mp-empty">No product sellers to show yet.</div>
+            @else
+                <div class="mp-popular-sellers">
+                    @foreach ($popularRetailers as $seller)
+                        @include('marketplace.partials.popular-seller-card', ['seller' => $seller])
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </section>
+
+    <section class="mp-section mp-section-alt">
+        <div class="mp-container">
+            <div class="mp-section-head">
+                <h2>Popular service providers</h2>
+                <a href="{{ route('marketplace.shops.index') }}">View all sellers</a>
+            </div>
+            <p class="mp-section-lead">Consultants and service listings with the strongest engagement and ratings.</p>
+            @if ($popularServiceProviders->isEmpty())
+                <div class="mp-empty">No service providers to show yet.</div>
+            @else
+                <div class="mp-popular-sellers">
+                    @foreach ($popularServiceProviders as $seller)
+                        @include('marketplace.partials.popular-seller-card', ['seller' => $seller])
                     @endforeach
                 </div>
             @endif

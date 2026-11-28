@@ -16,6 +16,7 @@ use App\Http\Controllers\Marketplace\HomeController;
 use App\Http\Controllers\Marketplace\ListingBrowseController;
 use App\Http\Controllers\Marketplace\PageController;
 use App\Http\Controllers\Marketplace\SellController;
+use App\Http\Controllers\Marketplace\SellerReviewController;
 use App\Http\Controllers\Marketplace\Seller\DashboardController as SellerDashboardController;
 use App\Http\Controllers\Marketplace\Seller\ListingController as SellerListingController;
 use App\Http\Controllers\Marketplace\Seller\ShopBrandingController;
@@ -114,6 +115,10 @@ Route::name('marketplace.')->group(function () {
             Route::post('/listings/{listing}/reject', [ListingModerationController::class, 'reject'])->name('listings.reject');
         });
     });
+
+    Route::middleware('auth')->post('/{sellerProfile}/review', [SellerReviewController::class, 'store'])
+        ->name('shops.reviews.store')
+        ->where('sellerProfile', '[a-z0-9]+(?:-[a-z0-9]+)*');
 
     /*
     | Public storefront — must stay last (single-segment seller slug).

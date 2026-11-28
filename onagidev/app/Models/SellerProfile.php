@@ -67,6 +67,11 @@ class SellerProfile extends Model
         return $slug;
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     public function storefrontUrl(): string
     {
         return route('marketplace.shops.show', $this->slug);
@@ -85,6 +90,26 @@ class SellerProfile extends Model
     public function listings(): HasMany
     {
         return $this->hasMany(Listing::class);
+    }
+
+    public function conversations(): HasMany
+    {
+        return $this->hasMany(Conversation::class);
+    }
+
+    /**
+     * @return HasMany<SellerReview, $this>
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(SellerReview::class);
+    }
+
+    public function averageRating(): ?float
+    {
+        $avg = $this->reviews_avg_rating ?? $this->average_rating ?? null;
+
+        return $avg !== null ? round((float) $avg, 1) : null;
     }
 
     public function owner(): BelongsTo

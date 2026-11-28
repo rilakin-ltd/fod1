@@ -153,9 +153,29 @@ class ListingBrowseController extends Controller
 
         $profile = SellerProfile::query()
             ->with(['county', 'user'])
+            ->withCount([
+                'listings as published_listings_count' => function ($query) {
+                    $query->where('status', ListingStatus::Published)
+                        ->where('moderation_status', ListingModerationStatus::Approved);
+                },
+                'conversations as enquiries_count',
+                'reviews as reviews_count',
+            ])
+            ->withSum('listings as total_views_sum', 'views_count')
+            ->withAvg('reviews as average_rating', 'rating')
             ->where('slug', $slug)
             ->where('status', SellerStatus::Active)
             ->firstOrFail();
+
+        $reviews = $profile->reviews()
+            ->with('reviewer')
+            ->latest()
+            ->limit(20)
+            ->get();
+
+        $viewerReview = auth()->check()
+            ? $profile->reviews()->where('reviewer_id', auth()->id())->first()
+            : null;
 
         $listings = Listing::query()
             ->publicCatalog()
@@ -168,6 +188,8 @@ class ListingBrowseController extends Controller
         return view('marketplace.browse.shop-show', [
             'shop' => $profile,
             'listings' => $listings,
+            'shopReviews' => $reviews,
+            'viewerShopReview' => $viewerReview,
         ]);
     }
 

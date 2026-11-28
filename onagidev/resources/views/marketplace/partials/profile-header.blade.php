@@ -5,6 +5,8 @@
     $profileUser = $profileUser ?? null;
     $displayName = $displayName ?? ($sellerProfile?->display_name ?? $profileUser?->name);
     $subtitle = $subtitle ?? null;
+    $averageRating = $averageRating ?? null;
+    $reviewCount = (int) ($reviewCount ?? 0);
 
     $coverUrl = $sellerProfile?->publicCoverUrl() ?? $profileUser?->coverUrl();
     $avatarUrl = $sellerProfile?->publicAvatarUrl() ?? $profileUser?->avatarUrl();
@@ -41,6 +43,12 @@
             <h1 class="mp-page-title mp-profile-header-name">{{ $displayName }}</h1>
             @if ($subtitle)
                 <p class="mp-profile-header-subtitle">{{ $subtitle }}</p>
+            @endif
+            @if ($averageRating !== null && $reviewCount > 0)
+                <p class="mp-profile-header-rating">
+                    @include('marketplace.partials.star-rating', ['rating' => $averageRating, 'size' => 'md'])
+                    <span>{{ number_format($averageRating, 1) }} · {{ $reviewCount }} {{ $reviewCount === 1 ? 'review' : 'reviews' }}</span>
+                </p>
             @endif
         </div>
     </div>
