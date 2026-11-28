@@ -33,4 +33,11 @@
             <span>Bookmark</span>
         </a>
     @endauth
+    @if (! empty($shareUrl))
+        @include('marketplace.partials.share-trigger', [
+            'url' => $shareUrl,
+            'title' => $shareTitle ?? '',
+            'text' => $shareText ?? ($shareTitle ?? ''),
+        ])
+    @endif
 </div>

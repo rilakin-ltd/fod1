@@ -30,6 +30,14 @@
                 <p style="color:var(--mp-muted);margin-bottom:0.75rem;">{{ $shop->town }}, {{ $shop->county?->name }}, Kenya</p>
             @endif
 
+            <div class="mp-save-actions mp-shop-share-row">
+                @include('marketplace.partials.share-trigger', [
+                    'url' => route('marketplace.shops.show', $shop->slug, absolute: true),
+                    'title' => $shop->display_name,
+                    'text' => $shop->display_name.' on FODM Marketplace',
+                ])
+            </div>
+
             <dl class="mp-shop-stats-bar">
                 <div>
                     <dt>Listings</dt>

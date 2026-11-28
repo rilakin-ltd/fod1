@@ -659,4 +659,16 @@
         background: rgba(143, 212, 168, 0.12);
         color: var(--color-heading);
     }
+    html[data-theme='dark'] .mp-share-sheet-panel {
+        background: var(--mp-bg);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-share-option {
+        background: var(--mp-input-bg);
+        border-color: var(--mp-border);
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-share-option:hover {
+        background: var(--mp-white);
+    }
 </style>

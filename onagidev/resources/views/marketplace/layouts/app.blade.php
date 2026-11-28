@@ -23,6 +23,7 @@
         @include('marketplace.partials.footer')
     @endunless
     @include('marketplace.partials.mobile-nav')
+    @include('marketplace.partials.share-sheet')
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script>

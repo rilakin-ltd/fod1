@@ -53,6 +53,9 @@
                         'isLiked' => $isLiked,
                         'isBookmarked' => $isBookmarked,
                         'isOwner' => $isOwner,
+                        'shareUrl' => route('marketplace.products.show', $listing->slug, absolute: true),
+                        'shareTitle' => $listing->title,
+                        'shareText' => $listing->title.' on FODM',
                     ])
 
                     @php
