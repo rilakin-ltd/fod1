@@ -1,5 +1,5 @@
 <div id="mp-premises-fields" class="mp-premises-fields" hidden>
-    <h2 class="mp-premises-title">Building &amp; shop location</h2>
+    <h2 class="mp-premises-title">Building &amp; shop location @include('marketplace.partials.required-mark')</h2>
     <p class="mp-field-hint">Search for your building or mall, or tap the map to drop a pin. Add floor and shop or stall number if applicable.</p>
 
     <div class="mp-field">
@@ -26,7 +26,7 @@
     @error('longitude')<p class="mp-field-error">{{ $message }}</p>@enderror
 
     <div class="mp-field">
-        <label for="building_name">Building or complex name</label>
+        <label for="building_name">Building or complex name @include('marketplace.partials.required-mark')</label>
         <input id="building_name" name="building_name" type="text" class="mp-input" value="{{ old('building_name') }}" maxlength="200">
         @error('building_name')<p class="mp-field-error">{{ $message }}</p>@enderror
     </div>
@@ -42,7 +42,10 @@
             @error('floor')<p class="mp-field-error">{{ $message }}</p>@enderror
         </div>
         <div class="mp-field" id="mp-shop-number-field">
-            <label for="shop_number">Shop / stall / unit no.</label>
+            <label for="shop_number">
+                Shop / stall / unit no.
+                <span id="mp-shop-number-required-mark" class="mp-required-mark" hidden aria-hidden="true">*</span>
+            </label>
             <input id="shop_number" name="shop_number" type="text" class="mp-input" value="{{ old('shop_number') }}" placeholder="e.g. G12, B-204">
             @error('shop_number')<p class="mp-field-error">{{ $message }}</p>@enderror
         </div>

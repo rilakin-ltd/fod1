@@ -604,4 +604,59 @@
     html[data-theme='dark'] .mp-shop-premises a {
         color: var(--color-link);
     }
+    html[data-theme='dark'] .mp-phone-country-panel {
+        background: var(--mp-white);
+        border-color: var(--mp-border);
+        box-shadow: var(--mp-shadow-md);
+    }
+    html[data-theme='dark'] .mp-phone-country-search {
+        background: var(--mp-input-bg);
+        color: var(--mp-slate);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-phone-country-option {
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-phone-country-option:hover,
+    html[data-theme='dark'] .mp-phone-country-option[aria-selected="true"] {
+        background: rgba(143, 212, 168, 0.12);
+        color: var(--color-heading);
+    }
+    html[data-theme='dark'] .mp-phone-country-trigger {
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-phone-composite {
+        background: var(--mp-input-bg);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-phone-composite:focus-within {
+        background: var(--mp-white);
+        border-color: rgba(143, 212, 168, 0.45);
+    }
+    html[data-theme='dark'] .mp-phone-national-input {
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-searchable-select-trigger {
+        background: var(--mp-input-bg);
+        border-color: var(--mp-border);
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-searchable-select-panel {
+        background: var(--mp-white);
+        border-color: var(--mp-border);
+        box-shadow: var(--mp-shadow-md);
+    }
+    html[data-theme='dark'] .mp-searchable-select-search {
+        background: var(--mp-input-bg);
+        color: var(--mp-slate);
+        border-color: var(--mp-border);
+    }
+    html[data-theme='dark'] .mp-searchable-select-option {
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-searchable-select-option:hover,
+    html[data-theme='dark'] .mp-searchable-select-option[aria-selected="true"] {
+        background: rgba(143, 212, 168, 0.12);
+        color: var(--color-heading);
+    }
 </style>

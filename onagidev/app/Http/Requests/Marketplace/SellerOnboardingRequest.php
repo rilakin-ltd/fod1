@@ -29,18 +29,29 @@ class SellerOnboardingRequest extends FormRequest
             ]);
         }
 
-        $national = trim((string) $this->input('whatsapp_national', ''));
-        if ($national === '') {
-            $this->merge(['whatsapp' => null]);
-
-            return;
-        }
-
         $catalog = app(PhoneCountryCatalog::class);
+
+        $contactNational = PhoneCountryCatalog::normalizeNationalDigits(
+            trim((string) $this->input('phone_national', ''))
+        );
+        $this->merge(['phone_national' => $contactNational]);
+        $this->merge([
+            'phone' => $catalog->compose(
+                $this->string('phone_country')->toString() ?: $catalog->defaultCountryCode(),
+                $contactNational,
+                'phone_country',
+                'phone_national',
+            ),
+        ]);
+
+        $whatsappNational = PhoneCountryCatalog::normalizeNationalDigits(
+            trim((string) $this->input('whatsapp_national', ''))
+        );
+        $this->merge(['whatsapp_national' => $whatsappNational]);
         $this->merge([
             'whatsapp' => $catalog->compose(
                 $this->string('whatsapp_country')->toString() ?: $catalog->defaultCountryCode(),
-                $national,
+                $whatsappNational,
                 'whatsapp_country',
                 'whatsapp_national',
             ),
@@ -90,15 +101,18 @@ class SellerOnboardingRequest extends FormRequest
                 'max:40',
             ],
             'description' => ['nullable', 'string', 'max:2000'],
-            'whatsapp_country' => [
-                'nullable',
-                'required_with:whatsapp_national',
+            'phone_country' => ['required', 'string', 'size:2', Rule::in($catalog->countryCodes())],
+            'phone_national' => ['required', 'string', PhoneCountryCatalog::NATIONAL_VALIDATION_RULE],
+            'phone' => [
+                'required',
                 'string',
-                'size:2',
-                Rule::in($catalog->countryCodes()),
+                'max:20',
+                'regex:/^\+[1-9]\d{6,14}$/',
+                Rule::unique('users', 'phone')->ignore($this->user()?->id),
             ],
-            'whatsapp_national' => ['nullable', 'string', 'regex:/^[0-9]{6,12}$/', 'required_with:whatsapp_country'],
-            'whatsapp' => ['nullable', 'string', 'max:20', 'regex:/^\+[1-9]\d{6,14}$/'],
+            'whatsapp_country' => ['required', 'string', 'size:2', Rule::in($catalog->countryCodes())],
+            'whatsapp_national' => ['required', 'string', PhoneCountryCatalog::NATIONAL_VALIDATION_RULE],
+            'whatsapp' => ['required', 'string', 'max:20', 'regex:/^\+[1-9]\d{6,14}$/'],
             'website' => ['nullable', 'url', 'max:255'],
             'show_public_email' => ['sometimes', 'boolean'],
             'show_public_phone' => ['sometimes', 'boolean'],
@@ -115,6 +129,8 @@ class SellerOnboardingRequest extends FormRequest
         return [
             'accept_terms.accepted' => 'You must agree to the Terms and Conditions to continue.',
             'accept_privacy.accepted' => 'You must agree to the Privacy Policy to continue.',
+            'phone_national.regex' => 'Do not start with 0. Enter the contact number after the country code (e.g. 700000000).',
+            'whatsapp_national.regex' => 'Do not start with 0. Enter the WhatsApp number after the country code (e.g. 700000000).',
         ];
     }
 }

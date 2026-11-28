@@ -51,7 +51,10 @@ class AppServiceProvider extends ServiceProvider
             $view->with('inboxUnreadCount', $user ? InboxStats::unreadCount($user) : 0);
         });
 
-        View::composer(['marketplace.auth.gate', 'marketplace.account.show'], function ($view) {
+        View::composer([
+            'marketplace.partials.phone-field',
+            'marketplace.partials.phone-country-picker-script',
+        ], function ($view) {
             $catalog = app(PhoneCountryCatalog::class);
             $view->with('phoneCountries', $catalog->countries());
             $view->with('phoneDefaultCountry', $catalog->defaultCountryCode());

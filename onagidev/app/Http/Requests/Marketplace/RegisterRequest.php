@@ -28,7 +28,7 @@ class RegisterRequest extends FormRequest
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'phone_country' => ['required', 'string', 'size:2', Rule::in($catalog->countryCodes())],
-            'phone_national' => ['required', 'string', 'regex:/^[0-9]{6,12}$/'],
+            'phone_national' => ['required', 'string', PhoneCountryCatalog::NATIONAL_VALIDATION_RULE],
             'phone' => ['required', 'string', 'max:20', 'unique:users,phone', 'regex:/^\+[1-9]\d{6,14}$/'],
             'password' => ['required', 'confirmed', Password::defaults()],
             'accept_terms' => ['accepted'],
@@ -44,6 +44,7 @@ class RegisterRequest extends FormRequest
         return [
             'accept_terms.accepted' => 'You must agree to the Terms and Conditions to create an account.',
             'accept_privacy.accepted' => 'You must agree to the Privacy Policy to create an account.',
+            'phone_national.regex' => 'Do not start with 0. Enter the number after the country code (e.g. 700000000).',
         ];
     }
 }

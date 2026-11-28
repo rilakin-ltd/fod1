@@ -15,7 +15,7 @@
             <form method="post" action="{{ route('marketplace.seller.onboarding.store') }}" class="mp-form-card">
                 @csrf
                 <div class="mp-field">
-                    <label for="seller_type">Seller type</label>
+                    <label for="seller_type">Seller type @include('marketplace.partials.required-mark')</label>
                     <select id="seller_type" name="seller_type" class="mp-input" required>
                         <option value="">Select type</option>
                         @foreach ($sellerTypes as $type)
@@ -25,24 +25,29 @@
                     @error('seller_type')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
                 <div class="mp-field">
-                    <label for="display_name">Business, brand, or professional name</label>
+                    <label for="display_name">Business, brand, or professional name @include('marketplace.partials.required-mark')</label>
                     <input id="display_name" name="display_name" type="text" class="mp-input" value="{{ old('display_name') }}" required>
                     @error('display_name')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
+                @php
+                    $countyOptions = $counties->map(fn ($county) => [
+                        'value' => (string) $county->id,
+                        'label' => ($county->iebc_code ? $county->iebc_code.' - ' : '').$county->name,
+                    ])->values()->all();
+                @endphp
+                @include('marketplace.partials.searchable-select-field', [
+                    'id' => 'county_id',
+                    'name' => 'county_id',
+                    'label' => 'County',
+                    'placeholder' => 'Select county',
+                    'searchPlaceholder' => 'Search county or code',
+                    'required' => true,
+                    'showRequiredMark' => true,
+                    'options' => $countyOptions,
+                    'selectedValue' => old('county_id'),
+                ])
                 <div class="mp-field">
-                    <label for="county_id">County</label>
-                    <select id="county_id" name="county_id" class="mp-input" required>
-                        <option value="">Select county</option>
-                        @foreach ($counties as $county)
-                            <option value="{{ $county->id }}" @selected(old('county_id') == $county->id)>
-                                @if ($county->iebc_code){{ $county->iebc_code }} - @endif{{ $county->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('county_id')<p class="mp-field-error">{{ $message }}</p>@enderror
-                </div>
-                <div class="mp-field">
-                    <label for="constituency_id">Constituency</label>
+                    <label for="constituency_id">Constituency @include('marketplace.partials.required-mark')</label>
                     <select id="constituency_id" name="constituency_id" class="mp-input" required disabled>
                         <option value="">Select constituency</option>
                     </select>
@@ -50,7 +55,7 @@
                     @error('constituency_id')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
                 <div class="mp-field">
-                    <label for="town">Town, ward, or locality</label>
+                    <label for="town">Town, ward, or locality @include('marketplace.partials.required-mark')</label>
                     <input id="town" name="town" type="text" class="mp-input" value="{{ old('town') }}" required>
                     @error('town')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
@@ -63,12 +68,25 @@
                     @error('description')<p class="mp-field-error">{{ $message }}</p>@enderror
                 </div>
                 @php
-                    $whatsappSplit = app(\App\Support\PhoneCountryCatalog::class)->splitPhone(old('whatsapp'));
+                    $phoneCatalog = app(\App\Support\PhoneCountryCatalog::class);
+                    $contactPhoneSplit = $phoneCatalog->splitPhone(old('phone', auth()->user()?->phone));
+                    $whatsappSplit = $phoneCatalog->splitPhone(old('whatsapp'));
                 @endphp
                 @include('marketplace.partials.phone-field', [
+                    'idPrefix' => 'contact',
+                    'label' => 'Contact / phone number',
+                    'required' => true,
+                    'countryField' => 'phone_country',
+                    'nationalField' => 'phone_national',
+                    'composedField' => 'phone',
+                    'selectedCountry' => $contactPhoneSplit['country_code'],
+                    'nationalValue' => $contactPhoneSplit['national'],
+                ])
+                @include('marketplace.partials.phone-field', [
                     'idPrefix' => 'whatsapp',
-                    'label' => 'WhatsApp (optional)',
-                    'required' => false,
+                    'label' => 'WhatsApp contact',
+                    'required' => true,
+                    'showHint' => false,
                     'countryField' => 'whatsapp_country',
                     'nationalField' => 'whatsapp_national',
                     'composedField' => 'whatsapp',

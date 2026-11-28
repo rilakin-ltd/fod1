@@ -1310,25 +1310,29 @@
         margin: -0.35rem 0 0.65rem;
         font-size: 0.78rem;
     }
-    .mp-phone-input-row {
-        display: grid;
-        grid-template-columns: minmax(8.5rem, 44%) 1fr;
-        gap: 0.5rem;
-        align-items: stretch;
-    }
-    .mp-phone-input-row--auth {
+    .mp-phone-composite {
         display: flex;
         align-items: stretch;
+        width: 100%;
         background: var(--mp-input-bg, #eef2f0);
-        border-radius: 10px;
-        margin-bottom: 0.35rem;
-        border: 1px solid transparent;
-        transition: border-color 0.15s, box-shadow 0.15s;
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius);
+        transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+        position: relative;
     }
-    .mp-phone-input-row--auth:focus-within {
-        border-color: rgba(27, 67, 50, 0.25);
+    .mp-phone-composite:focus-within {
+        border-color: rgba(27, 67, 50, 0.35);
         box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.12);
         background: var(--mp-white);
+    }
+    .mp-phone-composite--auth {
+        border-radius: 10px;
+        margin-bottom: 0.35rem;
+        border-color: transparent;
+        background: var(--mp-input-bg, #eef2f0);
+    }
+    .mp-phone-composite--auth:focus-within {
+        border-color: rgba(27, 67, 50, 0.25);
     }
     .mp-phone-input-icon {
         display: flex;
@@ -1338,26 +1342,134 @@
         color: var(--mp-muted);
         flex-shrink: 0;
     }
-    .mp-phone-country-select {
+    .mp-phone-country-picker {
+        position: relative;
+        flex: 0 0 auto;
         min-width: 0;
-        max-width: 11.5rem;
-        font-size: 0.82rem;
-        padding-left: 0.25rem;
-        padding-right: 1.5rem;
-        text-overflow: ellipsis;
     }
-    .mp-phone-input-row--auth .mp-phone-country-select {
-        flex: 0 1 9.5rem;
+    .mp-phone-country-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem;
+        height: 100%;
+        min-width: 6.5rem;
+        max-width: 9.5rem;
+        font: inherit;
+        font-size: 0.82rem;
+        padding: 0.55rem 0.5rem 0.55rem 0.65rem;
+        cursor: pointer;
+        text-align: left;
         border: none;
         border-right: 1px solid var(--mp-border);
-        border-radius: 0;
+        border-radius: var(--mp-radius) 0 0 var(--mp-radius);
         background: transparent;
+        color: var(--mp-slate);
     }
-    .mp-phone-national-input {
+    .mp-phone-composite--auth .mp-phone-country-trigger {
+        border-radius: 0;
+        min-width: 6.25rem;
+    }
+    .mp-phone-country-trigger-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        overflow: hidden;
         min-width: 0;
     }
-    .mp-phone-input-row--auth .mp-phone-national-input {
+    .mp-country-flag-img {
+        width: 20px;
+        height: 15px;
+        object-fit: cover;
+        border-radius: 2px;
+        flex-shrink: 0;
+        display: block;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+        background: var(--mp-input-bg, #eef2f0);
+    }
+    .mp-phone-country-dial {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .mp-phone-country-option-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-align: left;
+        width: 100%;
+    }
+    .mp-phone-country-option-text {
         flex: 1;
+        min-width: 0;
+    }
+    .mp-phone-country-trigger-caret {
+        font-size: 0.65rem;
+        color: var(--mp-muted);
+        flex-shrink: 0;
+    }
+    .mp-phone-national-input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        font: inherit;
+        font-size: 0.9rem;
+        padding: 0.55rem 0.85rem;
+        color: var(--mp-slate);
+    }
+    .mp-phone-national-input:focus {
+        outline: none;
+    }
+    .mp-phone-national-input::placeholder {
+        color: var(--mp-muted);
+        opacity: 0.85;
+    }
+    .mp-phone-country-panel {
+        position: absolute;
+        z-index: 120;
+        top: calc(100% + 4px);
+        left: 0;
+        min-width: min(20rem, 92vw);
+        background: var(--mp-white);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius);
+        box-shadow: var(--mp-shadow-md);
+        padding: 0.35rem;
+    }
+    .mp-phone-country-search {
+        width: 100%;
+        margin-bottom: 0.35rem;
+        font-size: 0.82rem;
+        padding: 0.45rem 0.55rem;
+    }
+    .mp-phone-country-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 220px;
+        overflow: auto;
+    }
+    .mp-phone-country-option {
+        display: block;
+        width: 100%;
+        border: none;
+        background: transparent;
+        text-align: left;
+        padding: 0.45rem 0.5rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+        border-radius: 4px;
+        color: var(--mp-slate);
+    }
+    .mp-phone-country-option:hover,
+    .mp-phone-country-option[aria-selected="true"] {
+        background: rgba(27, 67, 50, 0.08);
+        color: var(--mp-text-strong, var(--mp-midnight));
+    }
+    .mp-phone-country-empty {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--mp-muted);
     }
     .mp-phone-field-hint {
         font-size: 0.75rem;
@@ -1368,10 +1480,91 @@
     .mp-field--auth .mp-phone-field-hint {
         margin: 0 0 0.5rem;
     }
-    @media (max-width: 480px) {
-        .mp-phone-input-row:not(.mp-phone-input-row--auth) {
-            grid-template-columns: 1fr;
-        }
+    .mp-searchable-select {
+        position: relative;
+        width: 100%;
+    }
+    .mp-searchable-select-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        width: 100%;
+        font: inherit;
+        font-size: 0.9rem;
+        text-align: left;
+        padding: 0.55rem 0.85rem;
+        cursor: pointer;
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius);
+        background: var(--mp-white);
+        color: var(--mp-slate);
+    }
+    .mp-searchable-select-trigger:focus-visible {
+        outline: 2px solid var(--mp-primary, #1b4332);
+        outline-offset: 1px;
+    }
+    .mp-searchable-select-trigger-label {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .mp-searchable-select-trigger-label.is-placeholder {
+        color: var(--mp-muted);
+    }
+    .mp-searchable-select-trigger-caret {
+        font-size: 0.65rem;
+        color: var(--mp-muted);
+        flex-shrink: 0;
+    }
+    .mp-searchable-select-panel {
+        position: absolute;
+        z-index: 120;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        background: var(--mp-white);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius);
+        box-shadow: var(--mp-shadow-md);
+        padding: 0.35rem;
+    }
+    .mp-searchable-select-search {
+        width: 100%;
+        margin-bottom: 0.35rem;
+        font-size: 0.82rem;
+        padding: 0.45rem 0.55rem;
+    }
+    .mp-searchable-select-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 240px;
+        overflow: auto;
+    }
+    .mp-searchable-select-option {
+        display: block;
+        width: 100%;
+        border: none;
+        background: transparent;
+        text-align: left;
+        padding: 0.45rem 0.55rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+        border-radius: 4px;
+        color: var(--mp-slate);
+    }
+    .mp-searchable-select-option:hover,
+    .mp-searchable-select-option[aria-selected="true"] {
+        background: rgba(27, 67, 50, 0.08);
+        color: var(--mp-text-strong, var(--mp-midnight));
+    }
+    .mp-searchable-select-empty {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--mp-muted);
     }
     .mp-password-wrap {
         position: relative;
@@ -1498,6 +1691,15 @@
     .mp-form-card p { margin-bottom: 0.5rem; font-size: 0.95rem; }
     .mp-form-card p:last-child { margin-bottom: 0; }
     .mp-field { margin-bottom: 1rem; }
+    .mp-required-mark {
+        color: #b91c1c;
+        font-weight: 700;
+        margin-left: 0.12em;
+    }
+    .mp-check .mp-required-mark {
+        margin-left: 0;
+        margin-right: 0.2em;
+    }
     .mp-field label {
         display: block;
         font-size: 0.85rem;

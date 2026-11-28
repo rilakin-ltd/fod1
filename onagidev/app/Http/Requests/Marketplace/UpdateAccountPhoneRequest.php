@@ -25,7 +25,7 @@ class UpdateAccountPhoneRequest extends FormRequest
 
         return [
             'phone_country' => ['required', 'string', 'size:2', Rule::in($catalog->countryCodes())],
-            'phone_national' => ['required', 'string', 'regex:/^[0-9]{6,12}$/'],
+            'phone_national' => ['required', 'string', PhoneCountryCatalog::NATIONAL_VALIDATION_RULE],
             'phone' => [
                 'required',
                 'string',
@@ -33,6 +33,16 @@ class UpdateAccountPhoneRequest extends FormRequest
                 'regex:/^\+[1-9]\d{6,14}$/',
                 Rule::unique('users', 'phone')->ignore($this->user()->id),
             ],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'phone_national.regex' => 'Do not start with 0. Enter the number after the country code (e.g. 700000000).',
         ];
     }
 }

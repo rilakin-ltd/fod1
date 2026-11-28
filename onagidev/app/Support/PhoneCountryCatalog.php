@@ -8,8 +8,19 @@ use Illuminate\Validation\ValidationException;
 
 class PhoneCountryCatalog
 {
+    public const NATIONAL_DIGITS_PATTERN = '/^[1-9][0-9]{5,11}$/';
+
+    public const NATIONAL_VALIDATION_RULE = 'regex:/^[1-9][0-9]{5,11}$/';
+
     /** @var array{schema_version?: string, default: string, countries: list<array{code: string, name: string, dial: string, flag: string}>}|null */
     private static ?array $catalog = null;
+
+    public static function normalizeNationalDigits(string $nationalNumber): string
+    {
+        $digits = preg_replace('/\D+/', '', $nationalNumber) ?? '';
+
+        return ltrim($digits, '0');
+    }
 
     /**
      * @return list<array{code: string, name: string, dial: string, flag: string}>
@@ -30,6 +41,14 @@ class PhoneCountryCatalog
     public function countryCodes(): array
     {
         return array_map(fn (array $row) => $row['code'], $this->countries());
+    }
+
+    public function flagImageUrl(string $countryCode): string
+    {
+        $iso = strtolower(trim($countryCode));
+        $base = rtrim((string) config('marketplace.phone_flag_cdn', 'https://flagcdn.com/w40'), '/');
+
+        return $base.'/'.$iso.'.png';
     }
 
     public function dialForCountry(string $countryCode): ?string
@@ -58,7 +77,7 @@ class PhoneCountryCatalog
             ]);
         }
 
-        $national = preg_replace('/\D+/', '', $nationalNumber) ?? '';
+        $national = self::normalizeNationalDigits($nationalNumber);
         if ($national === '') {
             throw ValidationException::withMessages([
                 $nationalField => 'Enter your phone number without the country code.',

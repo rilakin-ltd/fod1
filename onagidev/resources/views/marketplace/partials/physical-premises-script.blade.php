@@ -29,6 +29,7 @@
         const resultsEl = document.getElementById('premises_search_results');
         const shopNumberField = document.getElementById('mp-shop-number-field');
         const shopNumberEl = document.getElementById('shop_number');
+        const shopNumberRequiredMark = document.getElementById('mp-shop-number-required-mark');
 
         const defaultCenter = [-1.286389, 36.817223];
         const oldLat = parseFloat(latEl?.value || '');
@@ -51,14 +52,12 @@
             const show = usesPremises();
             panel.hidden = !show;
             if (shopNumberField) {
-                const label = shopNumberField.querySelector('label');
-                if (label) {
-                    label.textContent = shopNumberRequired()
-                        ? 'Shop / stall / unit no. (required)'
-                        : 'Shop / stall / unit no.';
+                const shopRequired = shopNumberRequired();
+                if (shopNumberRequiredMark) {
+                    shopNumberRequiredMark.hidden = !shopRequired;
                 }
                 if (shopNumberEl) {
-                    shopNumberEl.required = shopNumberRequired();
+                    shopNumberEl.required = shopRequired;
                 }
             }
             if (show && !mapReady) {

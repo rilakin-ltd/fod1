@@ -69,6 +69,8 @@ return [
         'FODM Marketplace (Kenya; contact=admin@onagidev.net)'
     ),
 
+    'phone_flag_cdn' => env('MARKETPLACE_PHONE_FLAG_CDN', 'https://flagcdn.com/w40'),
+
     'seo' => [
         'default_title' => 'FODM Marketplace | Discover. Connect. Trade.',
         'default_description' => 'Find products, equipment and businesses across Kenya. List for free during our launch phase. Forum of Onagi Development Marketplace.',

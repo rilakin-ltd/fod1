@@ -1,0 +1,1 @@
+<span class="mp-required-mark" aria-hidden="true">*</span>

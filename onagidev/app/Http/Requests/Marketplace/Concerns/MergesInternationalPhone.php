@@ -14,6 +14,11 @@ trait MergesInternationalPhone
 
         $catalog = app(PhoneCountryCatalog::class);
         $this->merge([
+            'phone_national' => PhoneCountryCatalog::normalizeNationalDigits(
+                (string) $this->input('phone_national', '')
+            ),
+        ]);
+        $this->merge([
             'phone' => $catalog->compose(
                 $this->string('phone_country')->toString(),
                 $this->string('phone_national')->toString()
