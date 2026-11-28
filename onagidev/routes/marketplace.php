@@ -65,6 +65,7 @@ Route::name('marketplace.')->group(function () {
         Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
         Route::get('/account', [AccountController::class, 'show'])->name('account');
         Route::post('/account/profile-photos', [AccountController::class, 'updateProfilePhotos'])->name('account.profile-photos.update');
+        Route::post('/account/phone', [AccountController::class, 'updatePhone'])->name('account.phone.update');
         Route::get('/seller/onboarding', [SellerOnboardingController::class, 'create'])->name('seller.onboarding');
         Route::post('/seller/onboarding', [SellerOnboardingController::class, 'store'])->name('seller.onboarding.store');
         Route::get('/sell', SellController::class)->name('sell');

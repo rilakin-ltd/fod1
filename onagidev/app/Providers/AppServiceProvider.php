@@ -9,6 +9,7 @@ use App\Services\Marketplace\CategoryCatalogueValidator;
 use App\Services\Marketplace\CategoryFormResolver;
 use App\Services\Marketplace\ListingCatalogueAttributesValidator;
 use App\Support\Marketplace\InboxStats;
+use App\Support\PhoneCountryCatalog;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
@@ -45,6 +46,12 @@ class AppServiceProvider extends ServiceProvider
         View::composer(['marketplace.partials.header', 'marketplace.partials.mobile-nav'], function ($view) {
             $user = auth()->user();
             $view->with('inboxUnreadCount', $user ? InboxStats::unreadCount($user) : 0);
+        });
+
+        View::composer(['marketplace.auth.gate', 'marketplace.account.show'], function ($view) {
+            $catalog = app(PhoneCountryCatalog::class);
+            $view->with('phoneCountries', $catalog->countries());
+            $view->with('phoneDefaultCountry', $catalog->defaultCountryCode());
         });
     }
 }

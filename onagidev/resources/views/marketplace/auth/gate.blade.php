@@ -112,15 +112,12 @@
                             'autocomplete' => 'email',
                         ])
 
-                        @include('marketplace.partials.auth-input', [
-                            'id' => 'register-phone',
-                            'name' => 'phone',
-                            'type' => 'tel',
-                            'icon' => 'phone',
-                            'label' => 'Phone number',
-                            'placeholder' => 'Phone',
-                            'value' => old('phone'),
-                            'autocomplete' => 'tel',
+                        @include('marketplace.partials.phone-field', [
+                            'idPrefix' => 'register-phone',
+                            'variant' => 'auth',
+                            'showHint' => false,
+                            'selectedCountry' => old('phone_country'),
+                            'nationalValue' => old('phone_national'),
                         ])
 
                         @include('marketplace.partials.password-field', [

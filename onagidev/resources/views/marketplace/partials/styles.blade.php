@@ -1015,6 +1015,69 @@
         margin: -0.35rem 0 0.65rem;
         font-size: 0.78rem;
     }
+    .mp-phone-input-row {
+        display: grid;
+        grid-template-columns: minmax(8.5rem, 44%) 1fr;
+        gap: 0.5rem;
+        align-items: stretch;
+    }
+    .mp-phone-input-row--auth {
+        display: flex;
+        align-items: stretch;
+        background: var(--mp-input-bg, #eef2f0);
+        border-radius: 10px;
+        margin-bottom: 0.35rem;
+        border: 1px solid transparent;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .mp-phone-input-row--auth:focus-within {
+        border-color: rgba(27, 67, 50, 0.25);
+        box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.12);
+        background: var(--mp-white);
+    }
+    .mp-phone-input-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 0.85rem;
+        color: var(--mp-muted);
+        flex-shrink: 0;
+    }
+    .mp-phone-country-select {
+        min-width: 0;
+        max-width: 11.5rem;
+        font-size: 0.82rem;
+        padding-left: 0.25rem;
+        padding-right: 1.5rem;
+        text-overflow: ellipsis;
+    }
+    .mp-phone-input-row--auth .mp-phone-country-select {
+        flex: 0 1 9.5rem;
+        border: none;
+        border-right: 1px solid var(--mp-border);
+        border-radius: 0;
+        background: transparent;
+    }
+    .mp-phone-national-input {
+        min-width: 0;
+    }
+    .mp-phone-input-row--auth .mp-phone-national-input {
+        flex: 1;
+    }
+    .mp-phone-field-hint {
+        font-size: 0.75rem;
+        color: var(--mp-muted);
+        margin: 0.25rem 0 0.65rem;
+        line-height: 1.4;
+    }
+    .mp-field--auth .mp-phone-field-hint {
+        margin: 0 0 0.5rem;
+    }
+    @media (max-width: 480px) {
+        .mp-phone-input-row:not(.mp-phone-input-row--auth) {
+            grid-template-columns: 1fr;
+        }
+    }
     .mp-password-wrap {
         position: relative;
         display: flex;

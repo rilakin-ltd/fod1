@@ -109,9 +109,22 @@
                 <h2 class="mp-account-section-title">Account details</h2>
                 <p><strong>Name:</strong> {{ $user->name }}</p>
                 <p><strong>Email:</strong> {{ $user->email }}</p>
-                <p><strong>Phone:</strong> {{ $user->phone }}</p>
                 <p><strong>Role:</strong> {{ ucfirst($user->role->value) }}</p>
             </div>
+
+            <form method="post" action="{{ route('marketplace.account.phone.update') }}" class="mp-form-card" style="margin-top:1rem;">
+                @csrf
+                <h2 class="mp-account-section-title">Phone number</h2>
+                <p class="mp-field-hint" style="margin-top:0;margin-bottom:0.85rem;">
+                    Saved as {{ $user->phone ?: 'not set yet' }}. Used for sign-in recovery and optional seller contact on listings.
+                </p>
+                @include('marketplace.partials.phone-field', [
+                    'idPrefix' => 'account-phone',
+                    'selectedCountry' => old('phone_country', $phoneSplit['country_code'] ?? null),
+                    'nationalValue' => old('phone_national', $phoneSplit['national'] ?? ''),
+                ])
+                <button type="submit" class="mp-btn mp-btn-primary">Save phone number</button>
+            </form>
 
             @if ($user->sellerProfile)
                 @php $ownedShop = $user->sellerProfile; @endphp

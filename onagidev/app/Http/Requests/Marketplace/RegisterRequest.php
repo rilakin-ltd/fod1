@@ -2,11 +2,16 @@
 
 namespace App\Http\Requests\Marketplace;
 
+use App\Http\Requests\Marketplace\Concerns\MergesInternationalPhone;
+use App\Support\PhoneCountryCatalog;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
 {
+    use MergesInternationalPhone;
+
     public function authorize(): bool
     {
         return true;
@@ -17,10 +22,14 @@ class RegisterRequest extends FormRequest
      */
     public function rules(): array
     {
+        $catalog = app(PhoneCountryCatalog::class);
+
         return [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'phone' => ['required', 'string', 'max:20', 'unique:users,phone'],
+            'phone_country' => ['required', 'string', 'size:2', Rule::in($catalog->countryCodes())],
+            'phone_national' => ['required', 'string', 'regex:/^[0-9]{6,12}$/'],
+            'phone' => ['required', 'string', 'max:20', 'unique:users,phone', 'regex:/^\+[1-9]\d{6,14}$/'],
             'password' => ['required', 'confirmed', Password::defaults()],
         ];
     }

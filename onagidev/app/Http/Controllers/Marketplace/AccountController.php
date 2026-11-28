@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Marketplace;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Marketplace\UpdateAccountPhoneRequest;
 use App\Http\Requests\Marketplace\UpdateAccountProfilePhotosRequest;
 use App\Services\Marketplace\UserProfileMediaUploader;
 use App\Support\Marketplace\CoverAspect;
+use App\Support\PhoneCountryCatalog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -25,7 +27,19 @@ class AccountController extends Controller
             'user' => $user,
             'likesCount' => $user->likedListingsCount(),
             'bookmarksCount' => $user->bookmarkedListingsCount(),
+            'phoneSplit' => app(PhoneCountryCatalog::class)->splitPhone($user->phone),
         ]);
+    }
+
+    public function updatePhone(UpdateAccountPhoneRequest $request): RedirectResponse
+    {
+        $request->user()->update([
+            'phone' => $request->string('phone')->toString(),
+        ]);
+
+        return redirect()
+            ->route('marketplace.account')
+            ->with('status', 'Phone number updated.');
     }
 
     public function updateProfilePhotos(UpdateAccountProfilePhotosRequest $request): RedirectResponse
