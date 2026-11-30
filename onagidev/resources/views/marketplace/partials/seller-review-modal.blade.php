@@ -3,15 +3,15 @@
     $canReview = auth()->check() && auth()->id() !== $shop->user_id;
 @endphp
 <div
-    class="mp-review-modal"
+    class="mp-review-modal mp-overlay-root"
     id="mp-seller-review-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="mp-seller-review-modal-title"
     hidden
 >
-    <div class="mp-review-modal-backdrop" data-review-modal-close></div>
-    <div class="mp-review-modal-panel">
+    <div class="mp-review-modal-backdrop mp-overlay-backdrop" data-review-modal-close></div>
+    <div class="mp-review-modal-panel mp-overlay-panel">
         <header class="mp-review-modal-header">
             <h2 id="mp-seller-review-modal-title" class="mp-review-modal-title">
                 @if ($canReview && ($viewerShopReview ?? null))

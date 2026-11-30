@@ -6,20 +6,22 @@
     }
 
     function openModal() {
-        modal.hidden = false;
-        document.body.classList.add('mp-contact-modal-open');
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-        var closeBtn = modal.querySelector('.mp-contact-modal-close');
-        if (closeBtn) {
-            closeBtn.focus();
-        }
+        window.MpOverlay.open(modal, {
+            bodyClass: 'mp-contact-modal-open',
+            onOpen: function () {
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+                var closeBtn = modal.querySelector('.mp-contact-modal-close');
+                if (closeBtn) {
+                    closeBtn.focus();
+                }
+            },
+        });
     }
 
     function closeModal() {
-        modal.hidden = true;
-        document.body.classList.remove('mp-contact-modal-open');
+        window.MpOverlay.close(modal, { bodyClass: 'mp-contact-modal-open' });
     }
 
     document.querySelectorAll('[data-mp-contact-open]').forEach(function (btn) {
@@ -33,7 +35,7 @@
     });
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !modal.hidden) {
+        if (e.key === 'Escape' && window.MpOverlay.isOpen(modal)) {
             closeModal();
         }
     });

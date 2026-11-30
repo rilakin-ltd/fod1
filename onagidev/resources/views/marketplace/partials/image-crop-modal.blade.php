@@ -1,6 +1,6 @@
-<div class="mp-crop-modal" id="mp-image-crop-modal" role="dialog" aria-modal="true" aria-labelledby="mp-crop-modal-title" hidden>
-    <div class="mp-crop-modal-backdrop" data-crop-close></div>
-    <div class="mp-crop-modal-panel">
+<div class="mp-crop-modal mp-overlay-root" id="mp-image-crop-modal" role="dialog" aria-modal="true" aria-labelledby="mp-crop-modal-title" hidden>
+    <div class="mp-crop-modal-backdrop mp-overlay-backdrop" data-crop-close></div>
+    <div class="mp-crop-modal-panel mp-overlay-panel">
         <header class="mp-crop-modal-header">
             <h2 id="mp-crop-modal-title" class="mp-crop-modal-title">Crop image</h2>
             <button type="button" class="mp-crop-modal-close" data-crop-close aria-label="Close">&times;</button>

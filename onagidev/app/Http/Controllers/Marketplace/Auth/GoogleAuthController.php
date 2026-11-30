@@ -14,7 +14,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Contracts\User as GoogleUserContract;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\InvalidStateException;
 use Symfony\Component\HttpFoundation\RedirectResponse as SymfonyRedirectResponse;
+use Throwable;
 
 class GoogleAuthController extends Controller
 {
@@ -32,7 +34,7 @@ class GoogleAuthController extends Controller
         }
 
         return Socialite::driver('google')
-            ->scopes(['openid', 'profile', 'email'])
+            ->redirectUrl($this->googleRedirectUri())
             ->redirect();
     }
 
@@ -43,7 +45,19 @@ class GoogleAuthController extends Controller
                 ->withErrors(['email' => 'Google sign-in is not configured yet.']);
         }
 
-        $googleUser = Socialite::driver('google')->user();
+        try {
+            $googleUser = Socialite::driver('google')
+                ->redirectUrl($this->googleRedirectUri())
+                ->user();
+        } catch (InvalidStateException) {
+            return redirect()->route('marketplace.login')
+                ->withErrors(['email' => 'Google sign-in expired. Open sign-in again and complete it in the same browser tab.']);
+        } catch (Throwable $e) {
+            report($e);
+
+            return redirect()->route('marketplace.login')
+                ->withErrors(['email' => 'Google sign-in could not be completed. Check GOOGLE_REDIRECT_URI matches this site URL in Google Cloud Console.']);
+        }
 
         $email = $googleUser->getEmail();
         if (! $email) {
@@ -102,6 +116,29 @@ class GoogleAuthController extends Controller
         $user->save();
 
         $this->importGoogleAvatar($user, $googleUser);
+    }
+
+    private function googleRedirectUri(): string
+    {
+        $fromRequest = route('marketplace.auth.google.callback', [], true);
+        $configured = trim((string) config('services.google.redirect', ''));
+
+        if ($configured === '') {
+            return $fromRequest;
+        }
+
+        $requestHost = parse_url($fromRequest, PHP_URL_HOST);
+        $configuredHost = parse_url($configured, PHP_URL_HOST);
+
+        if (
+            $requestHost
+            && $configuredHost
+            && strcasecmp((string) $requestHost, (string) $configuredHost) === 0
+        ) {
+            return $configured;
+        }
+
+        return $fromRequest;
     }
 
     private function importGoogleAvatar(User $user, GoogleUserContract $googleUser): void

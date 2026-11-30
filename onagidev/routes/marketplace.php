@@ -61,8 +61,9 @@ Route::name('marketplace.')->group(function () {
         Route::get('/login', [LoginController::class, 'create'])->name('login');
         Route::post('/login', [LoginController::class, 'store'])->name('login.store');
         Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
-        Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
     });
+
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
     Route::get('/verify-email', [EmailOtpVerificationController::class, 'show'])->name('verify-email');
     Route::post('/verify-email', [EmailOtpVerificationController::class, 'store'])->name('verify-email.store');

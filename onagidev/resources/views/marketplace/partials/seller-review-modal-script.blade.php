@@ -6,20 +6,22 @@
     }
 
     function openModal() {
-        modal.hidden = false;
-        document.body.classList.add('mp-review-modal-open');
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-        var closeBtn = modal.querySelector('.mp-review-modal-close');
-        if (closeBtn) {
-            closeBtn.focus();
-        }
+        window.MpOverlay.open(modal, {
+            bodyClass: 'mp-review-modal-open',
+            onOpen: function () {
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+                var closeBtn = modal.querySelector('.mp-review-modal-close');
+                if (closeBtn) {
+                    closeBtn.focus();
+                }
+            },
+        });
     }
 
     function closeModal() {
-        modal.hidden = true;
-        document.body.classList.remove('mp-review-modal-open');
+        window.MpOverlay.close(modal, { bodyClass: 'mp-review-modal-open' });
     }
 
     document.querySelectorAll('[data-mp-review-open]').forEach(function (btn) {
@@ -31,7 +33,7 @@
     });
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !modal.hidden) {
+        if (e.key === 'Escape' && window.MpOverlay.isOpen(modal)) {
             closeModal();
         }
     });

@@ -1,13 +1,13 @@
 <div
-    class="mp-share-sheet"
+    class="mp-share-sheet mp-overlay-root mp-overlay-root--sheet"
     id="mp-share-sheet"
     role="dialog"
     aria-modal="true"
     aria-labelledby="mp-share-sheet-title"
     hidden
 >
-    <div class="mp-share-sheet-backdrop" data-share-sheet-close></div>
-    <div class="mp-share-sheet-panel">
+    <div class="mp-share-sheet-backdrop mp-overlay-backdrop" data-share-sheet-close></div>
+    <div class="mp-share-sheet-panel mp-overlay-panel">
         <header class="mp-share-sheet-header">
             <h2 id="mp-share-sheet-title" class="mp-share-sheet-title">Share</h2>
             <button type="button" class="mp-share-sheet-close" data-share-sheet-close aria-label="Close">&times;</button>

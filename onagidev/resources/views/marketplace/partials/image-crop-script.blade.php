@@ -32,14 +32,17 @@ window.MpImageCropConfig = {
     }
 
     function closeModal() {
-        modal.hidden = true;
-        document.body.classList.remove('mp-crop-modal-open');
-        destroyCropper();
-        if (img.src && img.src.indexOf('blob:') === 0) {
-            URL.revokeObjectURL(img.src);
-        }
-        img.removeAttribute('src');
-        pending = null;
+        window.MpOverlay.close(modal, {
+            bodyClass: 'mp-crop-modal-open',
+            onClose: function () {
+                destroyCropper();
+                if (img.src && img.src.indexOf('blob:') === 0) {
+                    URL.revokeObjectURL(img.src);
+                }
+                img.removeAttribute('src');
+                pending = null;
+            },
+        });
     }
 
     function buildAspectButtons() {
@@ -81,8 +84,7 @@ window.MpImageCropConfig = {
             buildAspectButtons();
         }
 
-        modal.hidden = false;
-        document.body.classList.add('mp-crop-modal-open');
+        window.MpOverlay.open(modal, { bodyClass: 'mp-crop-modal-open' });
 
         img.onload = function () {
             var ratio = 1;

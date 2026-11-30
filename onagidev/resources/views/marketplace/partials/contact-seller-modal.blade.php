@@ -7,15 +7,15 @@
 ])
 
 <div
-    class="mp-contact-modal"
+    class="mp-contact-modal mp-overlay-root"
     id="mp-contact-seller-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="mp-contact-seller-title"
     hidden
 >
-    <div class="mp-contact-modal-backdrop" data-contact-close></div>
-    <div class="mp-contact-modal-panel">
+    <div class="mp-contact-modal-backdrop mp-overlay-backdrop" data-contact-close></div>
+    <div class="mp-contact-modal-panel mp-overlay-panel">
         <header class="mp-contact-modal-header">
             <h2 id="mp-contact-seller-title" class="mp-contact-modal-title">Contact {{ $sellerName }}</h2>
             <button type="button" class="mp-contact-modal-close" data-contact-close aria-label="Close">&times;</button>

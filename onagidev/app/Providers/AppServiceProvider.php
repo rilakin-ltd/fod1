@@ -47,7 +47,9 @@ class AppServiceProvider extends ServiceProvider
 
         Event::listen(ConversationMessageSent::class, NotifySellerOfInboxMessage::class);
 
-        if (config('app.url')) {
+        // Only pin APP_URL when generating URLs from Artisan (emails, queue). Web requests
+        // should use the current host so OAuth and links work on onagidev.net vs localhost.
+        if (app()->runningInConsole() && config('app.url')) {
             URL::forceRootUrl(config('app.url'));
         }
 

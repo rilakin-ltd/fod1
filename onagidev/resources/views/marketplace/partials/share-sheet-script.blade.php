@@ -96,11 +96,6 @@
         state.title = trigger.getAttribute('data-share-title') || document.title;
         state.text = trigger.getAttribute('data-share-text') || state.title;
         updateLinks();
-        sheet.hidden = false;
-        document.body.classList.add('mp-share-sheet-open');
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
         var supportsNative = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
         if (nativeBtn) {
             nativeBtn.hidden = !supportsNative;
@@ -108,16 +103,27 @@
         if (smsBtn) {
             smsBtn.hidden = supportsNative;
         }
-        var closeBtn = sheet.querySelector('.mp-share-sheet-close');
-        if (closeBtn) {
-            closeBtn.focus();
-        }
+        window.MpOverlay.open(sheet, {
+            bodyClass: 'mp-share-sheet-open',
+            onOpen: function () {
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+                var closeBtn = sheet.querySelector('.mp-share-sheet-close');
+                if (closeBtn) {
+                    closeBtn.focus();
+                }
+            },
+        });
     }
 
     function closeSheet() {
-        sheet.hidden = true;
-        document.body.classList.remove('mp-share-sheet-open');
-        setStatus('', false);
+        window.MpOverlay.close(sheet, {
+            bodyClass: 'mp-share-sheet-open',
+            onClose: function () {
+                setStatus('', false);
+            },
+        });
     }
 
     document.querySelectorAll('[data-mp-share-open]').forEach(function (btn) {
@@ -176,7 +182,7 @@
     }
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !sheet.hidden) {
+        if (e.key === 'Escape' && window.MpOverlay.isOpen(sheet)) {
             closeSheet();
         }
     });

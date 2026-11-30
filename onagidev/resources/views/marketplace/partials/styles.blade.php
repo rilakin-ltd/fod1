@@ -177,6 +177,48 @@
         gap: 0.45rem;
         font-weight: 700;
     }
+    /* Overlay / modal motion (share, contact, review, crop, etc.) */
+    .mp-overlay-root .mp-overlay-backdrop {
+        opacity: 0;
+        transition: opacity 0.26s ease;
+    }
+    .mp-overlay-root.is-open .mp-overlay-backdrop {
+        opacity: 1;
+    }
+    .mp-overlay-root .mp-overlay-panel {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+        transition:
+            opacity 0.26s ease,
+            transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform, opacity;
+    }
+    .mp-overlay-root.is-open .mp-overlay-panel {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    .mp-overlay-root--sheet .mp-overlay-panel {
+        transform: translateY(100%);
+    }
+    .mp-overlay-root--sheet.is-open .mp-overlay-panel {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    @media (min-width: 540px) {
+        .mp-overlay-root--sheet .mp-overlay-panel {
+            transform: translateY(12px) scale(0.98);
+        }
+        .mp-overlay-root--sheet.is-open .mp-overlay-panel {
+            transform: translateY(0) scale(1);
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .mp-overlay-root .mp-overlay-backdrop,
+        .mp-overlay-root .mp-overlay-panel {
+            transition: none !important;
+        }
+    }
+
     body.mp-contact-modal-open {
         overflow: hidden;
     }
