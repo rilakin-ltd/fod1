@@ -47,6 +47,11 @@ return [
             'password' => env('MAIL_NOTIFICATION_PASSWORD', env('MAIL_PASSWORD')),
         ]),
 
+        'smtp_inquiry' => array_merge($smtpShared, [
+            'username' => env('MAIL_INQUIRY_ADDRESS'),
+            'password' => env('MAIL_INQUIRY_PASSWORD'),
+        ]),
+
         'ses' => [
             'transport' => 'ses',
         ],
@@ -109,6 +114,11 @@ return [
             'mailer' => 'smtp_notification',
             'address' => env('MAIL_NOTIFICATION_ADDRESS', 'notification@onagidev.net'),
             'name' => env('MAIL_NOTIFICATION_NAME', 'FODM'),
+        ],
+        'inquiry' => [
+            'mailer' => 'smtp_inquiry',
+            'address' => env('MAIL_INQUIRY_ADDRESS', 'inquiry@onagidev.net'),
+            'name' => env('MAIL_INQUIRY_NAME', 'FODM Enquiries'),
         ],
     ],
 

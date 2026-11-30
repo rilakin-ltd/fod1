@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Events\Marketplace\ConversationMessageSent;
+use App\Listeners\Marketplace\NotifySellerOfInboxMessage;
 use App\Models\Listing;
 use App\Policies\ListingPolicy;
 use App\Services\Marketplace\CategoryCatalogue;
@@ -12,6 +14,7 @@ use App\Support\Marketplace\InboxStats;
 use App\Support\PhoneCountryCatalog;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Broadcast;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -41,6 +44,8 @@ class AppServiceProvider extends ServiceProvider
         Broadcast::routes(['middleware' => ['web', 'auth']]);
 
         Gate::policy(Listing::class, ListingPolicy::class);
+
+        Event::listen(ConversationMessageSent::class, NotifySellerOfInboxMessage::class);
 
         if (config('app.url')) {
             URL::forceRootUrl(config('app.url'));
