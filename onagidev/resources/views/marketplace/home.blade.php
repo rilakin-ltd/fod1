@@ -31,7 +31,7 @@
                 <h2>Browse categories</h2>
                 <a href="{{ route('marketplace.categories.index') }}">View all</a>
             </div>
-            <div class="mp-categories">
+            <div class="mp-categories mp-categories--home-featured">
                 @foreach ($categories as $category)
                     <a href="{{ route('marketplace.categories.show', $category['slug']) }}" class="mp-category-card">
                         <i data-lucide="{{ $category['icon'] }}" style="width:22px;height:22px;"></i>

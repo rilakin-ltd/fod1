@@ -820,7 +820,12 @@
     @media (min-width: 640px) {
         .mp-categories { grid-template-columns: repeat(4, 1fr); }
     }
-  .mp-category-card {
+    @media (max-width: 639px) {
+        .mp-categories--home-featured .mp-category-card:nth-child(n + 5) {
+            display: none;
+        }
+    }
+    .mp-category-card {
         display: flex;
         flex-direction: column;
         align-items: center;

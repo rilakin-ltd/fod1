@@ -56,6 +56,16 @@ class CategoryCatalog
     }
 
     /**
+     * Root categories ranked for the marketplace home (listings, views, enquiries).
+     *
+     * @return Collection<int, array{slug: string, name: string, icon: string, id: string, listings_count: int}>
+     */
+    public static function featuredRootsForHome(int $limit = 8): Collection
+    {
+        return FeaturedCategoryRanker::topRoots($limit);
+    }
+
+    /**
      * Direct child categories for products sidebar flyouts.
      *
      * @return list<array{id: string, name: string, has_children: bool}>

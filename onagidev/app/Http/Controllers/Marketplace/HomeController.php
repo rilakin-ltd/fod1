@@ -12,7 +12,7 @@ class HomeController extends Controller
     public function index()
     {
         return view('marketplace.home', [
-            'categories' => CategoryCatalog::rootsForViews(),
+            'categories' => CategoryCatalog::featuredRootsForHome(8),
             'recentListings' => Listing::query()
                 ->recentPublic()
                 ->with(['county', 'sellerProfile', 'images'])
