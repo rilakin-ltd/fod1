@@ -10,6 +10,7 @@ class EmailOtpChallenge extends Model
     protected $fillable = [
         'user_id',
         'code_hash',
+        'failed_attempts',
         'expires_at',
         'used_at',
     ];

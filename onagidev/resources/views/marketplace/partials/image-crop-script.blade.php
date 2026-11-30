@@ -2,14 +2,14 @@
     use App\Support\Marketplace\CoverAspect;
     $coverPresets = CoverAspect::PRESETS;
 @endphp
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 window.MpImageCropConfig = {
     coverPresets: @json($coverPresets),
     avatarSize: 512,
 };
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     if (typeof Cropper === 'undefined') return;
 

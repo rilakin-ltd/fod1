@@ -33,7 +33,6 @@ class User extends Authenticatable
         'cover_path',
         'cover_aspect',
         'password',
-        'role',
     ];
 
     /**

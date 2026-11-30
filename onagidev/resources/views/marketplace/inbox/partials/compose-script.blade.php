@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var form = document.getElementById('mpInboxComposeForm');
     if (!form) {

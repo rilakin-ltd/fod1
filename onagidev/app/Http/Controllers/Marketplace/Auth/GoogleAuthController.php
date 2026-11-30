@@ -80,8 +80,8 @@ class GoogleAuthController extends Controller
                 'google_id' => $googleUser->getId(),
                 'phone' => null,
                 'password' => Hash::make(Str::password(32)),
-                'role' => UserRole::Buyer,
             ]);
+            $user->forceFill(['role' => UserRole::Buyer])->save();
 
             $this->importGoogleAvatar($user, $googleUser);
         }

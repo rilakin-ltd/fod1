@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         function bindPasswordToggles(root) {
             root.querySelectorAll('[data-password-toggle]').forEach(function (btn) {

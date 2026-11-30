@@ -2,7 +2,7 @@
     $picker = $categoryPicker ?? [];
     $categoryApiBase = rtrim(route('marketplace.api.categories.index'), '/');
 @endphp
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var root = document.getElementById('category-cascade');
     if (!root) return;

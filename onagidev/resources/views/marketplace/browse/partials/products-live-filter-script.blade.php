@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var form = document.getElementById('mp-products-filter-form');
     var results = document.getElementById('mp-products-results');

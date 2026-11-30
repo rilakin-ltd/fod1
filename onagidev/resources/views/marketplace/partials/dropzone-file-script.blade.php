@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     function initDropzone(zone) {
         var input = zone.querySelector('.mp-dropzone-input');

@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         var storageKey = 'fod-theme';
 

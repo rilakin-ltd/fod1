@@ -46,7 +46,7 @@
         }
     }
 </style>
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

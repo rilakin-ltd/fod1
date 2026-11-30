@@ -3,7 +3,7 @@
     $oldCountyId = old('county_id');
     $oldConstituencyId = old('constituency_id');
 @endphp
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     const byCounty = @json($constituenciesByCountyId);
     const countyEl = document.getElementById('county_id');

@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -30,9 +31,17 @@ class UserFactory extends Factory
             'phone' => fake()->unique()->numerify('2547########'),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'role' => \App\Enums\UserRole::Buyer,
             'remember_token' => Str::random(10),
         ];
+    }
+
+    public function configure(): static
+    {
+        return $this->afterCreating(function (User $user) {
+            if ($user->role === null) {
+                $user->forceFill(['role' => UserRole::Buyer])->save();
+            }
+        });
     }
 
     /**

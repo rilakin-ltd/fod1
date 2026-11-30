@@ -1,14 +1,14 @@
 @php
     /** @var array<string, mixed> $inboxRealtime */
 @endphp
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 window.mpInboxRealtime = @json($inboxRealtime);
 </script>
 @if (! empty($inboxRealtime['echo']))
     <script src="https://js.pusher.com/8.4.0-rc2/pusher.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1.19.0/dist/echo.iife.min.js" defer></script>
 @endif
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var cfg = window.mpInboxRealtime;
     if (!cfg) {

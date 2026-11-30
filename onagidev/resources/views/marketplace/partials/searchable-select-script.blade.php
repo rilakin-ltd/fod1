@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     function parseOptions(root) {
         try {

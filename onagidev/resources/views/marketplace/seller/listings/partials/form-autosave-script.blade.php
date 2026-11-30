@@ -3,7 +3,7 @@
     $shouldClearDraft = session('listing_form_saved') === true;
     $serverStamp = $isEdit && $listing->updated_at ? $listing->updated_at->toIso8601String() : null;
 @endphp
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         var form = document.getElementById('listing-form');
         if (!form) {

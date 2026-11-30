@@ -227,7 +227,7 @@
     }
 </style>
 <div class="mp-route-progress" id="mp-route-progress" aria-hidden="true"></div>
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

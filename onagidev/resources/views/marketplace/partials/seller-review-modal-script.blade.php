@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var modal = document.getElementById('mp-seller-review-modal');
     if (!modal) {

@@ -140,6 +140,13 @@
 
                         @include('marketplace.partials.legal-consent-fields', ['variant' => 'auth'])
 
+                        @if (($requiresCaptcha ?? false) && config('security.turnstile.site_key'))
+                            @include('marketplace.partials.turnstile-field')
+                        @endif
+                        @error('cf-turnstile-response')
+                            <p class="mp-field-error">{{ $message }}</p>
+                        @enderror
+
                         <button type="submit" class="mp-btn mp-btn-primary mp-btn-block mp-btn-pill">Sign up</button>
                     </form>
 

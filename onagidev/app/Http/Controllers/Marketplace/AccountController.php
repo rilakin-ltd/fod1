@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Marketplace\UpdateAccountDetailsRequest;
 use App\Http\Requests\Marketplace\UpdateAccountPhoneRequest;
 use App\Http\Requests\Marketplace\UpdateAccountProfilePhotosRequest;
+use App\Services\Marketplace\EmailLoginOtpService;
 use App\Services\Marketplace\UserProfileMediaUploader;
+use App\Support\Marketplace\PendingEmailOtp;
+use Illuminate\Support\Facades\Auth;
 use App\Support\Marketplace\CoverAspect;
 use App\Support\PhoneCountryCatalog;
 use Illuminate\Http\RedirectResponse;
@@ -16,6 +19,7 @@ class AccountController extends Controller
 {
     public function __construct(
         private UserProfileMediaUploader $media,
+        private EmailLoginOtpService $otpService,
     ) {
     }
 
@@ -44,10 +48,29 @@ class AccountController extends Controller
     public function updateDetails(UpdateAccountDetailsRequest $request): RedirectResponse
     {
         $user = $request->user();
-        $user->update([
+        $newEmail = strtolower($request->string('email')->toString());
+        $emailChanged = strcasecmp((string) $user->email, $newEmail) !== 0;
+
+        $user->forceFill([
             'name' => $request->string('name')->toString(),
-            'email' => $request->string('email')->toString(),
+            'email' => $newEmail,
         ]);
+
+        if ($emailChanged) {
+            $user->forceFill(['email_verified_at' => null])->save();
+            $fresh = $user->fresh();
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            PendingEmailOtp::start($fresh, false);
+            $this->otpService->issueAndSend($fresh);
+
+            return redirect()
+                ->route('marketplace.verify-email')
+                ->with('status', 'Confirm the code we sent to '.$newEmail.' to finish updating your email.');
+        }
+
+        $user->save();
 
         return redirect()
             ->route('marketplace.account.edit')

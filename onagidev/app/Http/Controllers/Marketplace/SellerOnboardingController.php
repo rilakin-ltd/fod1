@@ -82,10 +82,10 @@ class SellerOnboardingController extends Controller
             'verified_at' => $autoActivate ? now() : null,
         ]);
 
-        $user->update([
+        $user->forceFill([
             'role' => UserRole::Seller,
             'phone' => $request->string('phone')->toString(),
-        ]);
+        ])->save();
 
         return redirect()
             ->route('marketplace.account')

@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         var input = document.getElementById('images');
         var gallery = document.getElementById('listing-image-gallery');

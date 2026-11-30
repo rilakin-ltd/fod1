@@ -10,6 +10,11 @@ use Illuminate\Support\Facades\Hash;
 
 class EmailLoginOtpService
 {
+    public function maxFailedAttempts(): int
+    {
+        return max(3, (int) config('marketplace.otp_max_failed_attempts', 5));
+    }
+
     public function ttlMinutes(): int
     {
         return max(1, (int) config('marketplace.otp_ttl_minutes', 30));
@@ -28,6 +33,7 @@ class EmailLoginOtpService
             'user_id' => $user->id,
             'code_hash' => Hash::make($code),
             'expires_at' => now()->addMinutes($this->ttlMinutes()),
+            'failed_attempts' => 0,
         ]);
 
         SendWithMailbox::send('otp', new MarketplaceLoginOtpMail(
@@ -37,11 +43,14 @@ class EmailLoginOtpService
         ), $user->email);
     }
 
-    public function verify(User $user, string $code): bool
+  /**
+     * @return 'valid'|'invalid'|'locked'|'missing'
+     */
+    public function verify(User $user, string $code): string
     {
         $digits = preg_replace('/\D+/', '', $code) ?? '';
         if (strlen($digits) !== 6) {
-            return false;
+            return 'invalid';
         }
 
         $challenge = EmailOtpChallenge::query()
@@ -51,12 +60,29 @@ class EmailLoginOtpService
             ->latest('id')
             ->first();
 
-        if (! $challenge || ! Hash::check($digits, $challenge->code_hash)) {
-            return false;
+        if (! $challenge) {
+            return 'missing';
+        }
+
+        if ($challenge->failed_attempts >= $this->maxFailedAttempts()) {
+            $challenge->forceFill(['used_at' => now()])->save();
+
+            return 'locked';
+        }
+
+        if (! Hash::check($digits, $challenge->code_hash)) {
+            $challenge->increment('failed_attempts');
+            if ($challenge->fresh()->failed_attempts >= $this->maxFailedAttempts()) {
+                $challenge->forceFill(['used_at' => now()])->save();
+
+                return 'locked';
+            }
+
+            return 'invalid';
         }
 
         $challenge->forceFill(['used_at' => now()])->save();
 
-        return true;
+        return 'valid';
     }
 }

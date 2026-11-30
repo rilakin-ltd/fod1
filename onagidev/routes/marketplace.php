@@ -6,6 +6,7 @@ use App\Http\Controllers\Marketplace\Api\ListingCatalogueController;
 use App\Http\Controllers\Marketplace\EnquiryController;
 use App\Http\Controllers\Marketplace\GeocodeController;
 use App\Http\Controllers\Marketplace\FavouriteController;
+use App\Http\Controllers\Marketplace\InboxAttachmentController;
 use App\Http\Controllers\Marketplace\InboxController;
 use App\Http\Controllers\Marketplace\Admin\CategoryCatalogueAdminController;
 use App\Http\Controllers\Marketplace\Admin\DashboardController as AdminDashboardController;
@@ -31,7 +32,9 @@ Route::name('marketplace.')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
 
     Route::get('/products', [ListingBrowseController::class, 'index'])->name('products.index');
-    Route::get('/products/results', [ListingBrowseController::class, 'results'])->name('products.results');
+    Route::get('/products/results', [ListingBrowseController::class, 'results'])
+        ->middleware('throttle:90,1')
+        ->name('products.results');
     Route::get('/products/filters', [ListingBrowseController::class, 'filters'])->name('products.filters');
     Route::get('/categories', [ListingBrowseController::class, 'categories'])->name('categories.index');
     Route::get('/categories/{slug}', [ListingBrowseController::class, 'category'])->name('categories.show');
@@ -44,7 +47,7 @@ Route::name('marketplace.')->group(function () {
 
     Route::get('/locations', [ListingBrowseController::class, 'locations'])->name('locations.index');
 
-    Route::prefix('api')->name('api.')->group(function () {
+    Route::prefix('api')->name('api.')->middleware('throttle:120,1')->group(function () {
         Route::get('/categories', [CategoryCatalogueController::class, 'index'])->name('categories.index');
         Route::get('/categories/{id}/children', [CategoryCatalogueController::class, 'children'])
             ->where('id', '.*')
@@ -59,16 +62,24 @@ Route::name('marketplace.')->group(function () {
 
     Route::middleware('guest')->group(function () {
         Route::get('/register', [RegisterController::class, 'create'])->name('register');
-        Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+        Route::post('/register', [RegisterController::class, 'store'])
+            ->middleware('throttle:8,1')
+            ->name('register.store');
         Route::get('/login', [LoginController::class, 'create'])->name('login');
         Route::post('/login', [LoginController::class, 'store'])->name('login.store');
-        Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
+        Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])
+            ->middleware('throttle:20,1')
+            ->name('auth.google.redirect');
     });
 
-    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
+        ->middleware('throttle:20,1')
+        ->name('auth.google.callback');
 
     Route::get('/verify-email', [EmailOtpVerificationController::class, 'show'])->name('verify-email');
-    Route::post('/verify-email', [EmailOtpVerificationController::class, 'store'])->name('verify-email.store');
+    Route::post('/verify-email', [EmailOtpVerificationController::class, 'store'])
+        ->middleware('throttle:8,1')
+        ->name('verify-email.store');
     Route::post('/verify-email/resend', [EmailOtpVerificationController::class, 'resend'])
         ->middleware('throttle:6,1')
         ->name('verify-email.resend');
@@ -84,7 +95,7 @@ Route::name('marketplace.')->group(function () {
         Route::get('/seller/onboarding', [SellerOnboardingController::class, 'create'])->name('seller.onboarding');
         Route::post('/seller/onboarding', [SellerOnboardingController::class, 'store'])->name('seller.onboarding.store');
 
-        Route::middleware('throttle:40,1')->prefix('geocode')->name('geocode.')->group(function () {
+        Route::middleware('throttle:20,1')->prefix('geocode')->name('geocode.')->group(function () {
             Route::get('/search', [GeocodeController::class, 'search'])->name('search');
             Route::get('/reverse', [GeocodeController::class, 'reverse'])->name('reverse');
         });
@@ -93,16 +104,29 @@ Route::name('marketplace.')->group(function () {
         Route::get('/saved', [FavouriteController::class, 'index'])->name('saved.index');
         Route::post('/favourites/{listing}', [FavouriteController::class, 'toggle'])->name('favourites.toggle');
 
+        Route::get('/inbox/attachments/{attachment}', [InboxAttachmentController::class, 'show'])
+            ->middleware('throttle:120,1')
+            ->name('inbox.attachments.show');
+
         Route::get('/inbox', [InboxController::class, 'index'])->name('inbox.index');
         Route::get('/inbox/summary/poll', [InboxController::class, 'pollInboxSummary'])->name('inbox.summary.poll');
         Route::get('/inbox/unread/poll', [InboxController::class, 'pollUnreadCount'])->name('inbox.unread.poll');
         Route::get('/inbox/{conversation}', [InboxController::class, 'show'])->name('inbox.show');
         Route::get('/inbox/{conversation}/messages/poll', [InboxController::class, 'pollMessages'])->name('inbox.messages.poll');
         Route::post('/inbox/{conversation}/typing', [InboxController::class, 'pulseTyping'])->name('inbox.typing');
-        Route::post('/inbox/{conversation}/messages', [InboxController::class, 'storeMessage'])->name('inbox.messages.store');
+        Route::post('/inbox/{conversation}/messages', [InboxController::class, 'storeMessage'])
+            ->middleware('throttle:40,1')
+            ->name('inbox.messages.store');
         Route::post('/inbox/{conversation}/archive', [InboxController::class, 'archive'])->name('inbox.archive');
 
-        Route::post('/products/{slug}/enquiry', [EnquiryController::class, 'store'])->name('products.enquiry');
+        Route::post('/products/{slug}/enquiry', [EnquiryController::class, 'store'])
+            ->middleware('throttle:15,1')
+            ->name('products.enquiry');
+
+        Route::post('/{sellerProfile}/review', [SellerReviewController::class, 'store'])
+            ->name('shops.reviews.store')
+            ->middleware('throttle:10,1')
+            ->where('sellerProfile', '[a-z0-9]+(?:-[a-z0-9]+)*');
 
         Route::middleware('seller.active')->prefix('seller')->name('seller.')->group(function () {
             Route::get('/dashboard', [SellerDashboardController::class, 'index'])->name('dashboard');
@@ -134,10 +158,6 @@ Route::name('marketplace.')->group(function () {
             Route::post('/listings/{listing}/reject', [ListingModerationController::class, 'reject'])->name('listings.reject');
         });
     });
-
-    Route::middleware('auth')->post('/{sellerProfile}/review', [SellerReviewController::class, 'store'])
-        ->name('shops.reviews.store')
-        ->where('sellerProfile', '[a-z0-9]+(?:-[a-z0-9]+)*');
 
     /*
     | Public storefront — must stay last (single-segment seller slug).

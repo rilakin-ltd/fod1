@@ -3,7 +3,10 @@
 namespace App\Http\Requests\Marketplace;
 
 use App\Http\Requests\Marketplace\Concerns\MergesInternationalPhone;
+use App\Rules\TurnstileToken;
+use App\Services\Marketplace\RegisterAbuseGuard;
 use App\Support\PhoneCountryCatalog;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -24,7 +27,7 @@ class RegisterRequest extends FormRequest
     {
         $catalog = app(PhoneCountryCatalog::class);
 
-        return [
+        $rules = [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'phone_country' => ['required', 'string', 'size:2', Rule::in($catalog->countryCodes())],
@@ -34,6 +37,19 @@ class RegisterRequest extends FormRequest
             'accept_terms' => ['accepted'],
             'accept_privacy' => ['accepted'],
         ];
+
+        $guard = app(RegisterAbuseGuard::class);
+        if ($guard->requiresCaptcha($this) || config('security.turnstile.register_always', false)) {
+            $rules['cf-turnstile-response'] = ['required', 'string', new TurnstileToken];
+        }
+
+        return $rules;
+    }
+
+    protected function failedValidation(Validator $validator): void
+    {
+        app(RegisterAbuseGuard::class)->recordFailure($this);
+        parent::failedValidation($validator);
     }
 
     /**

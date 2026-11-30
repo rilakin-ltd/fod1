@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var modal = document.getElementById('mp-contact-seller-modal');
     if (!modal) {

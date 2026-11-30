@@ -220,7 +220,7 @@
     body.mobile-menu-open { overflow: hidden; }
 </style>
 
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         const toggle = document.getElementById('navbarToggle');
         const menu = document.getElementById('mobileMenu');

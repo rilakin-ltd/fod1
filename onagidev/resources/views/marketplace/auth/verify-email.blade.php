@@ -53,7 +53,7 @@
 @endsection
 
 @push('scripts')
-    <script>
+    <script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         var el = document.getElementById('otp-code');
         if (!el) return;

@@ -28,7 +28,7 @@
     @include('marketplace.partials.share-sheet')
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-    <script>
+    <script{!! $cspScriptAttr ?? '' !!}>
         if (window.lucide) {
             lucide.createIcons();
         }
@@ -38,7 +38,7 @@
     @include('partials.theme-script')
     @include('marketplace.partials.listing-gallery-script')
     @stack('scripts')
-    <script>
+    <script{!! $cspScriptAttr ?? '' !!}>
         if (window.lucide) {
             lucide.createIcons();
         }

@@ -12,6 +12,7 @@ class MessageAttachment extends Model
         'message_id',
         'kind',
         'path',
+        'storage_disk',
         'original_name',
         'mime',
         'size_bytes',
@@ -34,8 +35,30 @@ class MessageAttachment extends Model
         return $this->kind === 'image';
     }
 
+    public function storageDisk(): string
+    {
+        if (filled($this->storage_disk)) {
+            return (string) $this->storage_disk;
+        }
+
+        if (Storage::disk('local')->exists($this->path)) {
+            return 'local';
+        }
+
+        return 'public';
+    }
+
+    public function isPrivate(): bool
+    {
+        return $this->storageDisk() === 'local';
+    }
+
     public function url(): string
     {
+        if ($this->isPrivate()) {
+            return route('marketplace.inbox.attachments.show', $this);
+        }
+
         return Storage::disk('public')->url($this->path);
     }
 }

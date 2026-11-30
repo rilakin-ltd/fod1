@@ -127,4 +127,4 @@
 <link rel="preload" as="image" href="{{ asset($page['image'] ?? $seoConfig['default_image']) }}" fetchpriority="high">
 @endif
 
-<script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}</script>
+<script type="application/ld+json"{!! $cspScriptAttr ?? '' !!}>{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}</script>

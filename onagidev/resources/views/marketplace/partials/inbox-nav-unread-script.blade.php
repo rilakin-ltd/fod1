@@ -2,14 +2,14 @@
 @php
     $navUnreadCount = \App\Support\Marketplace\InboxStats::unreadCount(auth()->user());
 @endphp
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 window.mpInboxNavUnread = {
     pollUrl: @json(route('marketplace.inbox.unread.poll')),
     pollMs: {{ (int) config('marketplace.inbox.poll_interval_ms', 2000) }},
     initialCount: {{ (int) $navUnreadCount }},
 };
 </script>
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var cfg = window.mpInboxNavUnread;
     if (!cfg || !cfg.pollUrl) {

@@ -1,10 +1,10 @@
 @php
     /** @var array<string, mixed> $inboxSummaryPoll */
 @endphp
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 window.mpInboxSummary = @json($inboxSummaryPoll);
 </script>
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var cfg = window.mpInboxSummary;
     if (!cfg || !cfg.url) {

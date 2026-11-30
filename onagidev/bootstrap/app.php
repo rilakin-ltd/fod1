@@ -32,6 +32,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: env('TRUSTED_PROXIES', '*'));
+        $middleware->web(prepend: [
+            \App\Http\Middleware\AssignCspNonce::class,
+        ]);
+        $middleware->web(append: [
+            \App\Http\Middleware\EdgeAwareRateLimit::class,
+            \App\Http\Middleware\SecurityHeaders::class,
+        ]);
         $middleware->redirectGuestsTo(fn () => route('marketplace.login'));
         $middleware->redirectUsersTo(fn () => route('marketplace.account'));
         $middleware->alias([

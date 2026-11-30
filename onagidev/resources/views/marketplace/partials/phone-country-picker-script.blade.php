@@ -1,7 +1,7 @@
 @php
     $countries = $phoneCountries ?? [];
 @endphp
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var countries = @json(array_values($countries));
     var flagCdnBase = @json(rtrim((string) config('marketplace.phone_flag_cdn', 'https://flagcdn.com/w40'), '/'));

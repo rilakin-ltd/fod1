@@ -27,9 +27,28 @@ class ListingPublisher
         }
     }
 
+    public function requiresModeration(): bool
+    {
+        if (MarketplaceSetting::query()->where('key', 'listing_moderation')->exists()) {
+            return MarketplaceSetting::getBool('listing_moderation');
+        }
+
+        return (bool) config('marketplace.settings.listing_moderation', false);
+    }
+
     public function submit(Listing $listing): void
     {
         $this->assertCanPublish($listing->sellerProfile);
+
+        if ($this->requiresModeration()) {
+            $listing->fill([
+                'status' => ListingStatus::Pending,
+                'moderation_status' => ListingModerationStatus::Pending,
+                'rejection_reason' => null,
+            ])->save();
+
+            return;
+        }
 
         $listing->fill([
             'status' => ListingStatus::Published,

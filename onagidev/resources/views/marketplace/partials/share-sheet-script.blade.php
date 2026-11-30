@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var sheet = document.getElementById('mp-share-sheet');
     if (!sheet) {

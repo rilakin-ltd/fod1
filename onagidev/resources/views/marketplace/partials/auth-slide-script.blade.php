@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         var card = document.getElementById('mpAuthCard');
         if (!card) {

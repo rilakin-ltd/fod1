@@ -43,7 +43,7 @@
 
 @once
     @push('scripts')
-        <script>
+        <script{!! $cspScriptAttr ?? '' !!}>
         (function () {
             var form = document.getElementById('mpListingEnquiryForm');
             if (!form) {

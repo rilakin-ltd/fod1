@@ -11,7 +11,7 @@ class GeocodeController extends Controller
 {
     public function search(Request $request): JsonResponse
     {
-        $query = (string) $request->query('q', '');
+        $query = mb_substr(trim((string) $request->query('q', '')), 0, 120);
 
         return response()->json([
             'results' => NominatimClient::search($query),

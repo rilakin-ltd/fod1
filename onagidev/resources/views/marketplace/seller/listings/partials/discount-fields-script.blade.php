@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     (function () {
         var priceType = document.getElementById('price_type');
         var discountSection = document.getElementById('discount-section');

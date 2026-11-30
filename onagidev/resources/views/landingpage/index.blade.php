@@ -1225,7 +1225,7 @@
 {{-- FOOTER --}}
 @include('landingpage.partials.footer')
 
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
     lucide.createIcons();
 </script>
 @include('landingpage.partials.site-animations')

@@ -1,4 +1,4 @@
-<script>
+<script{!! $cspScriptAttr ?? '' !!}>
 (function () {
     var mq = window.matchMedia('(max-width: 899px)');
     var lastY = 0;

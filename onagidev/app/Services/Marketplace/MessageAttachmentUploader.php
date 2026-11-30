@@ -49,13 +49,14 @@ class MessageAttachmentUploader
 
         $path = $file->store(
             'marketplace/inbox/'.$conversation->id.'/'.$message->id,
-            'public'
+            'local'
         );
 
         return MessageAttachment::query()->create([
             'message_id' => $message->id,
             'kind' => $kind,
             'path' => $path,
+            'storage_disk' => 'local',
             'original_name' => $this->safeOriginalName($file),
             'mime' => (string) ($file->getMimeType() ?: 'application/octet-stream'),
             'size_bytes' => (int) $file->getSize(),

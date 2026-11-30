@@ -35,9 +35,13 @@ class EmailOtpVerificationController extends Controller
                 ->withErrors(['email' => 'Your verification session expired. Please sign in again.']);
         }
 
-        if (! $otpService->verify($user, $request->string('code')->toString())) {
-            return back()
-                ->withErrors(['code' => 'That code is invalid or has expired. Request a new code if needed.']);
+        $result = $otpService->verify($user, $request->string('code')->toString());
+        if ($result !== 'valid') {
+            $message = $result === 'locked'
+                ? 'Too many incorrect attempts. Request a new code to continue.'
+                : 'That code is invalid or has expired. Request a new code if needed.';
+
+            return back()->withErrors(['code' => $message]);
         }
 
         $user->forceFill(['email_verified_at' => now()])->save();
