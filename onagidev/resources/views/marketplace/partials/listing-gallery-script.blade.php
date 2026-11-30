@@ -68,7 +68,15 @@
             render();
         }
 
-        document.querySelectorAll('[data-listing-gallery]').forEach(initGallery);
+        function initAll(root) {
+            var nodes = root && root.querySelectorAll
+                ? root.querySelectorAll('[data-listing-gallery]')
+                : document.querySelectorAll('[data-listing-gallery]');
+            nodes.forEach(initGallery);
+        }
+
+        window.MpListingGallery = { initAll: initAll };
+        initAll();
 
         document.addEventListener('click', function (event) {
             var btn = event.target.closest('.mp-listing-card-gallery-controls [data-gallery-prev], .mp-listing-card-gallery-controls [data-gallery-next]');

@@ -14,6 +14,7 @@ use App\Services\Marketplace\CategoryCatalogue;
 use App\Support\Marketplace\CategoryCatalog;
 use App\Support\Marketplace\PublicListingQuery;
 use App\Support\Marketplace\ReservedPathSegments;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -64,6 +65,18 @@ class ListingBrowseController extends Controller
             'filters' => $request->only(['category', 'category_id', 'county_id', 'condition', 'sort']),
             'categories' => $categories,
             'activeCategory' => $activeCategory,
+        ]);
+    }
+
+    public function results(Request $request): JsonResponse
+    {
+        $listings = PublicListingQuery::fromRequest($request)->paginate(24)->withQueryString();
+
+        return response()->json([
+            'html' => view('marketplace.browse.partials.products-listings-results', [
+                'listings' => $listings,
+            ])->render(),
+            'total' => $listings->total(),
         ]);
     }
 

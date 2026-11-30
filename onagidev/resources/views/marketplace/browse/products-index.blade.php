@@ -67,7 +67,13 @@
                 </aside>
 
                 <div class="mp-products-main">
-                    <form action="{{ route('marketplace.products.index') }}" method="get" class="mp-filter-bar">
+                    <form
+                        id="mp-products-filter-form"
+                        action="{{ route('marketplace.products.index') }}"
+                        method="get"
+                        class="mp-filter-bar mp-filter-bar--live"
+                        data-results-url="{{ route('marketplace.products.results') }}"
+                    >
                         @if (! empty($filters['category_id']))
                             <input type="hidden" name="category_id" value="{{ $filters['category_id'] }}">
                         @elseif (! empty($filters['category']))
@@ -91,21 +97,17 @@
                             <option value="price_asc" @selected(($filters['sort'] ?? '') === 'price_asc')>Price: low to high</option>
                             <option value="price_desc" @selected(($filters['sort'] ?? '') === 'price_desc')>Price: high to low</option>
                         </select>
-                        <button type="submit" class="mp-btn mp-btn-primary">Filter</button>
                     </form>
 
-                    @if ($listings->isEmpty())
-                        <div class="mp-empty">No listings match your search yet.</div>
-                    @else
-                        <div class="mp-listings">
-                            @foreach ($listings as $listing)
-                                @include('marketplace.partials.listing-card', ['listing' => $listing])
-                            @endforeach
-                        </div>
-                        <div class="mp-pagination-wrap">{{ $listings->links() }}</div>
-                    @endif
+                    <div id="mp-products-results" class="mp-products-results" aria-live="polite" aria-busy="false">
+                        @include('marketplace.browse.partials.products-listings-results', ['listings' => $listings])
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    @include('marketplace.browse.partials.products-live-filter-script')
+@endpush
