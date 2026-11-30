@@ -79,9 +79,13 @@ return [
     'phone_flag_cdn' => env('MARKETPLACE_PHONE_FLAG_CDN', 'https://flagcdn.com/w40'),
 
     'seo' => [
+        'site_name' => 'FODM Marketplace',
+        'locale' => 'en_KE',
         'default_title' => 'FODM Marketplace | Discover. Connect. Trade.',
-        'default_description' => 'Find products, equipment and businesses across Kenya. List for free during our launch phase. Forum of Onagi Development Marketplace.',
+        'default_description' => 'Find products, equipment, services and businesses across Kenya. Buy and sell with independent sellers on the Forum of Onagi Development Marketplace (FODM).',
+        'default_image' => null,
         'robots' => 'index, follow',
+        'twitter_site' => env('MARKETPLACE_TWITTER_SITE', ''),
     ],
 
     'categories' => [

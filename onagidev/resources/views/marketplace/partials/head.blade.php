@@ -1,8 +1,21 @@
 @php
-    $mpName = config('marketplace.short_name');
-    $title = ($pageTitle ?? null) ? $pageTitle . ' | ' . $mpName : config('marketplace.seo.default_title');
-    $description = $pageDescription ?? config('marketplace.seo.default_description');
+    use App\Support\Marketplace\MarketplaceSeo;
+
+    $mpName = (string) config('marketplace.short_name', 'FODM');
+    $siteName = (string) config('marketplace.seo.site_name', config('marketplace.name'));
+    $title = ($pageTitle ?? null)
+        ? MarketplaceSeo::title($pageTitle)
+        : (string) config('marketplace.seo.default_title');
+    $description = MarketplaceSeo::clip(
+        $pageDescription ?? (string) config('marketplace.seo.default_description'),
+        165
+    );
     $canonical = $canonicalUrl ?? url()->current();
+    $robots = $pageRobots ?? (string) config('marketplace.seo.robots', 'index, follow');
+    $ogType = $ogType ?? 'website';
+    $ogImage = MarketplaceSeo::absoluteUrl($ogImage ?? MarketplaceSeo::defaultImage());
+    $ogLocale = str_replace('_', '-', (string) config('marketplace.seo.locale', 'en_KE'));
+    $twitterSite = (string) config('marketplace.seo.twitter_site', '');
 @endphp
 <meta charset="UTF-8">
 <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -10,14 +23,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
-<meta name="robots" content="{{ config('marketplace.seo.robots') }}">
+<meta name="robots" content="{{ $robots }}">
 <link rel="canonical" href="{{ $canonical }}">
+<link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+<meta property="og:site_name" content="{{ $siteName }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ $ogType }}">
 <meta property="og:url" content="{{ $canonical }}">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:locale" content="{{ $ogLocale }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+@if ($twitterSite !== '')
+    <meta name="twitter:site" content="{{ $twitterSite }}">
+@endif
 @include('partials.brand-font')
 <meta name="theme-color" content="#1B4332">
+@include('marketplace.partials.structured-data')
 @include('marketplace.partials.styles')
 @include('partials.theme-styles')
 @stack('head')

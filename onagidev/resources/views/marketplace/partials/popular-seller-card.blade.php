@@ -8,7 +8,7 @@
 <a href="{{ $seller->storefrontUrl() }}" class="mp-popular-seller-card">
     <span class="mp-popular-seller-avatar">
         @if ($seller->publicAvatarUrl())
-            <img src="{{ $seller->publicAvatarUrl() }}" alt="">
+            <img src="{{ $seller->publicAvatarUrl() }}" alt="{{ $seller->display_name }}" loading="lazy" decoding="async">
         @else
             <span class="mp-popular-seller-initials">{{ $seller->publicAvatarInitials() }}</span>
         @endif

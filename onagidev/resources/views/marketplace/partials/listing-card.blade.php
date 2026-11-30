@@ -6,7 +6,7 @@
     $totalImages = $urls->count();
     $cover = $urls->first() ?? $listing->coverUrl();
 @endphp
-<article class="mp-listing-card">
+<article class="mp-listing-card" role="listitem">
     <div class="mp-listing-card-media-wrap">
         <a href="{{ $productUrl }}" class="mp-listing-card-media-link">
             <div
@@ -14,7 +14,7 @@
                 @if ($totalImages > 0) data-listing-gallery data-images='@json($urls)' @endif
             >
                 @if ($cover)
-                    <img class="mp-listing-gallery-img" src="{{ $cover }}" alt="">
+                    <img class="mp-listing-gallery-img" src="{{ $cover }}" alt="{{ $listing->title }}" loading="lazy" decoding="async">
                 @else
                     <span>No image</span>
                 @endif

@@ -450,14 +450,13 @@
     @media (min-width: 640px) {
         .mp-hero-search { flex-direction: row; align-items: center; }
     }
-    .mp-hero-search .mp-input { background: #fff; }
-    .mp-location-pill {
-        font-size: 0.85rem;
-        color: rgba(255,255,255,0.75);
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-        white-space: nowrap;
+    .mp-hero-search-form {
+        display: block;
+        width: 100%;
+    }
+    .mp-hero-search .mp-input {
+        background: #fff;
+        width: 100%;
     }
 
     /* Sections */
@@ -1130,6 +1129,26 @@
         color: var(--mp-muted);
         margin-bottom: 1.25rem;
     }
+    .mp-breadcrumb-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0;
+        margin: 0 0 1.25rem;
+    }
+    .mp-breadcrumb-list li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    .mp-breadcrumb-list li:not(:first-child)::before {
+        content: '/';
+        color: var(--mp-muted);
+        margin-right: 0.35rem;
+        pointer-events: none;
+    }
     .mp-prose p {
         margin-bottom: 1rem;
         color: var(--mp-slate);
@@ -1238,6 +1257,9 @@
         font-size: 0.875rem;
         color: var(--mp-muted);
         margin: 0.75rem 0 1rem;
+    }
+    .mp-meta dd {
+        margin: 0;
     }
     .mp-badge {
         display: inline-block;
@@ -4138,6 +4160,33 @@
         max-width: 280px;
         height: 72px;
         border-radius: var(--mp-radius);
+    }
+    .mp-shops-directory {
+        list-style: none;
+        display: grid;
+        gap: 0.75rem;
+        padding: 0;
+        margin: 0;
+    }
+    .mp-locations-directory {
+        list-style: none;
+        display: grid;
+        gap: 0.5rem;
+        max-width: 520px;
+        padding: 0;
+        margin: 0;
+    }
+    .mp-locations-directory li {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+        background: var(--mp-white);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--mp-radius);
+    }
+    .mp-locations-directory li span:last-child {
+        color: var(--mp-muted);
+        font-size: 0.875rem;
     }
     .mp-shop-row {
         display: flex;

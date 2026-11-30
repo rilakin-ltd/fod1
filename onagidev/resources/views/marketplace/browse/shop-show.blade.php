@@ -1,8 +1,35 @@
 @extends('marketplace.layouts.app')
 
 @php
-    $pageTitle = $shop->display_name;
+    use App\Support\Marketplace\MarketplaceSeo;
+
     $shopUser = $shop->user;
+    $shopLabel = $shop->isServiceOriented() ? 'Service provider' : 'Shop';
+    $pageTitle = $shop->display_name.' — '.$shopLabel.' in Kenya';
+    $pageDescription = MarketplaceSeo::clip(
+        $shop->description
+            ?: $shop->display_name.' offers '.(int) ($shop->published_listings_count ?? 0).' listings'
+                .($shop->county?->name ? ' in '.$shop->county->name.' County' : ' across Kenya')
+                .'. '.$shop->seller_type->label().' on FODM Marketplace.'
+    );
+    $canonicalUrl = route('marketplace.shops.show', $shop->slug, absolute: true);
+    $ogImage = $shop->publicCoverUrl() ?: $shop->publicAvatarUrl() ?: MarketplaceSeo::defaultImage();
+
+    $breadcrumbItems = [
+        ['name' => 'Home', 'url' => route('marketplace.home')],
+        ['name' => 'Sellers', 'url' => route('marketplace.shops.index')],
+        ['name' => $shop->display_name],
+    ];
+    $structuredData = [
+        MarketplaceSeo::breadcrumbSchema($breadcrumbItems),
+        MarketplaceSeo::sellerProfileSchema($shop),
+    ];
+    if ((int) request()->query('page', 1) === 1 && $listings->isNotEmpty()) {
+        $structuredData[] = MarketplaceSeo::itemListFromListings(
+            $listings,
+            'Listings from '.$shop->display_name
+        );
+    }
     $avgRating = $shop->averageRating();
     $reviewCount = (int) ($shop->reviews_count ?? 0);
     $starsDisplay = $avgRating !== null && $reviewCount > 0 ? (float) $avgRating : 0.0;
@@ -11,13 +38,9 @@
 @endphp
 
 @section('content')
-    <section class="mp-section">
+    <section class="mp-section mp-shop-page" aria-labelledby="mp-shop-title">
         <div class="mp-container">
-            <p class="mp-breadcrumb">
-                <a href="{{ route('marketplace.home') }}">Home</a> /
-                <a href="{{ route('marketplace.shops.index') }}">All sellers</a> /
-                {{ $shop->display_name }}
-            </p>
+            @include('marketplace.partials.breadcrumb-nav', ['items' => $breadcrumbItems])
 
             @if ($shopUser)
                 @include('marketplace.partials.profile-header', [
@@ -27,9 +50,10 @@
                     'subtitle' => $shop->seller_type->label() . ' · ' . $shop->town . ', ' . ($shop->county?->name ?? '') . ', Kenya',
                     'averageRating' => null,
                     'reviewCount' => 0,
+                    'headingId' => 'mp-shop-title',
                 ])
             @else
-                <h1 class="mp-page-title">{{ $shop->display_name }}</h1>
+                <h1 class="mp-page-title" id="mp-shop-title">{{ $shop->display_name }}</h1>
                 <p style="color:var(--mp-muted);margin-bottom:0.75rem;">{{ $shop->town }}, {{ $shop->county?->name }}, Kenya</p>
             @endif
 
@@ -99,22 +123,26 @@
             @endif
 
             @if ($shop->description)
-                <p style="margin-bottom:1.5rem;line-height:1.75;max-width:720px;color:var(--mp-slate);">{{ $shop->description }}</p>
+                <section aria-labelledby="mp-shop-about-heading" style="margin-bottom:1.5rem;max-width:720px;">
+                    <h2 id="mp-shop-about-heading" class="mp-section-inline-title">About {{ $shop->display_name }}</h2>
+                    <p style="line-height:1.75;color:var(--mp-slate);">{{ $shop->description }}</p>
+                </section>
             @endif
 
-
             @if ($listings->isEmpty())
-                <div class="mp-empty">This shop has no published listings yet.</div>
+                <p class="mp-empty" role="status">This shop has no published listings yet.</p>
             @else
-                <h2 class="mp-section-inline-title" style="margin-top:2rem;">Listings</h2>
-                <div class="mp-listings">
+                <section aria-labelledby="mp-shop-listings-heading" style="margin-top:2rem;">
+                    <h2 id="mp-shop-listings-heading" class="mp-section-inline-title">Listings</h2>
+                    <div class="mp-listings" role="list">
                     @foreach ($listings as $listing)
                         @include('marketplace.partials.listing-card', ['listing' => $listing])
                     @endforeach
                 </div>
-                <div class="mp-pagination-wrap">
-                    {{ $listings->links() }}
-                </div>
+                    <nav class="mp-pagination-wrap" aria-label="Shop listings pagination">
+                        {{ $listings->links() }}
+                    </nav>
+                </section>
             @endif
         </div>
     </section>

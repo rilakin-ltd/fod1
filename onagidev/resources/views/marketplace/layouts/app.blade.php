@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', config('marketplace.seo.locale', 'en-KE')) }}">
 <head>
     @include('marketplace.partials.head')
     @include('marketplace.partials.page-transitions')

@@ -8,6 +8,7 @@
     $averageRating = $averageRating ?? null;
     $reviewCount = (int) ($reviewCount ?? 0);
     $coverEditUrl = $coverEditUrl ?? null;
+    $headingId = $headingId ?? null;
     $coverEditLabel = $coverEditLabel ?? 'Edit profile';
 
     $coverUrl = $sellerProfile?->publicCoverUrl() ?? $profileUser?->coverUrl();
@@ -30,7 +31,7 @@
 <div class="mp-profile-header">
     <div class="mp-profile-cover {{ $coverAspectClass }}{{ $coverUrl ? '' : ' mp-profile-cover--default' }}">
         @if ($coverUrl)
-            <img src="{{ $coverUrl }}" alt="">
+            <img src="{{ $coverUrl }}" alt="" role="presentation">
         @endif
         @if ($coverEditUrl)
             <a href="{{ $coverEditUrl }}" class="mp-profile-cover-edit-btn" aria-label="{{ $coverEditLabel }}">
@@ -41,13 +42,13 @@
     <div class="mp-profile-header-body">
         <div class="mp-profile-avatar{{ $avatarUrl ? '' : ' mp-profile-avatar--initials' }}">
             @if ($avatarUrl)
-                <img src="{{ $avatarUrl }}" alt="">
+                <img src="{{ $avatarUrl }}" alt="{{ $displayName }}" loading="lazy" decoding="async">
             @else
                 <span aria-hidden="true">{{ $initials }}</span>
             @endif
         </div>
         <div class="mp-profile-header-text">
-            <h1 class="mp-page-title mp-profile-header-name">{{ $displayName }}</h1>
+            <h1 class="mp-page-title mp-profile-header-name" @if ($headingId) id="{{ $headingId }}" @endif>{{ $displayName }}</h1>
             @if ($subtitle)
                 <p class="mp-profile-header-subtitle">{{ $subtitle }}</p>
             @endif

@@ -2,6 +2,8 @@
 
 @php
     $pageTitle = 'Filter products';
+    $pageRobots = 'noindex, follow';
+    $canonicalUrl = route('marketplace.products.filters', request()->query(), absolute: true);
     $activeCategoryId = $filters['category_id'] ?? $filters['category'] ?? '';
     $resetUrl = route('marketplace.products.index', array_filter(['q' => $query !== '' ? $query : null]));
 @endphp

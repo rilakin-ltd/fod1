@@ -1,8 +1,38 @@
 @extends('marketplace.layouts.app')
 
 @php
-    $pageTitle = 'All products';
+    use App\Support\Marketplace\MarketplaceSeo;
+
     $activeCategoryId = $activeCategory['id'] ?? ($filters['category_id'] ?? $filters['category'] ?? null);
+    $countyName = ! empty($filters['county_id'])
+        ? $counties->firstWhere('id', (int) $filters['county_id'])?->name
+        : null;
+    $productsSeo = MarketplaceSeo::productsIndexMeta(
+        request(),
+        $query,
+        $activeCategory['name'] ?? null,
+        $countyName,
+        $filters['condition'] ?? null,
+    );
+    $pageTitle = $productsSeo['title_primary'];
+    $pageDescription = $productsSeo['description'];
+    $canonicalUrl = $productsSeo['canonical'];
+    $pageRobots = $productsSeo['robots'];
+
+    $breadcrumbItems = [
+        ['name' => 'Home', 'url' => route('marketplace.home')],
+        ['name' => 'Products', 'url' => route('marketplace.products.index')],
+    ];
+    if ($activeCategory) {
+        $breadcrumbItems[] = ['name' => $activeCategory['name']];
+    }
+
+    $structuredData = array_values(array_filter([
+        MarketplaceSeo::breadcrumbSchema($breadcrumbItems),
+        ((int) request()->query('page', 1) === 1)
+            ? MarketplaceSeo::itemListFromListings($listings, $pageTitle)
+            : null,
+    ]));
 
     $preserve = collect(request()->query())
         ->except(['page', 'category', 'category_id'])
@@ -22,16 +52,11 @@
 @endphp
 
 @section('content')
-    <section class="mp-section mp-products-page">
+    <section class="mp-section mp-products-page" aria-labelledby="mp-products-heading">
         <div class="mp-container mp-products-container">
             <header class="mp-products-page-head">
-                <h1 class="mp-page-title">All products</h1>
-                <p class="mp-breadcrumb mp-products-breadcrumb">
-                    <a href="{{ route('marketplace.home') }}">Home</a> / Products
-                    @if ($activeCategory)
-                        / <span class="mp-products-breadcrumb-current">{{ $activeCategory['name'] }}</span>
-                    @endif
-                </p>
+                <h1 class="mp-page-title" id="mp-products-heading">{{ $pageTitle }}</h1>
+                @include('marketplace.partials.breadcrumb-nav', ['items' => $breadcrumbItems])
             </header>
 
             <div class="mp-products-layout">

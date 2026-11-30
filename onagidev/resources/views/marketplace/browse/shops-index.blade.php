@@ -1,18 +1,32 @@
 @extends('marketplace.layouts.app')
 
 @php
-    $pageTitle = 'Shops';
+    use App\Support\Marketplace\MarketplaceSeo;
+
+    $pageTitle = 'Shops & service providers in Kenya';
+    $pageDescription = MarketplaceSeo::clip(
+        'Discover Kenyan shops, retailers, wholesalers, consultants and service providers on FODM. Compare listings, ratings, and counties before you enquire.'
+    );
+    $canonicalUrl = route('marketplace.shops.index', absolute: true);
+
+    $breadcrumbItems = [
+        ['name' => 'Home', 'url' => route('marketplace.home')],
+        ['name' => 'Sellers'],
+    ];
+    $structuredData = [MarketplaceSeo::breadcrumbSchema($breadcrumbItems)];
 @endphp
 
 @section('content')
-    <section class="mp-section">
+    <section class="mp-section" aria-labelledby="mp-shops-heading">
         <div class="mp-container">
-            <h1 class="mp-page-title">Shops directory</h1>
-            <p class="mp-breadcrumb"><a href="{{ route('marketplace.home') }}">Home</a> / Shops</p>
+            <header>
+                <h1 class="mp-page-title" id="mp-shops-heading">Shops &amp; service providers</h1>
+                @include('marketplace.partials.breadcrumb-nav', ['items' => $breadcrumbItems])
+            </header>
             @if ($shops->isEmpty())
-                <div class="mp-empty">No active shops yet.</div>
+                <p class="mp-empty" role="status">No active shops yet.</p>
             @else
-                <ul style="list-style:none;display:grid;gap:0.75rem;">
+                <ul class="mp-shops-directory" role="list">
                     @foreach ($shops as $shop)
                         @php
                             $shopUser = $shop->user;
@@ -21,15 +35,15 @@
                             <a href="{{ route('marketplace.shops.show', $shop->slug) }}" class="mp-shop-row">
                                 <span class="mp-shop-row-avatar">
                                     @if ($shop->publicAvatarUrl())
-                                        <img src="{{ $shop->publicAvatarUrl() }}" alt="">
+                                        <img src="{{ $shop->publicAvatarUrl() }}" alt="{{ $shop->display_name }} logo" width="48" height="48" loading="lazy" decoding="async">
                                     @else
-                                        {{ $shop->publicAvatarInitials() }}
+                                        <span aria-hidden="true">{{ $shop->publicAvatarInitials() }}</span>
                                     @endif
                                 </span>
                                 <span>
                                     <strong style="color:var(--mp-text-strong, var(--mp-midnight));display:block;">{{ $shop->display_name }}</strong>
                                     <span style="display:block;font-size:0.85rem;color:var(--mp-muted);margin-top:0.25rem;">
-                                        {{ $shop->county?->name }} · {{ $shop->published_listings_count ?? 0 }} listing(s)
+                                        {{ $shop->seller_type->label() }} · {{ $shop->county?->name }} · {{ $shop->published_listings_count ?? 0 }} listing(s)
                                     </span>
                                 </span>
                             </a>
