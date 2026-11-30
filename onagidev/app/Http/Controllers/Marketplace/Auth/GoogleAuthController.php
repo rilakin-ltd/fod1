@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Marketplace\Auth;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Marketplace\EmailLoginOtpService;
 use App\Services\Marketplace\UserProfileMediaUploader;
+use App\Support\Marketplace\PendingEmailOtp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -34,7 +36,7 @@ class GoogleAuthController extends Controller
             ->redirect();
     }
 
-    public function callback(): RedirectResponse
+    public function callback(EmailLoginOtpService $otpService): RedirectResponse
     {
         if (! config('services.google.client_id') || ! config('services.google.client_secret')) {
             return redirect()->route('marketplace.login')
@@ -65,23 +67,29 @@ class GoogleAuthController extends Controller
                 'phone' => null,
                 'password' => Hash::make(Str::password(32)),
                 'role' => UserRole::Buyer,
-                'email_verified_at' => now(),
             ]);
 
             $this->importGoogleAvatar($user, $googleUser);
         }
 
-        Auth::login($user->fresh(), true);
+        if ($user->hasVerifiedEmail()) {
+            Auth::login($user->fresh(), true);
+            request()->session()->regenerate();
 
-        request()->session()->regenerate();
+            return redirect()->intended(route('marketplace.account'));
+        }
 
-        return redirect()->intended(route('marketplace.account'));
+        $otpService->issueAndSend($user);
+        PendingEmailOtp::start($user, true);
+
+        return redirect()
+            ->route('marketplace.verify-email')
+            ->with('status', 'We sent a 6-digit code to '.$user->email.'. Enter it to finish signing in.');
     }
 
     private function linkGoogleAccount(User $user, GoogleUserContract $googleUser, string $email): void
     {
         $user->google_id = $googleUser->getId();
-        $user->email_verified_at = $user->email_verified_at ?? now();
 
         if ($googleUser->getName()) {
             $user->name = $googleUser->getName();

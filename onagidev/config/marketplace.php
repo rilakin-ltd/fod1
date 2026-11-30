@@ -14,6 +14,13 @@ return [
     'currency' => 'KES',
     'currency_symbol' => 'KSh',
 
+    'otp_from_address' => env('MAIL_OTP_ADDRESS', env('MARKETPLACE_OTP_FROM_ADDRESS', 'otp@onagidev.net')),
+    'otp_from_name' => env('MAIL_OTP_NAME', env('MARKETPLACE_OTP_FROM_NAME', 'FODM')),
+    'otp_ttl_minutes' => (int) env('MARKETPLACE_OTP_TTL_MINUTES', 30),
+
+    'notification_from_address' => env('MAIL_NOTIFICATION_ADDRESS', env('MARKETPLACE_NOTIFICATION_FROM_ADDRESS', 'notification@onagidev.net')),
+    'notification_from_name' => env('MAIL_NOTIFICATION_NAME', env('MARKETPLACE_NOTIFICATION_FROM_NAME', 'FODM')),
+
     'organization' => [
         'parent' => 'Forum for Onagi Development',
         'parent_short' => 'FOD',

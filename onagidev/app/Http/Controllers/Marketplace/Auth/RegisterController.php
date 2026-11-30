@@ -6,9 +6,10 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Marketplace\RegisterRequest;
 use App\Models\User;
+use App\Services\Marketplace\EmailLoginOtpService;
+use App\Support\Marketplace\PendingEmailOtp;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class RegisterController extends Controller
@@ -18,7 +19,7 @@ class RegisterController extends Controller
         return view('marketplace.auth.register');
     }
 
-    public function store(RegisterRequest $request): RedirectResponse
+    public function store(RegisterRequest $request, EmailLoginOtpService $otpService): RedirectResponse
     {
         $user = User::query()->create([
             'name' => $request->string('name')->toString(),
@@ -30,8 +31,11 @@ class RegisterController extends Controller
 
         event(new Registered($user));
 
-        Auth::login($user);
+        $otpService->issueAndSend($user);
+        PendingEmailOtp::start($user, false);
 
-        return redirect()->intended(route('marketplace.account'));
+        return redirect()
+            ->route('marketplace.verify-email')
+            ->with('status', 'We sent a 6-digit code to '.$user->email.'. Enter it below to finish signing up.');
     }
 }

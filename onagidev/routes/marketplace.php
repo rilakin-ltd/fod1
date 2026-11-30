@@ -10,6 +10,7 @@ use App\Http\Controllers\Marketplace\InboxController;
 use App\Http\Controllers\Marketplace\Admin\CategoryCatalogueAdminController;
 use App\Http\Controllers\Marketplace\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Marketplace\Admin\ListingModerationController;
+use App\Http\Controllers\Marketplace\Auth\EmailOtpVerificationController;
 use App\Http\Controllers\Marketplace\Auth\GoogleAuthController;
 use App\Http\Controllers\Marketplace\Auth\LoginController;
 use App\Http\Controllers\Marketplace\Auth\RegisterController;
@@ -63,7 +64,14 @@ Route::name('marketplace.')->group(function () {
         Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
     });
 
-    Route::middleware('auth')->group(function () {
+    Route::get('/verify-email', [EmailOtpVerificationController::class, 'show'])->name('verify-email');
+    Route::post('/verify-email', [EmailOtpVerificationController::class, 'store'])->name('verify-email.store');
+    Route::post('/verify-email/resend', [EmailOtpVerificationController::class, 'resend'])
+        ->middleware('throttle:6,1')
+        ->name('verify-email.resend');
+    Route::post('/verify-email/cancel', [EmailOtpVerificationController::class, 'cancel'])->name('verify-email.cancel');
+
+    Route::middleware(['auth', 'marketplace.email_verified'])->group(function () {
         Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
         Route::get('/account', [AccountController::class, 'show'])->name('account');
         Route::get('/account/edit', [AccountController::class, 'edit'])->name('account.edit');

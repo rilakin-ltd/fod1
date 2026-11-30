@@ -37,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'seller.active' => \App\Http\Middleware\EnsureActiveSeller::class,
             'marketplace.admin' => \App\Http\Middleware\EnsureMarketplaceAdmin::class,
+            'marketplace.email_verified' => \App\Http\Middleware\EnsureMarketplaceEmailVerified::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

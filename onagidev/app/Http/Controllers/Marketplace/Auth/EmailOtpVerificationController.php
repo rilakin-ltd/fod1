@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Http\Controllers\Marketplace\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Marketplace\VerifyEmailOtpRequest;
+use App\Services\Marketplace\EmailLoginOtpService;
+use App\Support\Marketplace\PendingEmailOtp;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+
+class EmailOtpVerificationController extends Controller
+{
+    public function show(Request $request): View|RedirectResponse
+    {
+        $user = PendingEmailOtp::user();
+        if (! $user) {
+            return redirect()->route('marketplace.login')
+                ->withErrors(['email' => 'Your verification session expired. Please sign in again.']);
+        }
+
+        return view('marketplace.auth.verify-email', [
+            'user' => $user,
+            'ttlMinutes' => app(EmailLoginOtpService::class)->ttlMinutes(),
+        ]);
+    }
+
+    public function store(VerifyEmailOtpRequest $request, EmailLoginOtpService $otpService): RedirectResponse
+    {
+        $user = PendingEmailOtp::user();
+        if (! $user) {
+            return redirect()->route('marketplace.login')
+                ->withErrors(['email' => 'Your verification session expired. Please sign in again.']);
+        }
+
+        if (! $otpService->verify($user, $request->string('code')->toString())) {
+            return back()
+                ->withErrors(['code' => 'That code is invalid or has expired. Request a new code if needed.']);
+        }
+
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        $remember = PendingEmailOtp::remember();
+        PendingEmailOtp::clear();
+
+        Auth::login($user->fresh(), $remember);
+        $request->session()->regenerate();
+
+        return redirect()->intended(route('marketplace.account'))
+            ->with('status', 'Email verified. Welcome to FODM Marketplace.');
+    }
+
+    public function resend(EmailLoginOtpService $otpService): RedirectResponse
+    {
+        $user = PendingEmailOtp::user();
+        if (! $user) {
+            return redirect()->route('marketplace.login')
+                ->withErrors(['email' => 'Your verification session expired. Please sign in again.']);
+        }
+
+        $otpService->issueAndSend($user);
+
+        return back()->with('status', 'A new code was sent to '.$user->email.'.');
+    }
+
+    public function cancel(): RedirectResponse
+    {
+        PendingEmailOtp::clear();
+
+        return redirect()->route('marketplace.login');
+    }
+}
