@@ -4,7 +4,7 @@
     @include('marketplace.partials.head')
     @include('marketplace.partials.page-transitions')
 </head>
-<body class="mp-body">
+<body class="mp-body @if (request()->routeIs('marketplace.products.index')) mp-products-browse @endif">
     @include('marketplace.partials.header')
 
     <main class="mp-main" id="main">

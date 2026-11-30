@@ -8,21 +8,99 @@
         ->except(['page', 'category', 'category_id'])
         ->filter(fn ($value) => $value !== null && $value !== '')
         ->all();
+
+    $mobileFilterParams = array_filter([
+        'q' => $query !== '' ? $query : null,
+        'category_id' => $filters['category_id'] ?? null,
+        'county_id' => $filters['county_id'] ?? null,
+        'condition' => $filters['condition'] ?? null,
+        'sort' => ($filters['sort'] ?? 'newest') !== 'newest' ? ($filters['sort'] ?? null) : null,
+    ], fn ($v) => $v !== null && $v !== '');
+
+    $mobileFiltersActive = count($mobileFilterParams) > ($query !== '' ? 1 : 0)
+        || (($filters['sort'] ?? 'newest') !== 'newest');
 @endphp
 
 @section('content')
-    <section class="mp-section">
-        <div class="mp-container">
-            <h1 class="mp-page-title">All products</h1>
-            <p class="mp-breadcrumb">
-                <a href="{{ route('marketplace.home') }}">Home</a> / Products
-                @if ($activeCategory)
-                    / {{ $activeCategory['name'] }}
-                @endif
-            </p>
+    <section class="mp-section mp-products-page">
+        <div class="mp-container mp-products-container">
+            <header class="mp-products-page-head">
+                <h1 class="mp-page-title">All products</h1>
+                <p class="mp-breadcrumb mp-products-breadcrumb">
+                    <a href="{{ route('marketplace.home') }}">Home</a> / Products
+                    @if ($activeCategory)
+                        / <span class="mp-products-breadcrumb-current">{{ $activeCategory['name'] }}</span>
+                    @endif
+                </p>
+            </header>
 
             <div class="mp-products-layout">
-                <aside class="mp-products-sidebar" aria-label="Browse by category">
+                <div class="mp-products-main">
+                    <div class="mp-products-mobile-toolbar">
+                        <form
+                            id="mp-products-filter-form"
+                            action="{{ route('marketplace.products.index') }}"
+                            method="get"
+                            class="mp-filter-bar mp-filter-bar--live"
+                            data-results-url="{{ route('marketplace.products.results') }}"
+                        >
+                            <input type="hidden" name="category_id" id="mp-filter-category-id" value="{{ $filters['category_id'] ?? '' }}">
+                            <input type="hidden" name="county_id" id="mp-filter-county-id" value="{{ $filters['county_id'] ?? '' }}">
+                            <input type="hidden" name="condition" id="mp-filter-condition" value="{{ $filters['condition'] ?? '' }}">
+                            <input type="hidden" name="sort" id="mp-filter-sort" value="{{ $filters['sort'] ?? 'newest' }}">
+
+                            <div class="mp-products-toolbar-search-row">
+                                <input
+                                    type="search"
+                                    name="q"
+                                    class="mp-input mp-products-search"
+                                    value="{{ $query }}"
+                                    placeholder="Search products"
+                                    autocomplete="off"
+                                    enterkeyhint="search"
+                                >
+                                <a
+                                    href="{{ route('marketplace.products.filters', $mobileFilterParams) }}"
+                                    class="mp-btn mp-btn-outline mp-products-filter-btn {{ $mobileFiltersActive ? 'is-active' : '' }}"
+                                    data-mp-products-filter-link
+                                >
+                                    <svg class="mp-products-filter-btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="2" rx="1"/>
+                                        <rect x="6" y="11" width="12" height="2" rx="1"/>
+                                        <rect x="9" y="17" width="6" height="2" rx="1"/>
+                                    </svg>
+                                    Filter
+                                </a>
+                            </div>
+
+                            <div class="mp-products-filter-fields-desktop" aria-label="Refine results">
+                                <select data-mp-filter-sync="county_id" class="mp-input mp-products-filter-select mp-products-filter-select--desktop" aria-label="County">
+                                    <option value="">All counties</option>
+                                    @foreach ($counties as $county)
+                                        <option value="{{ $county->id }}" @selected(($filters['county_id'] ?? '') == $county->id)>{{ $county->name }}</option>
+                                    @endforeach
+                                </select>
+                                <select data-mp-filter-sync="condition" class="mp-input mp-products-filter-select mp-products-filter-select--desktop" aria-label="Condition">
+                                    <option value="">Any condition</option>
+                                    @foreach ($conditions as $condition)
+                                        <option value="{{ $condition->value }}" @selected(($filters['condition'] ?? '') === $condition->value)>{{ $condition->label() }}</option>
+                                    @endforeach
+                                </select>
+                                <select data-mp-filter-sync="sort" class="mp-input mp-products-filter-select mp-products-filter-select--desktop" aria-label="Sort by">
+                                    <option value="newest" @selected(($filters['sort'] ?? 'newest') === 'newest')>Newest</option>
+                                    <option value="price_asc" @selected(($filters['sort'] ?? '') === 'price_asc')>Price: low to high</option>
+                                    <option value="price_desc" @selected(($filters['sort'] ?? '') === 'price_desc')>Price: high to low</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="mp-products-results" class="mp-products-results" aria-live="polite" aria-busy="false">
+                        @include('marketplace.browse.partials.products-listings-results', ['listings' => $listings])
+                    </div>
+                </div>
+
+                <aside class="mp-products-sidebar mp-products-sidebar--desktop" aria-label="Browse by category">
                     <h2 class="mp-products-sidebar-title">Categories</h2>
                     <nav class="mp-products-category-list">
                         <a
@@ -65,44 +143,6 @@
                         @endforeach
                     </nav>
                 </aside>
-
-                <div class="mp-products-main">
-                    <form
-                        id="mp-products-filter-form"
-                        action="{{ route('marketplace.products.index') }}"
-                        method="get"
-                        class="mp-filter-bar mp-filter-bar--live"
-                        data-results-url="{{ route('marketplace.products.results') }}"
-                    >
-                        @if (! empty($filters['category_id']))
-                            <input type="hidden" name="category_id" value="{{ $filters['category_id'] }}">
-                        @elseif (! empty($filters['category']))
-                            <input type="hidden" name="category" value="{{ $filters['category'] }}">
-                        @endif
-                        <input type="search" name="q" class="mp-input" value="{{ $query }}" placeholder="Search listings">
-                        <select name="county_id" class="mp-input">
-                            <option value="">All counties</option>
-                            @foreach ($counties as $county)
-                                <option value="{{ $county->id }}" @selected(($filters['county_id'] ?? '') == $county->id)>{{ $county->name }}</option>
-                            @endforeach
-                        </select>
-                        <select name="condition" class="mp-input">
-                            <option value="">Any condition</option>
-                            @foreach ($conditions as $condition)
-                                <option value="{{ $condition->value }}" @selected(($filters['condition'] ?? '') === $condition->value)>{{ $condition->label() }}</option>
-                            @endforeach
-                        </select>
-                        <select name="sort" class="mp-input">
-                            <option value="newest" @selected(($filters['sort'] ?? 'newest') === 'newest')>Newest</option>
-                            <option value="price_asc" @selected(($filters['sort'] ?? '') === 'price_asc')>Price: low to high</option>
-                            <option value="price_desc" @selected(($filters['sort'] ?? '') === 'price_desc')>Price: high to low</option>
-                        </select>
-                    </form>
-
-                    <div id="mp-products-results" class="mp-products-results" aria-live="polite" aria-busy="false">
-                        @include('marketplace.browse.partials.products-listings-results', ['listings' => $listings])
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -110,4 +150,5 @@
 
 @push('scripts')
     @include('marketplace.browse.partials.products-live-filter-script')
+    @include('marketplace.browse.partials.products-scroll-chrome-script')
 @endpush

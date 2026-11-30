@@ -32,6 +32,7 @@ Route::name('marketplace.')->group(function () {
 
     Route::get('/products', [ListingBrowseController::class, 'index'])->name('products.index');
     Route::get('/products/results', [ListingBrowseController::class, 'results'])->name('products.results');
+    Route::get('/products/filters', [ListingBrowseController::class, 'filters'])->name('products.filters');
     Route::get('/categories', [ListingBrowseController::class, 'categories'])->name('categories.index');
     Route::get('/categories/{slug}', [ListingBrowseController::class, 'category'])->name('categories.show');
     Route::get('/products/{slug}', [ListingBrowseController::class, 'show'])->name('products.show');

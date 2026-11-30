@@ -80,6 +80,31 @@ class ListingBrowseController extends Controller
         ]);
     }
 
+    public function filters(Request $request): View
+    {
+        $categoryRef = (string) ($request->query('category_id') ?? $request->query('category') ?? '');
+        $activeCategory = null;
+        if ($categoryRef !== '') {
+            $catalogue = app(CategoryCatalogue::class);
+            $activeCategory = $catalogue->node($categoryRef)
+                ? ['id' => $categoryRef, 'name' => $catalogue->categoryName($categoryRef) ?? $categoryRef]
+                : null;
+        }
+
+        $categories = CategoryCatalog::rootsForViews()
+            ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values();
+
+        return view('marketplace.browse.products-filters', [
+            'query' => $request->query('q', ''),
+            'counties' => County::query()->active()->ordered()->get(),
+            'conditions' => ListingCondition::cases(),
+            'filters' => $request->only(['category', 'category_id', 'county_id', 'condition', 'sort']),
+            'categories' => $categories,
+            'activeCategory' => $activeCategory,
+        ]);
+    }
+
     public function categories(): View
     {
         return view('marketplace.browse.categories-index', [

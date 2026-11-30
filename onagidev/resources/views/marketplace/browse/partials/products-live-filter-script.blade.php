@@ -9,14 +9,37 @@
     var resultsUrl = form.getAttribute('data-results-url') || '';
     var indexUrl = form.getAttribute('action') || window.location.pathname;
     var searchInput = form.querySelector('input[name="q"]');
+    var filterLink = form.querySelector('[data-mp-products-filter-link]');
     var debounceTimer = null;
     var requestId = 0;
     var DEBOUNCE_MS = 320;
 
+    function hiddenFor(key) {
+        return form.querySelector('input[name="' + key + '"]');
+    }
+
+    function syncSelectsFromHidden() {
+        form.querySelectorAll('[data-mp-filter-sync]').forEach(function (sel) {
+            var key = sel.getAttribute('data-mp-filter-sync');
+            var hidden = hiddenFor(key);
+            if (hidden) {
+                sel.value = hidden.value || (key === 'sort' ? 'newest' : '');
+            }
+        });
+    }
+
+    function syncHiddenFromSelect(sel) {
+        var key = sel.getAttribute('data-mp-filter-sync');
+        var hidden = hiddenFor(key);
+        if (hidden) {
+            hidden.value = sel.value;
+        }
+    }
+
     function buildParams(page) {
         var params = new URLSearchParams(new FormData(form));
         params.forEach(function (value, key) {
-            if (value === '') {
+            if (value === '' || (key === 'sort' && value === 'newest')) {
                 params.delete(key);
             }
         });
@@ -34,6 +57,15 @@
         if (window.location.pathname + window.location.search !== next) {
             window.history.replaceState(null, '', next);
         }
+    }
+
+    function updateFilterLink() {
+        if (!filterLink || !filterLink.href) {
+            return;
+        }
+        var base = filterLink.href.split('?')[0];
+        var params = buildParams();
+        filterLink.href = params.toString() ? base + '?' + params.toString() : base;
     }
 
     function afterInject() {
@@ -76,6 +108,7 @@
                 }
                 results.innerHTML = data.html || '';
                 syncUrl(params);
+                updateFilterLink();
                 afterInject();
             })
             .catch(function () {
@@ -98,6 +131,9 @@
         }, DEBOUNCE_MS);
     }
 
+    syncSelectsFromHidden();
+    updateFilterLink();
+
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         window.clearTimeout(debounceTimer);
@@ -105,11 +141,16 @@
     });
 
     if (searchInput) {
-        searchInput.addEventListener('input', scheduleFetch);
+        searchInput.addEventListener('input', function () {
+            updateFilterLink();
+            scheduleFetch();
+        });
     }
 
-    form.querySelectorAll('select').forEach(function (sel) {
+    form.querySelectorAll('[data-mp-filter-sync]').forEach(function (sel) {
         sel.addEventListener('change', function () {
+            syncHiddenFromSelect(sel);
+            updateFilterLink();
             window.clearTimeout(debounceTimer);
             fetchResults(1);
         });
