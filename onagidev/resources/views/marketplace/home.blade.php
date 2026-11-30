@@ -23,18 +23,16 @@
                 {{ config('marketplace.name') }}
             </p>
 
-            <div class="mp-hero-search">
-                <form action="{{ route('marketplace.products.index') }}" method="get" class="mp-hero-search-form">
-                    <input
-                        type="search"
-                        name="q"
-                        class="mp-input"
-                        placeholder="What are you looking for?"
-                        aria-label="Search products"
-                        enterkeyhint="search"
-                    >
-                </form>
-            </div>
+            <form action="{{ route('marketplace.products.index') }}" method="get" class="mp-hero-search-form">
+                <input
+                    type="search"
+                    name="q"
+                    class="mp-input"
+                    placeholder="What are you looking for?"
+                    aria-label="Search products"
+                    enterkeyhint="search"
+                >
+            </form>
         </div>
     </section>
 

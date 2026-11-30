@@ -438,23 +438,12 @@
         font-size: 1rem;
         margin-bottom: 1.75rem;
     }
-    .mp-hero-search {
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
-        background: rgba(255,255,255,0.06);
-        border: 1px solid rgba(255,255,255,0.12);
-        border-radius: var(--mp-radius-lg);
-        padding: 1rem;
-    }
-    @media (min-width: 640px) {
-        .mp-hero-search { flex-direction: row; align-items: center; }
-    }
     .mp-hero-search-form {
         display: block;
         width: 100%;
+        max-width: 32rem;
     }
-    .mp-hero-search .mp-input {
+    .mp-hero-search-form .mp-input {
         background: #fff;
         width: 100%;
     }

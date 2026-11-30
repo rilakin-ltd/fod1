@@ -206,7 +206,7 @@
         color: #ffffff;
     }
 
-    html[data-theme='dark'] .mp-hero-search .mp-input {
+    html[data-theme='dark'] .mp-hero-search-form .mp-input {
         background: #ffffff;
         color: #1b4332;
     }
