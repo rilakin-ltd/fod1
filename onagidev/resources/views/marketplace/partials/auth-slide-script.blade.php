@@ -7,6 +7,7 @@
 
         var signInPane = document.getElementById('mpAuthSignIn');
         var signUpPane = document.getElementById('mpAuthSignUp');
+        var mobileHero = document.querySelector('.mp-auth-mobile-hero');
         var loginUrl = card.dataset.loginUrl;
         var registerUrl = card.dataset.registerUrl;
         var animating = false;
@@ -26,6 +27,9 @@
             }
             if (signUpPane) {
                 signUpPane.setAttribute('aria-hidden', isSignUp ? 'false' : 'true');
+            }
+            if (mobileHero) {
+                mobileHero.classList.toggle('is-register', isSignUp);
             }
 
             if (updateHistory !== false) {
@@ -65,5 +69,9 @@
                 : (window.location.pathname.indexOf('register') !== -1 ? 'register' : 'login');
             setAuthMode(mode, false);
         });
+
+        if (mobileHero) {
+            mobileHero.classList.toggle('is-register', card.getAttribute('data-auth-mode') === 'register');
+        }
     })();
 </script>

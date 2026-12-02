@@ -1350,6 +1350,34 @@
         white-space: nowrap;
         border: 0;
     }
+    .mp-auth-mobile-layout {
+        width: 100%;
+        display: contents;
+    }
+    .mp-auth-mobile-hero {
+        display: none;
+    }
+    .mp-auth-field-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .mp-auth-oauth-divider-mobile {
+        display: none;
+    }
+    .mp-auth-submit-btn {
+        margin-top: 0.25rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 800;
+        font-size: 0.82rem;
+    }
     .mp-auth-page {
         position: relative;
         flex: 1;
@@ -1479,14 +1507,82 @@
         }
     }
     @media (max-width: 767px) {
+        .mp-body--auth .mp-header,
+        .mp-body--auth .mp-mobile-nav,
+        .mp-body--auth .mp-footer {
+            display: none;
+        }
+        .mp-body--auth .mp-main {
+            padding-top: 0;
+        }
+        .mp-body--auth .mp-page-shell {
+            min-height: 100dvh;
+        }
+        .mp-auth-page {
+            padding: 0;
+            align-items: stretch;
+            background: var(--mp-auth-hero-bg, var(--mp-midnight));
+        }
+        .mp-auth-deco {
+            display: none;
+        }
+        .mp-auth-mobile-layout {
+            display: flex;
+            flex-direction: column;
+            min-height: 100dvh;
+            width: 100%;
+        }
+        .mp-auth-mobile-hero {
+            display: block;
+            flex: 0 0 auto;
+            padding: calc(env(safe-area-inset-top, 0px) + 2.25rem) 1.5rem 3.75rem;
+            color: var(--mp-white);
+            position: relative;
+        }
+        .mp-auth-mobile-hero-pane {
+            display: none;
+        }
+        .mp-auth-mobile-hero:not(.is-register) .mp-auth-mobile-hero-pane--login,
+        .mp-auth-mobile-hero.is-register .mp-auth-mobile-hero-pane--register {
+            display: block;
+        }
+        .mp-auth-mobile-brand {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--mp-auth-hero-muted, rgba(255, 255, 255, 0.55));
+            margin: 0 0 1.25rem;
+        }
+        .mp-auth-mobile-headline {
+            font-size: clamp(2.1rem, 9vw, 2.65rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin: 0;
+            text-align: left;
+            color: var(--mp-auth-hero-text, #ffffff);
+        }
+        .mp-auth-page-inner {
+            flex: 1 1 auto;
+            width: 100%;
+            max-width: none;
+            padding: 0;
+            margin-top: -2.25rem;
+        }
         .mp-auth-card {
             min-height: 0;
             display: flex;
             flex-direction: column;
+            width: 100%;
+            max-width: none;
+            background: var(--mp-auth-sheet-bg, var(--mp-white));
+            color: var(--mp-auth-sheet-text, var(--mp-slate));
+            border-radius: 28px 28px 0 0;
+            box-shadow: 0 -12px 44px rgba(8, 28, 21, 0.18);
         }
         .mp-auth-form-container {
-            padding: 2.25rem 1.75rem 2rem;
-            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 2rem 1.5rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
         .mp-auth-form-container--sign-in {
             display: block;
@@ -1501,28 +1597,110 @@
             display: block;
         }
         .mp-auth-overlay-wrap {
-            order: -1;
-            background: var(--mp-emerald);
-            color: var(--mp-white);
-            padding: 2rem 1.5rem;
+            display: none;
+        }
+        .mp-auth-form-title--desktop,
+        .mp-auth-form-hint--desktop {
+            display: none;
+        }
+        .mp-auth-card-form-inner {
+            max-width: none;
+        }
+        .mp-auth-field-label {
+            position: static;
+            width: auto;
+            height: auto;
+            margin: 0 0 0.35rem;
+            padding: 0;
+            overflow: visible;
+            clip: auto;
+            white-space: normal;
+            border: 0;
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--mp-auth-label, var(--mp-emerald-dark, var(--mp-midnight)));
+        }
+        .mp-field--auth {
+            margin-bottom: 1.1rem;
+        }
+        .mp-field--auth .mp-input-icon-wrap {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            border-bottom: 1.5px solid var(--mp-auth-field-border, var(--mp-border));
+            margin-bottom: 0;
+            box-shadow: none;
+        }
+        .mp-field--auth .mp-input-icon-wrap:focus-within {
+            border-bottom-color: var(--mp-auth-icon, var(--mp-emerald));
+            box-shadow: none;
+            background: transparent;
+        }
+        .mp-field--auth .mp-input-icon {
+            order: 2;
+            padding-left: 0.35rem;
+            padding-right: 0.15rem;
+            color: var(--mp-auth-icon, var(--mp-emerald));
+        }
+        .mp-field--auth .mp-input--auth {
+            padding: 0.65rem 0 0.75rem;
+            font-size: 0.95rem;
+            color: var(--mp-auth-sheet-text, var(--mp-slate));
+        }
+        .mp-field--auth .mp-password-wrap .mp-password-toggle {
+            margin-right: 0;
+        }
+        .mp-phone-composite--auth {
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid var(--mp-auth-field-border, var(--mp-border));
+            border-radius: 0;
+            margin-bottom: 0;
+        }
+        .mp-phone-composite--auth:focus-within {
+            border-bottom-color: var(--mp-auth-icon, var(--mp-emerald));
+            box-shadow: none;
+        }
+        .mp-check--auth {
+            margin: 0.25rem 0 1.25rem;
+            font-size: 0.85rem;
+        }
+        .mp-auth-submit-btn {
+            margin-top: 0.5rem;
+            padding-top: 0.95rem;
+            padding-bottom: 0.95rem;
+            border: none;
+            background: var(--mp-auth-btn-bg, var(--mp-slate));
+            color: var(--mp-auth-btn-text, #ffffff);
+            box-shadow: 0 8px 20px rgba(8, 28, 21, 0.18);
+        }
+        .mp-auth-submit-btn:hover {
+            background: var(--mp-auth-btn-hover-bg, var(--mp-emerald-dark, var(--mp-midnight)));
+            color: var(--mp-auth-btn-text, #ffffff);
+        }
+        .mp-auth-oauth-divider-desktop {
+            display: none;
+        }
+        .mp-auth-oauth-divider-mobile {
+            display: inline;
+        }
+        .mp-auth-oauth-divider {
+            margin: 1.35rem 0 0.85rem;
+            font-size: 0.8rem;
+            color: var(--mp-auth-sheet-muted, var(--mp-muted));
             text-align: center;
         }
-        .mp-auth-overlay-track {
-            display: block;
+        .mp-auth-switch--mobile {
+            margin-top: 1.25rem;
+            text-align: right;
+            font-size: 0.88rem;
+            color: var(--mp-auth-sheet-muted, var(--mp-muted));
         }
-        .mp-auth-overlay-pane {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .mp-auth-card--sign-up .mp-auth-overlay-pane:first-child,
-        .mp-auth-card:not(.mp-auth-card--sign-up) .mp-auth-overlay-pane:last-child {
-            display: flex;
-        }
-        .mp-auth-card--sign-up .mp-auth-overlay-pane:last-child,
-        .mp-auth-card:not(.mp-auth-card--sign-up) .mp-auth-overlay-pane:first-child {
-            display: none;
+        .mp-auth-switch--mobile .mp-auth-link-btn {
+            text-decoration: none;
+            font-weight: 800;
+            color: var(--mp-auth-accent-link, var(--mp-emerald-dark, var(--mp-midnight)));
         }
     }
     @media (prefers-reduced-motion: reduce) {

@@ -14,7 +14,7 @@
 @endphp
 
 <div class="mp-field {{ $isAuth ? 'mp-field--auth' : '' }}">
-    <label class="{{ $isAuth ? 'mp-sr-only' : '' }}" for="{{ $id }}">{{ $label }}</label>
+    <label class="{{ $isAuth ? 'mp-auth-field-label' : '' }}" for="{{ $id }}">{{ $label }}</label>
     <div class="mp-input-icon-wrap mp-password-wrap">
         @if ($isAuth)
             <span class="mp-input-icon" aria-hidden="true">

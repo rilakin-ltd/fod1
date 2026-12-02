@@ -28,7 +28,7 @@
 @endphp
 
 <div class="mp-field mp-phone-field {{ $variant === 'auth' ? 'mp-field--auth' : '' }}">
-    <label class="{{ $variant === 'auth' ? 'mp-sr-only' : '' }}" for="{{ $nationalId }}">
+    <label class="{{ $variant === 'auth' ? 'mp-auth-field-label' : '' }}" for="{{ $nationalId }}">
         {{ $label }}@if ($required && $variant !== 'auth') @include('marketplace.partials.required-mark') @endif
     </label>
 

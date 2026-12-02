@@ -1,7 +1,7 @@
 @props(['label' => 'Continue with Google'])
 
 <div class="mp-auth-oauth">
-    <p class="mp-auth-oauth-divider" role="presentation"><span>or</span></p>
+    <p class="mp-auth-oauth-divider" role="presentation"><span class="mp-auth-oauth-divider-desktop">or</span><span class="mp-auth-oauth-divider-mobile">Continue with</span></p>
     <a href="{{ route('marketplace.auth.google.redirect', [], true) }}" class="mp-btn mp-btn-google mp-btn-block">
         <span class="mp-btn-google-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">

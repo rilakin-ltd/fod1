@@ -16,7 +16,7 @@
 @endphp
 
 <div class="mp-field mp-field--auth">
-    <label class="mp-sr-only" for="{{ $id }}">{{ $label }}</label>
+    <label class="mp-auth-field-label" for="{{ $id }}">{{ $label }}</label>
     <div class="mp-input-icon-wrap">
         <span class="mp-input-icon" aria-hidden="true">
             <i data-lucide="{{ $icon }}"></i>
