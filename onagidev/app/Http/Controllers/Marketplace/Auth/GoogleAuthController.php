@@ -81,7 +81,10 @@ class GoogleAuthController extends Controller
                 'phone' => null,
                 'password' => Hash::make(Str::password(32)),
             ]);
-            $user->forceFill(['role' => UserRole::Buyer])->save();
+            $user->forceFill([
+                'role' => UserRole::Buyer,
+                'email_verified_at' => now(),
+            ])->save();
 
             $this->importGoogleAvatar($user, $googleUser);
         }
@@ -111,6 +114,7 @@ class GoogleAuthController extends Controller
 
         if (strcasecmp($user->email, $email) === 0) {
             $user->email = $email;
+            $user->email_verified_at = $user->email_verified_at ?? now();
         }
 
         $user->save();
