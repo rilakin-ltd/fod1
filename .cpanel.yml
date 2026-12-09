@@ -3,6 +3,7 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home6/onagidev/repositories/fod1/onagidev
     - export WEBROOT=/home6/onagidev/public_html
+    - /bin/echo ok > $WEBROOT/cpanel-docroot-ping.txt
     - export PATH=/usr/local/bin:/bin:/usr/bin
     - test -f $DEPLOYPATH/artisan || (/bin/echo "DEPLOYPATH wrong: artisan missing" && exit 1)
     - test -f $DEPLOYPATH/.env || (/bin/echo "Create onagidev/.env on server before deploy" && exit 1)
