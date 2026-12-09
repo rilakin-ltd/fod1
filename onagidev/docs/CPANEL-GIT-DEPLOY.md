@@ -13,7 +13,7 @@ git push origin main
 
 | Step | Action |
 |------|--------|
-| Document root | HostPinacle often **locks** the domain to **`public_html`** (not changeable). Deploy copies a **bridge** `index.php` + `.htaccess` into `public_html` that boots Laravel from `repositories/fod1/onagidev` (see `deploy/hostpinacle/bridge-index.php`). Run **Deploy HEAD commit** after every pull. |
+| Document root | HostPinacle often **locks** the domain to **`public_html`**. Deploy copies `deploy/hostpinacle/public_html-index.php` → `public_html/index.php` (full Laravel bootstrap, not a one-line `require`). |
 | Database | cPanel MySQL → credentials in server `.env` |
 | `.env` | Copy from `.env.example`; set `APP_KEY` (or let deploy generate), `DB_*`, mail, `DOMAIN_ROUTING=true`, `APP_URL=https://onagidev.net` |
 | No edits in clone | Change **only** `.env` and `storage/` inside the repo — editing tracked PHP/views causes a **dirty tree** and disables Deploy |

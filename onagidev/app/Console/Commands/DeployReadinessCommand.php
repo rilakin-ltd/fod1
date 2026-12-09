@@ -28,10 +28,10 @@ class DeployReadinessCommand extends Command
             $failures[] = 'Missing fod1/.cpanel.yml at Git repository root (required for Deploy HEAD commit)';
         }
 
-        if (! File::isFile(base_path('deploy/hostpinacle/bridge-index.php'))) {
-            $failures[] = 'Missing deploy/hostpinacle/bridge-index.php (required when docroot is public_html)';
+        if (! File::isFile(base_path('deploy/hostpinacle/public_html-index.php'))) {
+            $failures[] = 'Missing deploy/hostpinacle/public_html-index.php (required when docroot is public_html)';
         } else {
-            $this->components->info('public_html bridge index template present');
+            $this->components->info('public_html index template present');
         }
 
         $htaccess = public_path('.htaccess');

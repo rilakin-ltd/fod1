@@ -15,7 +15,7 @@ deployment:
     - /usr/local/bin/php $DEPLOYPATH/artisan marketplace:validate-category-catalogue --warm-cache
     - /usr/local/bin/php $DEPLOYPATH/artisan optimize --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan event:cache
-    - /bin/cp -f $DEPLOYPATH/public/.htaccess $WEBROOT/.htaccess
-    - /bin/sed "s|__LARAVEL_ROOT__|$DEPLOYPATH|g" $DEPLOYPATH/deploy/hostpinacle/bridge-index.php > $WEBROOT/index.php
+    - /bin/sed "s|__LARAVEL_ROOT__|$DEPLOYPATH|g" $DEPLOYPATH/deploy/hostpinacle/public_html-index.php > $WEBROOT/index.php
+    - /bin/cp -f $DEPLOYPATH/deploy/hostpinacle/public_html.htaccess $WEBROOT/.htaccess
     - /bin/ln -sfn $DEPLOYPATH/storage/app/public $WEBROOT/storage
     - /bin/date >> $DEPLOYPATH/storage/logs/cpanel-deploy.log
