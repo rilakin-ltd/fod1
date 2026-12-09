@@ -78,7 +78,11 @@ class DeployReadinessCommand extends Command
         }
 
         $this->newLine();
-        $this->line('Server before first Deploy: create onagidev/.env, set APP_KEY, DB_*, DOMAIN_ROUTING=true, APP_URL=https://onagidev.net');
+        $this->line('Server: onagidev/.env + document root → …/onagidev/public (see docs/CPANEL-GIT-DEPLOY.md)');
+
+        if ($failures === []) {
+            $this->line('Production URLs when DOMAIN_ROUTING=true: marketplace https://onagidev.net/ (not /marketplace); landing https://www.onagidev.net/');
+        }
 
         return $this->option('fail') ? self::FAILURE : self::SUCCESS;
     }
