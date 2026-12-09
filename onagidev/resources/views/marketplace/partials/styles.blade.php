@@ -1434,6 +1434,9 @@
         transition-duration: 0.65s;
     }
     @media (min-width: 768px) {
+        .mp-auth-card {
+            max-height: min(640px, calc(100dvh - 7rem));
+        }
         .mp-auth-form-container {
             position: absolute;
             top: 0;
@@ -1442,9 +1445,25 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2.5rem 2rem;
+            padding: 2rem 2rem 2.5rem;
+            overflow-x: hidden;
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1);
             will-change: transform, opacity;
+        }
+        .mp-auth-form-container::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+        .mp-auth-form-container--sign-up {
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+        .mp-auth-form-container--sign-up .mp-auth-card-form-inner {
+            padding-bottom: 0.5rem;
         }
         .mp-auth-form-container--sign-in {
             left: 0;
