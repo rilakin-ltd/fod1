@@ -29,6 +29,15 @@ use App\Http\Controllers\Deploy\RunController;
 use App\Http\Controllers\Marketplace\SellerOnboardingController;
 use Illuminate\Support\Facades\Route;
 
+// Production apex hosts marketplace at /, not /marketplace (local XAMPP uses the prefix instead).
+if (config('domains.routing_enabled')) {
+    Route::get('/marketplace/{path?}', function (?string $path = null) {
+        $path = trim((string) $path, '/');
+
+        return redirect($path === '' ? '/' : '/'.$path, 301);
+    })->where('path', '.*');
+}
+
 Route::name('marketplace.')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
 
