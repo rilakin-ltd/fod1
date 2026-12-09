@@ -25,6 +25,7 @@ use App\Http\Controllers\Marketplace\Seller\ListingController as SellerListingCo
 use App\Http\Controllers\Marketplace\Seller\ShopBrandingController;
 use App\Http\Controllers\Marketplace\Seller\TeamController;
 use App\Http\Controllers\Marketplace\Seller\WorkspaceController;
+use App\Http\Controllers\Deploy\RunController;
 use App\Http\Controllers\Marketplace\SellerOnboardingController;
 use Illuminate\Support\Facades\Route;
 
@@ -158,6 +159,10 @@ Route::name('marketplace.')->group(function () {
             Route::post('/listings/{listing}/reject', [ListingModerationController::class, 'reject'])->name('listings.reject');
         });
     });
+
+    Route::post('/_deploy/run', RunController::class)
+        ->middleware('throttle:5,1')
+        ->name('deploy.run');
 
     /*
     | Public storefront — must stay last (single-segment seller slug).

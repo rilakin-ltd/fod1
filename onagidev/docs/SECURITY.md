@@ -6,6 +6,7 @@
 - **`/.env.example`** — production/cPanel template only (empty secrets).
 - **`/.env.local.example`** — localhost team template (XAMPP URLs, mail box names, local Google/Reverb). Put **mailbox passwords** in your private **`.env`** after copy; do not commit `.env`.
 - If a secret was committed to Git, **rotate it** in the provider and update `.env` / server only.
+- `DEPLOY_RUN_SECRET` — long random; protects `POST /_deploy/run` on production. Disable by leaving unset.
 
 ## Annual external penetration test
 

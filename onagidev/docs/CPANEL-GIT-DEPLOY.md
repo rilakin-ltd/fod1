@@ -1,23 +1,53 @@
-# cPanel Git — why Deploy is greyed out
+# cPanel Git deploy without a clean working tree
 
-**Deploy HEAD commit** stays inactive until **all** of this is true:
+cPanel only enables **Deploy HEAD commit** when the clone has a **clean working tree**. That rule cannot be turned off in Laravel.
 
-1. **`.cpanel.yml` is at the Git repo root** (`fod1/.cpanel.yml`), committed on GitHub, and present on the server after **Update from Remote**.
-2. **Checked-out branch** is `main` (Manage → Basic Information → Update).
-3. **Clean working tree** — no edited *tracked* files in the clone (common if you edited code in File Manager). Fix: HostPinacle **Terminal** → `cd` repo → `git status` → `git restore .` or re-clone.
+You can still run migrations after **Update from Remote** without Deploy.
 
-**Update from Remote** only pulls; **Deploy HEAD commit** runs `migrate` and the other tasks in `.cpanel.yml`.
+## Option A — HTTP deploy hook (recommended)
 
-## Without Terminal
+1. On the server `.env`, set a long random secret:
 
-If the tree is dirty and you have no shell:
+   ```env
+   DEPLOY_RUN_SECRET=your-long-random-string-here
+   ```
 
-1. Backup **`onagidev/.env`** (download from File Manager).
-2. Delete the repository in Git Version Control and clone again (public HTTPS URL).
-3. **Update from Remote**.
-4. Upload **`.env`** back into `…/fod1/onagidev/`.
-5. **Deploy HEAD commit** should be active if `.cpanel.yml` is at `fod1/` on GitHub.
+2. Push code, then **Update from Remote** on cPanel.
 
-## Push from laptop (auto-deploy alternative)
+3. Run migrations with a **POST** request (browser extension, Postman, or curl on your PC):
 
-If cPanel gives you a **clone/push URL** for the managed repo, `git push` to that remote can run `.cpanel.yml` via hook without the Deploy button (Ask HostPinacle for the URL).
+   **Production** (`DOMAIN_ROUTING=true`):
+
+   ```bash
+   curl -X POST "https://onagidev.net/_deploy/run" -H "X-Deploy-Token: your-long-random-string-here"
+   ```
+
+   **Local XAMPP**:
+
+   ```bash
+   curl -X POST "http://localhost/fod1/onagidev/public/marketplace/_deploy/run" -H "X-Deploy-Token: your-long-random-string-here"
+   ```
+
+   Success returns JSON with `ok: true` and migrate output. Wrong or missing token returns **404**.
+
+4. Throttled (5/min). Leave `DEPLOY_RUN_SECRET` empty locally unless you need to test.
+
+This does **not** require a clean Git tree or Terminal.
+
+## Option B — cPanel Cron (no button, no browser)
+
+**Advanced → Cron Jobs** → every 15 minutes (or after you pull):
+
+```bash
+/usr/local/bin/php /home6/onagidev/repositories/fod1/onagidev/artisan migrate --force --no-interaction
+```
+
+Adjust the path. Cron does not need a clean working tree.
+
+## Option C — Fix dirty tree at the source
+
+A dirty tree usually means **tracked files were edited inside the clone** (not `.env`, which is gitignored). Avoid editing app code on the server in File Manager; only change **`.env`** and **`storage/`**.
+
+## cPanel Deploy (when it works)
+
+If Deploy is active: **Update from Remote** → **Deploy HEAD commit** (`.cpanel.yml` in **`fod1/`** repo root).
