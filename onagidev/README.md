@@ -68,6 +68,17 @@ Marketplace config: `config/marketplace.php`. Domain URLs: `config/domains.php`.
 
 Controllers live under `app/Http/Controllers/Marketplace/`.
 
+### HostPinacle / cPanel deploy (Git button)
+
+The repo includes **`.cpanel.yml`** at the Laravel root (tracked in Git). cPanel runs its `deployment.tasks` after **Pull or Deploy**.
+
+1. In **Git Version Control → Manage Repository**, copy **Repository Path**.
+2. Edit `.cpanel.yml` and replace `DEPLOYPATH=/home/CPANEL_USER/repositories/onagidev` with that path (keep the variable on the `export` line).
+3. On the server, create `.env` from `.env.example`, run `php artisan key:generate` once, and `php artisan storage:link` once if needed.
+4. Each deploy runs: `composer install --no-dev`, **`migrate --force`**, category catalogue validation, and `optimize`.
+
+If deploy fails with “`.cpanel.yml` required”, ensure this file exists on the checked-out branch and there are no uncommitted changes on the server branch (cPanel requirement).
+
 ### Phase 1 (foundation)
 
 After configuring `.env` and database:
