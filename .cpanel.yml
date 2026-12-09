@@ -2,10 +2,13 @@
 # HostPinacle/cPanel deploy (repo root fod1 → Laravel in onagidev/).
 # Set DEPLOYPATH to match Git "Repository Path" + /onagidev
 # Create .env on the server via File Manager (copy from .env.example) before first Deploy.
+# cPanel: "Update from Remote" = git pull ONLY. Click "Deploy HEAD commit" to run migrate/artisan below.
 
 deployment:
   tasks:
     - export DEPLOYPATH=/home6/onagidev/repositories/fod1/onagidev
+    - /bin/mkdir -p $DEPLOYPATH/storage/logs
+    - /bin/date '+%Y-%m-%d %H:%M:%S cPanel deploy started' >> $DEPLOYPATH/storage/logs/cpanel-deploy.log
     - test -f $DEPLOYPATH/artisan || (echo "Wrong DEPLOYPATH — artisan not found" && exit 1)
     - test -f $DEPLOYPATH/.env || (echo "Create $DEPLOYPATH/.env in File Manager before deploy" && exit 1)
     - /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH || composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH
@@ -15,3 +18,4 @@ deployment:
     - /usr/local/bin/php $DEPLOYPATH/artisan marketplace:validate-category-catalogue --warm-cache
     - /usr/local/bin/php $DEPLOYPATH/artisan optimize
     - /usr/local/bin/php $DEPLOYPATH/artisan event:cache
+    - /bin/date '+%Y-%m-%d %H:%M:%S cPanel deploy finished (migrate + optimize)' >> $DEPLOYPATH/storage/logs/cpanel-deploy.log

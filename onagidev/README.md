@@ -70,14 +70,19 @@ Controllers live under `app/Http/Controllers/Marketplace/`.
 
 ### HostPinacle / cPanel deploy (Git button)
 
-The repo includes **`.cpanel.yml`** at the Laravel root (tracked in Git). cPanel runs its `deployment.tasks` after **Pull or Deploy**.
+The repo includes **`.cpanel.yml`** at the **Git repo root** (`fod1/`, not only `onagidev/`). cPanel runs `deployment.tasks` only when you **Deploy**, not when you pull.
 
-1. In **Git Version Control → Manage Repository**, copy **Repository Path**.
-2. Edit `.cpanel.yml` and replace `DEPLOYPATH=/home/CPANEL_USER/repositories/onagidev` with that path (keep the variable on the `export` line).
-3. On the server, create `.env` from `.env.example`, run `php artisan key:generate` once, and `php artisan storage:link` once if needed.
-4. Each deploy runs: `composer install --no-dev`, **`migrate --force`**, category catalogue validation, and `optimize`.
+**Two steps every release (Pull or Deploy tab):**
 
-If deploy fails with “`.cpanel.yml` required”, ensure this file exists on the checked-out branch and there are no uncommitted changes on the server branch (cPanel requirement).
+1. **Update from Remote** — downloads new commits from GitHub (code only).
+2. **Deploy HEAD commit** — runs `.cpanel.yml`: `composer install`, **`migrate --force`**, catalogue validate, `optimize`.
+
+If **Deploy HEAD commit** is missing or disabled: add `.cpanel.yml` at repo root, push to GitHub, ensure a clean working tree (no uncommitted edits on the server clone).
+
+1. In **Git → Manage**, copy **Repository Path** (e.g. `/home6/onagidev/repositories/fod1`).
+2. Edit **`fod1/.cpanel.yml`**: `DEPLOYPATH=<that path>/onagidev`.
+3. Create **`.env`** on the server under `…/onagidev/` before the first deploy.
+4. After deploy, check **`storage/logs/cpanel-deploy.log`** on the server for timestamps.
 
 ### Phase 1 (foundation)
 
