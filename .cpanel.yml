@@ -1,16 +1,17 @@
 ---
-# cPanel runs this file from the Git repository root (fod1). Laravel lives in onagidev/.
-#
-# Set DEPLOYPATH to: <Repository Path from cPanel Git> + /onagidev
-# Example: /home/onagidev/repositories/fod1/onagidev
+# HostPinacle/cPanel deploy (repo root fod1 → Laravel in onagidev/).
+# Set DEPLOYPATH to match Git "Repository Path" + /onagidev
+# Create .env on the server via File Manager (copy from .env.example) before first Deploy.
 
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/onagidev/repositories/fod1/onagidev
-    - cd $DEPLOYPATH
-    - /usr/local/bin/php -r "if (! is_file('artisan')) { fwrite(STDERR, 'DEPLOYPATH must be the Laravel root (artisan not found). Use .../fod1/onagidev'.PHP_EOL); exit(1); }"
-    - /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction || composer install --no-dev --optimize-autoloader --no-interaction
-    - /usr/local/bin/php artisan migrate --force --no-interaction
-    - /usr/local/bin/php artisan marketplace:validate-category-catalogue --warm-cache
-    - /usr/local/bin/php artisan optimize
-    - /usr/local/bin/php artisan event:cache
+    - export DEPLOYPATH=/home6/onagidev/repositories/fod1/onagidev
+    - test -f $DEPLOYPATH/artisan || (echo "Wrong DEPLOYPATH — artisan not found" && exit 1)
+    - test -f $DEPLOYPATH/.env || (echo "Create $DEPLOYPATH/.env in File Manager before deploy" && exit 1)
+    - /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH || composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH
+    - grep -q '^APP_KEY=base64:' $DEPLOYPATH/.env || /usr/local/bin/php $DEPLOYPATH/artisan key:generate --force --no-interaction
+    - /usr/local/bin/php $DEPLOYPATH/artisan migrate --force --no-interaction
+    - /usr/local/bin/php $DEPLOYPATH/artisan storage:link --force --no-interaction 2>/dev/null || /usr/local/bin/php $DEPLOYPATH/artisan storage:link --no-interaction || true
+    - /usr/local/bin/php $DEPLOYPATH/artisan marketplace:validate-category-catalogue --warm-cache
+    - /usr/local/bin/php $DEPLOYPATH/artisan optimize
+    - /usr/local/bin/php $DEPLOYPATH/artisan event:cache

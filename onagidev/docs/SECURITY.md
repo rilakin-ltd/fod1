@@ -1,5 +1,11 @@
 # FODM Marketplace — Security operations
 
+## Secrets and `.env.example`
+
+- **`.env`** is gitignored; **never** put real API keys, OAuth secrets, or mail passwords in **`.env.example`** (the repo may be public).
+- If a secret was committed to Git, **rotate it** in the provider (Google Cloud, mail, Turnstile, etc.) and update server `.env` only.
+- Production values live in **cPanel File Manager** → `…/onagidev/.env`, not in GitHub.
+
 ## Annual external penetration test
 
 Schedule a **third-party penetration test at least once every 12 months** (or after major releases).
