@@ -2,6 +2,7 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home6/onagidev/repositories/fod1/onagidev
+    - export WEBROOT=/home6/onagidev/public_html
     - export PATH=/usr/local/bin:/bin:/usr/bin
     - test -f $DEPLOYPATH/artisan || (/bin/echo "DEPLOYPATH wrong: artisan missing" && exit 1)
     - test -f $DEPLOYPATH/.env || (/bin/echo "Create onagidev/.env on server before deploy" && exit 1)
@@ -13,4 +14,7 @@ deployment:
     - /usr/local/bin/php $DEPLOYPATH/artisan marketplace:validate-category-catalogue --warm-cache
     - /usr/local/bin/php $DEPLOYPATH/artisan optimize --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan event:cache
+    - /bin/cp -f $DEPLOYPATH/public/.htaccess $WEBROOT/.htaccess
+    - /bin/sed "s|__LARAVEL_ROOT__|$DEPLOYPATH|g" $DEPLOYPATH/deploy/hostpinacle/bridge-index.php > $WEBROOT/index.php
+    - /bin/ln -sfn $DEPLOYPATH/storage/app/public $WEBROOT/storage
     - /bin/date >> $DEPLOYPATH/storage/logs/cpanel-deploy.log

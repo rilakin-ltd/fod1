@@ -28,6 +28,12 @@ class DeployReadinessCommand extends Command
             $failures[] = 'Missing fod1/.cpanel.yml at Git repository root (required for Deploy HEAD commit)';
         }
 
+        if (! File::isFile(base_path('deploy/hostpinacle/bridge-index.php'))) {
+            $failures[] = 'Missing deploy/hostpinacle/bridge-index.php (required when docroot is public_html)';
+        } else {
+            $this->components->info('public_html bridge index template present');
+        }
+
         $htaccess = public_path('.htaccess');
         $htaccessBody = File::isReadable($htaccess) ? File::get($htaccess) : '';
         if (preg_match('/^\s*RewriteBase\s+\/fod1\/onagidev\/public\/?/m', $htaccessBody)) {
