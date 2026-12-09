@@ -145,7 +145,14 @@ class GoogleAuthController extends Controller
         $configuredHost = strtolower((string) parse_url($configured, PHP_URL_HOST));
 
         if ($requestHost !== '' && $configuredHost !== '' && $requestHost === $configuredHost) {
-            return $configured;
+            $configuredPath = rtrim((string) parse_url($configured, PHP_URL_PATH), '/');
+            $requestPath = rtrim((string) parse_url($fromRequest, PHP_URL_PATH), '/');
+
+            if ($configuredPath === $requestPath) {
+                return $configured;
+            }
+
+            return $fromRequest;
         }
 
         $loopbackHosts = ['localhost', '127.0.0.1', '[::1]'];

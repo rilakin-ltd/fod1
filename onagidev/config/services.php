@@ -40,7 +40,18 @@ return [
         'client_secret' => trim((string) env('GOOGLE_CLIENT_SECRET', '')),
         'redirect' => trim((string) env(
             'GOOGLE_REDIRECT_URI',
-            rtrim((string) env('APP_URL', 'http://localhost'), '/').'/marketplace/auth/google/callback',
+            (function (): string {
+                $base = rtrim((string) env('APP_URL', 'http://localhost'), '/');
+                $routing = filter_var(
+                    env('DOMAIN_ROUTING', env('APP_ENV') === 'production' ? 'true' : 'false'),
+                    FILTER_VALIDATE_BOOLEAN,
+                );
+                $path = $routing
+                    ? '/auth/google/callback'
+                    : '/'.trim((string) env('MARKETPLACE_PATH_PREFIX', 'marketplace'), '/').'/auth/google/callback';
+
+                return $base.$path;
+            })(),
         )),
     ],
 
