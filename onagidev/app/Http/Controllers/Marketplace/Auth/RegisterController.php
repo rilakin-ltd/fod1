@@ -36,7 +36,7 @@ class RegisterController extends Controller
         event(new Registered($user));
 
         $otpService->issueAndSend($user);
-        PendingEmailOtp::start($user, false);
+        PendingEmailOtp::start($user, false, PendingEmailOtp::PURPOSE_REGISTER);
 
         return redirect()
             ->route('marketplace.verify-email')

@@ -62,7 +62,7 @@ class AccountController extends Controller
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            PendingEmailOtp::start($fresh, false);
+            PendingEmailOtp::start($fresh, false, PendingEmailOtp::PURPOSE_EMAIL_CHANGE);
             $this->otpService->issueAndSend($fresh);
 
             return redirect()

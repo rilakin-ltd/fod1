@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Marketplace\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Marketplace\VerifyEmailOtpRequest;
+use App\Services\Marketplace\AccountLifecycleNotifier;
 use App\Services\Marketplace\EmailLoginOtpService;
 use App\Support\Marketplace\PendingEmailOtp;
 use Illuminate\Http\RedirectResponse;
@@ -27,7 +28,11 @@ class EmailOtpVerificationController extends Controller
         ]);
     }
 
-    public function store(VerifyEmailOtpRequest $request, EmailLoginOtpService $otpService): RedirectResponse
+    public function store(
+        VerifyEmailOtpRequest $request,
+        EmailLoginOtpService $otpService,
+        AccountLifecycleNotifier $lifecycle,
+    ): RedirectResponse
     {
         $user = PendingEmailOtp::user();
         if (! $user) {
@@ -46,10 +51,17 @@ class EmailOtpVerificationController extends Controller
 
         $user->forceFill(['email_verified_at' => now()])->save();
 
+        $sendWelcome = PendingEmailOtp::isRegistration();
         $remember = PendingEmailOtp::remember();
         PendingEmailOtp::clear();
 
-        Auth::login($user->fresh(), $remember);
+        $user = $user->fresh();
+
+        if ($sendWelcome) {
+            $lifecycle->welcomeNewAccount($user);
+        }
+
+        Auth::login($user, $remember);
         $request->session()->regenerate();
 
         return redirect()->intended(route('marketplace.account'))

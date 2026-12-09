@@ -18,7 +18,10 @@ if [[ ! -f vendor/autoload.php ]]; then
 fi
 
 PHP=/usr/local/bin/php
-grep -q '^APP_KEY=base64:' .env || $PHP artisan key:generate --force --no-interaction
+if ! grep -q '^APP_KEY=base64:' .env; then
+  echo "APP_KEY missing in .env — run: php artisan key:generate (once, on the server only)."
+  exit 1
+fi
 
 mkdir -p "$WEBROOT"
 sed "s|__LARAVEL_ROOT__|$DEPLOYPATH|g" deploy/hostpinacle/public_html-index.php > "$WEBROOT/index.php"

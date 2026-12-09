@@ -13,6 +13,8 @@
                 <div class="mp-alert mp-alert-success">{{ session('status') }}</div>
             @endif
 
+            @include('marketplace.account.partials.notifications', ['user' => $user])
+
             @include('marketplace.partials.profile-header', [
                 'profileUser' => $user,
                 'displayName' => $user->name,

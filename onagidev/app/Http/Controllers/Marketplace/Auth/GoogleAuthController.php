@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Marketplace\Auth;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Marketplace\AccountLifecycleNotifier;
 use App\Services\Marketplace\EmailLoginOtpService;
 use App\Services\Marketplace\UserProfileMediaUploader;
 use App\Support\Marketplace\PendingEmailOtp;
@@ -38,7 +39,7 @@ class GoogleAuthController extends Controller
             ->redirect();
     }
 
-    public function callback(EmailLoginOtpService $otpService): RedirectResponse
+    public function callback(EmailLoginOtpService $otpService, AccountLifecycleNotifier $lifecycle): RedirectResponse
     {
         if (! config('services.google.client_id') || ! config('services.google.client_secret')) {
             return redirect()->route('marketplace.login')
@@ -71,9 +72,12 @@ class GoogleAuthController extends Controller
             $user = User::query()->where('email', $email)->first();
         }
 
+        $isNewAccount = false;
+
         if ($user) {
             $this->linkGoogleAccount($user, $googleUser, $email);
         } else {
+            $isNewAccount = true;
             $user = User::query()->create([
                 'name' => $googleUser->getName() ?: 'Google user',
                 'email' => $email,
@@ -90,7 +94,13 @@ class GoogleAuthController extends Controller
         }
 
         if ($user->hasVerifiedEmail()) {
-            Auth::login($user->fresh(), true);
+            $user = $user->fresh();
+
+            if ($isNewAccount) {
+                $lifecycle->welcomeNewAccount($user);
+            }
+
+            Auth::login($user, true);
             request()->session()->regenerate();
 
             return redirect()->intended(route('marketplace.account'));

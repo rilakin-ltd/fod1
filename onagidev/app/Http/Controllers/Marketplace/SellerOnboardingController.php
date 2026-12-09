@@ -11,6 +11,7 @@ use App\Models\Constituency;
 use App\Models\County;
 use App\Models\MarketplaceSetting;
 use App\Models\SellerProfile;
+use App\Services\Marketplace\AccountLifecycleNotifier;
 use App\Support\Marketplace\KenyaLocationsSync;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -49,7 +50,7 @@ class SellerOnboardingController extends Controller
         ]);
     }
 
-    public function store(SellerOnboardingRequest $request): RedirectResponse
+    public function store(SellerOnboardingRequest $request, AccountLifecycleNotifier $lifecycle): RedirectResponse
     {
         $user = $request->user();
         if ($user->sellerProfile) {
@@ -60,7 +61,7 @@ class SellerOnboardingController extends Controller
         $sellerType = SellerType::from($request->string('seller_type')->toString());
         $usesPremises = $sellerType->usesPhysicalPremises();
 
-        SellerProfile::query()->create([
+        $sellerProfile = SellerProfile::query()->create([
             'user_id' => $user->id,
             'seller_type' => $sellerType,
             'display_name' => $request->string('display_name')->toString(),
@@ -86,6 +87,8 @@ class SellerOnboardingController extends Controller
             'role' => UserRole::Seller,
             'phone' => $request->string('phone')->toString(),
         ])->save();
+
+        $lifecycle->sellerShopCreated($user->fresh(), $sellerProfile, $autoActivate);
 
         return redirect()
             ->route('marketplace.account')

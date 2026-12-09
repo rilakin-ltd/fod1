@@ -6,6 +6,7 @@
 - **`/.env.example`** — production/cPanel template only (empty secrets).
 - **`/.env.local.example`** — localhost team template (XAMPP URLs, mail box names, local Google/Reverb). Put **mailbox passwords** in your private **`.env`** after copy; do not commit `.env`.
 - If a secret was committed to Git, **rotate it** in the provider and update `.env` / server only.
+- **HostPinacle pull/deploy** does not overwrite server `.env` or auto-rotate `APP_KEY` (see `docs/CPANEL-GIT-DEPLOY.md`). Only `.env.example` templates update from Git.
 - `DEPLOY_RUN_SECRET` — long random; protects `POST /_deploy/run` on production. Disable by leaving unset.
 
 ## Annual external penetration test

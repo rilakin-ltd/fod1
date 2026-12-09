@@ -112,7 +112,7 @@ return [
         ],
         'notification' => [
             'mailer' => 'smtp_notification',
-            'address' => env('MAIL_NOTIFICATION_ADDRESS', 'notification@onagidev.net'),
+            'address' => env('MAIL_NOTIFICATION_ADDRESS', 'notifications@onagidev.net'),
             'name' => env('MAIL_NOTIFICATION_NAME', 'FODM'),
         ],
         'inquiry' => [

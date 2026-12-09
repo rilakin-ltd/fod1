@@ -9,7 +9,7 @@ deployment:
     - test -f $DEPLOYPATH/.env || (/bin/echo "Create onagidev/.env on server before deploy" && exit 1)
     - /bin/mkdir -p $DEPLOYPATH/storage/framework/{cache,sessions,views} $DEPLOYPATH/storage/logs $DEPLOYPATH/bootstrap/cache
     - /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH || composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH
-    - grep -q '^APP_KEY=base64:' $DEPLOYPATH/.env || /usr/local/bin/php $DEPLOYPATH/artisan key:generate --force --no-interaction
+    - grep -q '^APP_KEY=base64:' $DEPLOYPATH/.env || (/bin/echo "APP_KEY missing in onagidev/.env — set secrets on the server only; deploy never overwrites .env" && exit 1)
     - /usr/local/bin/php $DEPLOYPATH/artisan migrate --force --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan storage:link --force --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan marketplace:validate-category-catalogue --warm-cache
