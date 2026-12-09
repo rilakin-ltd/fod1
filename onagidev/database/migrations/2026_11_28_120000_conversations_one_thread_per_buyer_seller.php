@@ -10,6 +10,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('conversations', function (Blueprint $table) {
+            $table->dropForeign(['listing_id']);
+            $table->dropForeign(['buyer_id']);
+            $table->dropForeign(['seller_profile_id']);
+        });
+
+        Schema::table('conversations', function (Blueprint $table) {
             $table->dropUnique(['buyer_id', 'listing_id']);
         });
 
@@ -41,14 +47,26 @@ return new class extends Migration
 
         Schema::table('conversations', function (Blueprint $table) {
             $table->unique(['buyer_id', 'seller_profile_id'], 'conversations_buyer_seller_unique');
+            $table->foreign('listing_id')->references('id')->on('listings')->cascadeOnDelete();
+            $table->foreign('buyer_id')->references('id')->on('users')->cascadeOnDelete();
+            $table->foreign('seller_profile_id')->references('id')->on('seller_profiles')->cascadeOnDelete();
         });
     }
 
     public function down(): void
     {
         Schema::table('conversations', function (Blueprint $table) {
+            $table->dropForeign(['listing_id']);
+            $table->dropForeign(['buyer_id']);
+            $table->dropForeign(['seller_profile_id']);
+        });
+
+        Schema::table('conversations', function (Blueprint $table) {
             $table->dropUnique('conversations_buyer_seller_unique');
             $table->unique(['buyer_id', 'listing_id']);
+            $table->foreign('listing_id')->references('id')->on('listings')->cascadeOnDelete();
+            $table->foreign('buyer_id')->references('id')->on('users')->cascadeOnDelete();
+            $table->foreign('seller_profile_id')->references('id')->on('seller_profiles')->cascadeOnDelete();
         });
     }
 };
