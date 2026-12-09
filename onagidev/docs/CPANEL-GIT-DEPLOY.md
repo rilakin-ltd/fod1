@@ -1,53 +1,48 @@
-# cPanel Git deploy without a clean working tree
+# HostPinacle deploy checklist
 
-cPanel only enables **Deploy HEAD commit** when the clone has a **clean working tree**. That rule cannot be turned off in Laravel.
-
-You can still run migrations after **Update from Remote** without Deploy.
-
-## Option A — HTTP deploy hook (recommended)
-
-1. On the server `.env`, set a long random secret:
-
-   ```env
-   DEPLOY_RUN_SECRET=your-long-random-string-here
-   ```
-
-2. Push code, then **Update from Remote** on cPanel.
-
-3. Run migrations with a **POST** request (browser extension, Postman, or curl on your PC):
-
-   **Production** (`DOMAIN_ROUTING=true`):
-
-   ```bash
-   curl -X POST "https://onagidev.net/_deploy/run" -H "X-Deploy-Token: your-long-random-string-here"
-   ```
-
-   **Local XAMPP**:
-
-   ```bash
-   curl -X POST "http://localhost/fod1/onagidev/public/marketplace/_deploy/run" -H "X-Deploy-Token: your-long-random-string-here"
-   ```
-
-   Success returns JSON with `ok: true` and migrate output. Wrong or missing token returns **404**.
-
-4. Throttled (5/min). Leave `DEPLOY_RUN_SECRET` empty locally unless you need to test.
-
-This does **not** require a clean Git tree or Terminal.
-
-## Option B — cPanel Cron (no button, no browser)
-
-**Advanced → Cron Jobs** → every 15 minutes (or after you pull):
+Run **locally** before every production push:
 
 ```bash
-/usr/local/bin/php /home6/onagidev/repositories/fod1/onagidev/artisan migrate --force --no-interaction
+cd onagidev
+php artisan deploy:readiness --fail
+php artisan test
+git push origin main
 ```
 
-Adjust the path. Cron does not need a clean working tree.
+## One-time server setup
 
-## Option C — Fix dirty tree at the source
+| Step | Action |
+|------|--------|
+| Document root | `…/repositories/fod1/onagidev/public` |
+| Database | cPanel MySQL → credentials in server `.env` |
+| `.env` | Copy from `.env.example`; set `APP_KEY` (or let deploy generate), `DB_*`, mail, `DOMAIN_ROUTING=true`, `APP_URL=https://onagidev.net` |
+| No edits in clone | Change **only** `.env` and `storage/` inside the repo — editing tracked PHP/views causes a **dirty tree** and disables Deploy |
 
-A dirty tree usually means **tracked files were edited inside the clone** (not `.env`, which is gitignored). Avoid editing app code on the server in File Manager; only change **`.env`** and **`storage/`**.
+## Release (clean tree — cPanel Deploy)
 
-## cPanel Deploy (when it works)
+1. **Update from Remote**
+2. **Deploy HEAD commit** — runs `fod1/.cpanel.yml` (composer, migrate, storage:link, optimize)
 
-If Deploy is active: **Update from Remote** → **Deploy HEAD commit** (`.cpanel.yml` in **`fod1/`** repo root).
+`.cpanel.yml` must live at **`fod1/.cpanel.yml`** on GitHub (not inside `onagidev/`).
+
+## Release (dirty tree or Deploy disabled)
+
+Set `DEPLOY_RUN_SECRET` in server `.env`, then after pull:
+
+```bash
+curl -X POST "https://onagidev.net/_deploy/run" -H "X-Deploy-Token: YOUR_SECRET"
+```
+
+## Clean working tree (so Deploy enables)
+
+cPanel requires **no modified tracked files** in the clone.
+
+**Without Terminal:** back up `onagidev/.env`, delete & re-clone the repo, pull, restore `.env`, avoid File Manager edits to application code.
+
+**With Terminal:** `cd` repo → `git status` → `git restore .` for mistaken edits.
+
+## Verify deploy
+
+- `storage/logs/cpanel-deploy.log` — new timestamp after Deploy  
+- Site loads at `https://onagidev.net`  
+- `/_deploy/run` or logs if migrate failed

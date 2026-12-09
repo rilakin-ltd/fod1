@@ -68,21 +68,11 @@ Marketplace config: `config/marketplace.php`. Domain URLs: `config/domains.php`.
 
 Controllers live under `app/Http/Controllers/Marketplace/`.
 
-### HostPinacle / cPanel deploy (Git button)
+### HostPinacle / cPanel deploy
 
-The repo includes **`.cpanel.yml`** at the **Git repo root** (`fod1/`, not only `onagidev/`). cPanel runs `deployment.tasks` only when you **Deploy**, not when you pull.
+Before push: `php artisan deploy:readiness --fail` (from `onagidev/`).
 
-**Two steps every release (Pull or Deploy tab):**
-
-1. **Update from Remote** — downloads new commits from GitHub (code only).
-2. **Deploy HEAD commit** — runs `.cpanel.yml`: `composer install`, **`migrate --force`**, catalogue validate, `optimize`.
-
-If **Deploy HEAD commit** is missing or disabled: add `.cpanel.yml` at repo root, push to GitHub, ensure a clean working tree (no uncommitted edits on the server clone).
-
-1. In **Git → Manage**, copy **Repository Path** (e.g. `/home6/onagidev/repositories/fod1`).
-2. Edit **`fod1/.cpanel.yml`**: `DEPLOYPATH=<that path>/onagidev`.
-3. Create **`.env`** on the server under `…/onagidev/` before the first deploy.
-4. After deploy, check **`storage/logs/cpanel-deploy.log`** on the server for timestamps.
+See **`docs/CPANEL-GIT-DEPLOY.md`** — `.cpanel.yml` at **`fod1/`** repo root, document root → `onagidev/public`, server `.env`, then **Update from Remote** + **Deploy HEAD commit** (requires clean Git tree).
 
 ### Phase 1 (foundation)
 

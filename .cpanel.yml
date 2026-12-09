@@ -2,13 +2,15 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home6/onagidev/repositories/fod1/onagidev
-    - /bin/mkdir -p $DEPLOYPATH/storage/logs
-    - test -f $DEPLOYPATH/artisan
-    - test -f $DEPLOYPATH/.env
-    - /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH
+    - export PATH=/usr/local/bin:/bin:/usr/bin
+    - test -f $DEPLOYPATH/artisan || (/bin/echo "DEPLOYPATH wrong: artisan missing" && exit 1)
+    - test -f $DEPLOYPATH/.env || (/bin/echo "Create onagidev/.env on server before deploy" && exit 1)
+    - /bin/mkdir -p $DEPLOYPATH/storage/framework/{cache,sessions,views} $DEPLOYPATH/storage/logs $DEPLOYPATH/bootstrap/cache
+    - /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH || composer install --no-dev --optimize-autoloader --no-interaction -d $DEPLOYPATH
+    - grep -q '^APP_KEY=base64:' $DEPLOYPATH/.env || /usr/local/bin/php $DEPLOYPATH/artisan key:generate --force --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan migrate --force --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan storage:link --force --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan marketplace:validate-category-catalogue --warm-cache
-    - /usr/local/bin/php $DEPLOYPATH/artisan optimize
+    - /usr/local/bin/php $DEPLOYPATH/artisan optimize --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan event:cache
     - /bin/date >> $DEPLOYPATH/storage/logs/cpanel-deploy.log

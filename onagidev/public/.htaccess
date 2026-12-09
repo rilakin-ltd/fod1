@@ -5,8 +5,8 @@
 
     RewriteEngine On
 
-    # XAMPP subdirectory install (adjust if your public path differs)
-    RewriteBase /fod1/onagidev/public/
+    # Production (docroot = this public/ folder): leave RewriteBase unset.
+    # Local XAMPP subdirectory: add  RewriteBase /fod1/onagidev/public/  (do not commit; see .env.local.example).
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
