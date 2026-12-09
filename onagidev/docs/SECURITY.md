@@ -2,9 +2,10 @@
 
 ## Secrets and `.env.example`
 
-- **`.env`** is gitignored; **never** put real API keys, OAuth secrets, or mail passwords in **`.env.example`** (the repo may be public).
-- If a secret was committed to Git, **rotate it** in the provider (Google Cloud, mail, Turnstile, etc.) and update server `.env` only.
-- Production values live in **cPanel File Manager** → `…/onagidev/.env`, not in GitHub.
+- **`.env`** and **`.env.local`** are gitignored.
+- **`/.env.example`** — production/cPanel template only (empty secrets).
+- **`/.env.local.example`** — localhost team template (XAMPP URLs, mail box names, local Google/Reverb). Put **mailbox passwords** in your private **`.env`** after copy; do not commit `.env`.
+- If a secret was committed to Git, **rotate it** in the provider and update `.env` / server only.
 
 ## Annual external penetration test
 
