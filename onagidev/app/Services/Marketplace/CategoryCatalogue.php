@@ -460,7 +460,7 @@ class CategoryCatalogue
      * @param  array<string, mixed>  $node
      * @return array<string, mixed>
      */
-    private function navigationPayload(array $node, bool $withCounts, bool $isAliasTarget = false): array
+    public function navigationPayload(array $node, bool $withCounts, bool $isAliasTarget = false): array
     {
         $id = (string) $node['id'];
 
