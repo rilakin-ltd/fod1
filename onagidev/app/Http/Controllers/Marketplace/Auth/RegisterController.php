@@ -30,7 +30,10 @@ class RegisterController extends Controller
             'phone' => $request->string('phone')->toString(),
             'password' => $request->string('password')->toString(),
         ]);
-        $user->forceFill(['role' => UserRole::Buyer])->save();
+        $user->forceFill([
+            'role' => UserRole::Buyer,
+            'password_set_at' => now(),
+        ])->save();
         $abuseGuard->clearFailures($request);
 
         event(new Registered($user));

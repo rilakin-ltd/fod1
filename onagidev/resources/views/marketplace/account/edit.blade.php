@@ -100,6 +100,56 @@
                 <button type="submit" class="mp-btn mp-btn-primary">Save account details</button>
             </form>
 
+            <form method="post" action="{{ route('marketplace.account.password.update') }}" class="mp-form-card" style="margin-top:1rem;">
+                @csrf
+                <h2 class="mp-account-section-title">Sign-in password</h2>
+                @if ($user->usesGoogleSignIn())
+                    <p class="mp-field-hint" style="margin-top:0;margin-bottom:0.85rem;">
+                        You can sign in with Google
+                        @if ($user->hasPasswordLogin())
+                            or with the password below.
+                        @else
+                            . Optionally create a password to sign in with email as well.
+                        @endif
+                    </p>
+                @endif
+
+                @if (! $user->canSetPasswordWithoutCurrent())
+                    @include('marketplace.partials.password-field', [
+                        'id' => 'account-current-password',
+                        'name' => 'current_password',
+                        'label' => 'Current password',
+                        'placeholder' => 'Current password',
+                        'autocomplete' => 'current-password',
+                        'variant' => 'default',
+                    ])
+                    @error('current_password')<p class="mp-field-error">{{ $message }}</p>@enderror
+                @endif
+
+                @include('marketplace.partials.password-field', [
+                    'id' => 'account-password',
+                    'name' => 'password',
+                    'label' => 'New password',
+                    'placeholder' => 'New password',
+                    'autocomplete' => 'new-password',
+                    'variant' => 'default',
+                ])
+                @error('password')<p class="mp-field-error">{{ $message }}</p>@enderror
+
+                @include('marketplace.partials.password-field', [
+                    'id' => 'account-password-confirmation',
+                    'name' => 'password_confirmation',
+                    'label' => 'Confirm new password',
+                    'placeholder' => 'Confirm new password',
+                    'autocomplete' => 'new-password',
+                    'variant' => 'default',
+                ])
+
+                <button type="submit" class="mp-btn mp-btn-primary">
+                    {{ $user->canSetPasswordWithoutCurrent() ? 'Create password' : 'Update password' }}
+                </button>
+            </form>
+
             <form method="post" action="{{ route('marketplace.account.phone.update') }}" class="mp-form-card" style="margin-top:1rem;">
                 @csrf
                 <h2 class="mp-account-section-title">Phone number</h2>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Marketplace;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -30,6 +31,17 @@ class LoginRequest extends FormRequest
     public function authenticate(): void
     {
         $this->ensureIsNotRateLimited();
+
+        $email = strtolower($this->string('email')->toString());
+        $existing = User::query()->where('email', $email)->first();
+
+        if ($existing?->usesGoogleSignIn() && ! $existing->hasPasswordLogin()) {
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'email' => 'This account uses Google sign-in. Use “Sign in with Google” below, or create a password from Account → Edit profile after signing in with Google.',
+            ]);
+        }
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());

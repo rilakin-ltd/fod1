@@ -54,10 +54,26 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'password_set_at' => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class,
             'last_seen_at' => 'datetime',
         ];
+    }
+
+    public function usesGoogleSignIn(): bool
+    {
+        return filled($this->google_id);
+    }
+
+    public function hasPasswordLogin(): bool
+    {
+        return $this->password_set_at !== null;
+    }
+
+    public function canSetPasswordWithoutCurrent(): bool
+    {
+        return $this->usesGoogleSignIn() && ! $this->hasPasswordLogin();
     }
 
     public function hasVerifiedEmail(): bool

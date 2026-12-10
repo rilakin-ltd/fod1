@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Marketplace;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Marketplace\UpdateAccountDetailsRequest;
+use App\Http\Requests\Marketplace\UpdateAccountPasswordRequest;
 use App\Http\Requests\Marketplace\UpdateAccountPhoneRequest;
 use App\Http\Requests\Marketplace\UpdateAccountProfilePhotosRequest;
 use App\Services\Marketplace\EmailLoginOtpService;
@@ -75,6 +76,25 @@ class AccountController extends Controller
         return redirect()
             ->route('marketplace.account.edit')
             ->with('status', 'Account details updated.');
+    }
+
+    public function updatePassword(UpdateAccountPasswordRequest $request): RedirectResponse
+    {
+        $user = $request->user();
+        $creating = $user->canSetPasswordWithoutCurrent();
+
+        $user->forceFill([
+            'password' => $request->string('password')->toString(),
+            'password_set_at' => now(),
+        ])->save();
+
+        $message = $creating
+            ? 'Password created. You can now sign in with email and password or Google.'
+            : 'Password updated.';
+
+        return redirect()
+            ->route('marketplace.account.edit')
+            ->with('status', $message);
     }
 
     public function updatePhone(UpdateAccountPhoneRequest $request): RedirectResponse

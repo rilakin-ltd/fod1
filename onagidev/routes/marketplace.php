@@ -100,6 +100,7 @@ Route::name('marketplace.')->group(function () {
         Route::get('/account', [AccountController::class, 'show'])->name('account');
         Route::get('/account/edit', [AccountController::class, 'edit'])->name('account.edit');
         Route::post('/account/details', [AccountController::class, 'updateDetails'])->name('account.details.update');
+        Route::post('/account/password', [AccountController::class, 'updatePassword'])->name('account.password.update');
         Route::post('/account/profile-photos', [AccountController::class, 'updateProfilePhotos'])->name('account.profile-photos.update');
         Route::post('/account/phone', [AccountController::class, 'updatePhone'])->name('account.phone.update');
         Route::get('/seller/onboarding', [SellerOnboardingController::class, 'create'])->name('seller.onboarding');
