@@ -8,8 +8,11 @@ class MarketplaceMailMessage
 {
     public static function make(): MailMessage
     {
+        $notificationMailer = (string) config('mail.identities.notification.mailer', 'smtp');
+        $mailer = SendWithMailbox::resolvedMailerForIdentity($notificationMailer);
+
         return (new MailMessage)
-            ->mailer((string) config('mail.identities.notification.mailer', 'smtp'))
+            ->mailer($mailer)
             ->from(
                 (string) config('mail.identities.notification.address'),
                 (string) config('mail.identities.notification.name'),

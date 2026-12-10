@@ -6,6 +6,7 @@ $smtpShared = [
     'url' => env('MAIL_URL'),
     'host' => env('MAIL_HOST', '127.0.0.1'),
     'port' => env('MAIL_PORT', 2525),
+    'encryption' => env('MAIL_ENCRYPTION', 'tls'),
     'timeout' => null,
     'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
 ];
@@ -39,7 +40,7 @@ return [
 
         'smtp_otp' => array_merge($smtpShared, [
             'username' => env('MAIL_OTP_ADDRESS'),
-            'password' => env('MAIL_OTP_PASSWORD'),
+            'password' => env('MAIL_OTP_PASSWORD', env('MAIL_PASSWORD')),
         ]),
 
         'smtp_notification' => array_merge($smtpShared, [
@@ -49,7 +50,7 @@ return [
 
         'smtp_inquiry' => array_merge($smtpShared, [
             'username' => env('MAIL_INQUIRY_ADDRESS'),
-            'password' => env('MAIL_INQUIRY_PASSWORD'),
+            'password' => env('MAIL_INQUIRY_PASSWORD', env('MAIL_PASSWORD')),
         ]),
 
         'ses' => [
