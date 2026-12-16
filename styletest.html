@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 premium marketplace landing pages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- global reset ---------- */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e8e8ec;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        /* ---------- landing page wrapper ---------- */
+        .landing {
+            width: 100%;
+            max-width: 1280px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.18), 0 18px 36px -12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .landing:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.22), 0 24px 48px -16px rgba(0, 0, 0, 0.08);
+        }
+
+        /* page number badge floating top-left */
+        .page-badge {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            padding: 0.35rem 1rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: #1a1a1e;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            pointer-events: none;
+        }
+
+        /* ---------- shared landing components ---------- */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 2.5rem;
+            background: var(--nav);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.15s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--surface-alt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: background 0.15s;
+            cursor: default;
+        }
+
+        .icon-btn:hover {
+            background: var(--border);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--accent-text, #fff);
+            border: none;
+            padding: 0.55rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: default;
+            transition: opacity 0.15s;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.88;
+        }
+
+        /* hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 3.5rem 2.5rem 3rem;
+            align-items: center;
+            background: var(--hero-bg, var(--bg));
+        }
+
+        .hero-content {
+            max-width: 460px;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 1.4rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 3.6vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 1.8rem;
+            max-width: 400px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--accent-text, #fff);
+            border: none;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: default;
+            box-shadow: 0 8px 20px -6px var(--accent-glow, rgba(0, 0, 0, 0.15));
+            transition: transform 0.15s, opacity 0.15s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: default;
+            transition: background 0.15s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-alt);
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .trust-avatars {
+            display: flex;
+        }
+
+        .trust-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--surface-alt);
+            border: 2px solid var(--bg);
+            margin-left: -8px;
+        }
+
+        .trust-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .trust-avatars + span {
+            margin-left: 0.3rem;
+        }
+
+        .trust-stars {
+            color: var(--accent);
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+
+        /* hero visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 320px;
+        }
+
+        .hero-card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 1rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08), 0 8px 16px -8px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            max-width: 340px;
+            border: 1px solid var(--border);
+        }
+
+        .hero-card-img {
+            aspect-ratio: 4 / 3;
+            border-radius: 16px;
+            background: var(--surface-alt);
+            margin-bottom: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 60%);
+        }
+
+        .hero-card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-card-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .hero-card-price {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .hero-card-meta {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .floating-pill {
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text);
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .pill-1 {
+            top: 8%;
+            right: 2%;
+        }
+
+        .pill-2 {
+            bottom: 12%;
+            left: 0%;
+        }
+
+        /* featured grid */
+        .section {
+            padding: 3rem 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 1.8rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .section-title small {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+            letter-spacing: 0;
+        }
+
+        .see-all {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            aspect-ratio: 1 / 1;
+            background: var(--surface-alt);
+            position: relative;
+        }
+
+        .product-img .tag {
+            position: absolute;
+            top: 0.7rem;
+            left: 0.7rem;
+            background: var(--accent);
+            color: var(--accent-text, #fff);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 0.25rem 0.65rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .product-img .tag.sale {
+            background: var(--urgent, #c0392b);
+        }
+
+        .product-info {
+            padding: 0.9rem 1rem 1.1rem;
+        }
+
+        .product-name {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .product-price s {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            margin-left: 0.3rem;
+        }
+
+        .product-rating {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .product-rating .star {
+            color: var(--accent);
+        }
+
+        /* value props strip */
+        .value-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            padding: 0 2.5rem 3rem;
+        }
+
+        .value-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .value-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .value-text h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .value-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* CTA band */
+        .cta-band {
+            margin: 0 2.5rem 3rem;
+            border-radius: 28px;
+            padding: 2.8rem 2.5rem;
+            background: var(--cta-band-bg, var(--accent));
+            color: var(--cta-band-text, #fff);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            pointer-events: none;
+        }
+
+        .cta-band h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-band p {
+            font-size: 0.88rem;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-band .btn {
+            background: var(--cta-band-btn-bg, #fff);
+            color: var(--cta-band-btn-text, var(--accent));
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: default;
+            position: relative;
+            z-index: 1;
+            white-space: nowrap;
+            transition: transform 0.15s;
+        }
+
+        .cta-band .btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* footer */
+        .footer {
+            background: var(--footer-bg, var(--surface));
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 2.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-top: 0.7rem;
+            max-width: 260px;
+        }
+
+        .footer-col h5 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text);
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 0.55rem;
+            transition: color 0.15s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .pay-pill {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.2rem 0.55rem;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .value-strip {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.75rem;
+                gap: 2.5rem;
+            }
+            .nav {
+                padding: 0.9rem 1.2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 2rem 1.2rem;
+                text-align: center;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-trust {
+                justify-content: center;
+            }
+            .hero-visual {
+                min-height: 260px;
+            }
+            .section {
+                padding: 2rem 1.2rem;
+            }
+            .value-strip {
+                padding: 0 1.2rem 2rem;
+            }
+            .cta-band {
+                margin: 0 1.2rem 2rem;
+                padding: 2rem 1.5rem;
+            }
+            .footer {
+                padding: 2rem 1.2rem 1.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =====================================================
+           DESIGN 1 — Classic Marketplace
+           Crisp white + slate/navy + warm orange
+           ===================================================== */
+        .design-1 {
+            --bg: #ffffff;
+            --text: #1e2b3c;
+            --text-muted: #5f6b7a;
+            --surface: #ffffff;
+            --surface-alt: #f4f7fb;
+            --nav: #ffffff;
+            --border: #e8eef5;
+            --accent: #ff7a2f;
+            --accent-soft: #fff2e8;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(255, 122, 47, 0.35);
+            --urgent: #d94f2b;
+            --footer-bg: #fafbfd;
+            --cta-band-bg: #1e2b3c;
+            --cta-band-text: #ffffff;
+            --cta-band-btn-bg: #ff7a2f;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #ffffff 0%, #f8fafd 100%);
+        }
+
+        /* =====================================================
+           DESIGN 2 — Editorial & Indie
+           Warm cream + charcoal + terracotta
+           ===================================================== */
+        .design-2 {
+            --bg: #fcf9f5;
+            --text: #2d2a24;
+            --text-muted: #6b6257;
+            --surface: #ffffff;
+            --surface-alt: #f5efe7;
+            --nav: #ffffff;
+            --border: #ede6dc;
+            --accent: #c96f4b;
+            --accent-soft: #f9efe8;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(201, 111, 75, 0.35);
+            --urgent: #b5482e;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #2d2a24;
+            --cta-band-text: #fcf9f5;
+            --cta-band-btn-bg: #c96f4b;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #fcf9f5 0%, #f7f1e9 100%);
+        }
+
+        /* =====================================================
+           DESIGN 3 — Eco & Circular
+           Soft off-white + forest green + muted sand
+           ===================================================== */
+        .design-3 {
+            --bg: #f4f7f4;
+            --text: #1e3a2f;
+            --text-muted: #4f6b5c;
+            --surface: #ffffff;
+            --surface-alt: #e8f0e9;
+            --nav: #ffffff;
+            --border: #dce7de;
+            --accent: #2d6a4f;
+            --accent-soft: #e2f0e6;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(45, 106, 79, 0.3);
+            --urgent: #b85c38;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #1e3a2f;
+            --cta-band-text: #f4f7f4;
+            --cta-band-btn-bg: #ffffff;
+            --cta-band-btn-text: #1e3a2f;
+            --hero-bg: linear-gradient(160deg, #f4f7f4 0%, #edf4ee 100%);
+        }
+
+        /* =====================================================
+           DESIGN 4 — High-Velocity Deals
+           Off-white + near-black + crimson accents
+           ===================================================== */
+        .design-4 {
+            --bg: #fcfaf7;
+            --text: #1b1b1e;
+            --text-muted: #5a5a66;
+            --surface: #ffffff;
+            --surface-alt: #f4efea;
+            --nav: #ffffff;
+            --border: #eae4dd;
+            --accent: #c44536;
+            --accent-soft: #fbeae7;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(196, 69, 54, 0.35);
+            --urgent: #c44536;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #1b1b1e;
+            --cta-band-text: #fcfaf7;
+            --cta-band-btn-bg: #c44536;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #fcfaf7 0%, #f6f0ea 100%);
+        }
+
+        /* =====================================================
+           DESIGN 5 — Trust Anchor
+           Pure white + deep blue + vibrant orange
+           ===================================================== */
+        .design-5 {
+            --bg: #f8fafd;
+            --text: #102a43;
+            --text-muted: #486581;
+            --surface: #ffffff;
+            --surface-alt: #eaf0f8;
+            --nav: #ffffff;
+            --border: #dce6f0;
+            --accent: #e85d04;
+            --accent-soft: #fff0e5;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(232, 93, 4, 0.32);
+            --urgent: #c0392b;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #102a43;
+            --cta-band-text: #f8fafd;
+            --cta-band-btn-bg: #e85d04;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #f8fafd 0%, #eff5fc 100%);
+        }
+
+        /* =====================================================
+           DESIGN 6 — Craft & Earth
+           Cream + deep brown + burnt sienna
+           ===================================================== */
+        .design-6 {
+            --bg: #faf7f2;
+            --text: #2c2a27;
+            --text-muted: #6b6259;
+            --surface: #ffffff;
+            --surface-alt: #f3ede4;
+            --nav: #ffffff;
+            --border: #ebe4da;
+            --accent: #b85e3a;
+            --accent-soft: #f8ebe4;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(184, 94, 58, 0.32);
+            --urgent: #a04a2c;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #2c2a27;
+            --cta-band-text: #faf7f2;
+            --cta-band-btn-bg: #b85e3a;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #faf7f2 0%, #f5eee5 100%);
+        }
+
+        /* =====================================================
+           DESIGN 7 — Calm Coastal
+           Pale blue-gray + deep teal + amber
+           ===================================================== */
+        .design-7 {
+            --bg: #f2f7f9;
+            --text: #173e4b;
+            --text-muted: #4c6b7a;
+            --surface: #ffffff;
+            --surface-alt: #e6f0f4;
+            --nav: #ffffff;
+            --border: #d8e5eb;
+            --accent: #e36414;
+            --accent-soft: #fff1e2;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(227, 100, 20, 0.3);
+            --urgent: #c0392b;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #173e4b;
+            --cta-band-text: #f2f7f9;
+            --cta-band-btn-bg: #e36414;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #f2f7f9 0%, #e9f3f6 100%);
+        }
+
+        /* =====================================================
+           DESIGN 8 — Soft Minimal
+           Warm paper + deep charcoal + muted rust
+           ===================================================== */
+        .design-8 {
+            --bg: #fdf9f2;
+            --text: #25221e;
+            --text-muted: #6e665c;
+            --surface: #ffffff;
+            --surface-alt: #f5efe6;
+            --nav: #ffffff;
+            --border: #ece5da;
+            --accent: #d46b3a;
+            --accent-soft: #fbf0e8;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(212, 107, 58, 0.32);
+            --urgent: #b5532d;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #25221e;
+            --cta-band-text: #fdf9f2;
+            --cta-band-btn-bg: #d46b3a;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #fdf9f2 0%, #f8f1e7 100%);
+        }
+
+        /* =====================================================
+           DESIGN 9 — Modern Slate
+           Cool gray + deep navy + vivid orange
+           ===================================================== */
+        .design-9 {
+            --bg: #f5f7fa;
+            --text: #1a2634;
+            --text-muted: #566573;
+            --surface: #ffffff;
+            --surface-alt: #eaf0f6;
+            --nav: #ffffff;
+            --border: #dfe6ee;
+            --accent: #f97316;
+            --accent-soft: #fff0e2;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(249, 115, 22, 0.35);
+            --urgent: #d9482b;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #1a2634;
+            --cta-band-text: #f5f7fa;
+            --cta-band-btn-bg: #f97316;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #f5f7fa 0%, #edf1f7 100%);
+        }
+
+        /* =====================================================
+           DESIGN 10 — Heritage Warmth
+           Cream paper + deep umber + terracotta
+           ===================================================== */
+        .design-10 {
+            --bg: #fbf8f3;
+            --text: #2a2723;
+            --text-muted: #6b6257;
+            --surface: #ffffff;
+            --surface-alt: #f4eee6;
+            --nav: #ffffff;
+            --border: #eae3d9;
+            --accent: #b4533b;
+            --accent-soft: #f9ece6;
+            --accent-text: #ffffff;
+            --accent-glow: rgba(180, 83, 59, 0.32);
+            --urgent: #a04530;
+            --footer-bg: #ffffff;
+            --cta-band-bg: #2a2723;
+            --cta-band-text: #fbf8f3;
+            --cta-band-btn-bg: #b4533b;
+            --cta-band-btn-text: #ffffff;
+            --hero-bg: linear-gradient(160deg, #fbf8f3 0%, #f6f0e8 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ PAGE 1: CLASSIC MARKETPLACE ============ -->
+    <div class="landing design-1">
+        <div class="page-badge">01 · Classic marketplace</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">MARKET<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Browse</a>
+                    <a href="#">Deals</a>
+                    <a href="#">Sell</a>
+                    <a href="#">Help</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Trusted by 2M+ buyers</span>
+                <h1>Everything you need, <em>from sellers you trust.</em></h1>
+                <p>Shop millions of products with secure payments, verified sellers, and fast delivery — all in one clean marketplace.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Start shopping</button>
+                    <button class="btn-secondary">Become a seller</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> 4.9 from 12k reviews</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Wireless Headphones</div>
+                            <div class="hero-card-meta">Free shipping · 2 left</div>
+                        </div>
+                        <div class="hero-card-price">$89</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> Secure checkout</div>
+                <div class="floating-pill pill-2">🚚 Fast delivery</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Trending now <small>Most-loved picks this week</small></div>
+                <a href="#" class="see-all">See all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Popular</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Minimal Leather Wallet</div>
+                        <div class="product-meta">
+                            <span class="product-price">$34</span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">-30%</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Ceramic Pour-Over</div>
+                        <div class="product-meta">
+                            <span class="product-price">$42 <s>$60</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Organic Cotton Tee</div>
+                        <div class="product-meta">
+                            <span class="product-price">$28</span>
+                            <span class="product-rating"><span class="star">★</span> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Smart Desk Lamp</div>
+                        <div class="product-meta">
+                            <span class="product-price">$65</span>
+                            <span class="product-rating"><span class="star">★</span> 4.6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">🔒</div>
+                <div class="value-text">
+                    <h4>Secure payments</h4>
+                    <p>Every transaction is protected with buyer guarantee and encrypted checkout.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🚚</div>
+                <div class="value-text">
+                    <h4>Fast, tracked delivery</h4>
+                    <p>Real-time tracking from verified sellers across the country.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">↩️</div>
+                <div class="value-text">
+                    <h4>Easy returns</h4>
+                    <p>30-day hassle-free returns on most items, no questions asked.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Ready to sell?</h3>
+                <p>Join thousands of sellers growing their business on our marketplace.</p>
+            </div>
+            <button class="btn">Open a store</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">MARKET<span>.</span></div>
+                    <p>The clean, trusted marketplace for everyday finds and independent sellers.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">All categories</a>
+                    <a href="#">Deals</a>
+                    <a href="#">New arrivals</a>
+                    <a href="#">Gift cards</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Sell</h5>
+                    <a href="#">Start selling</a>
+                    <a href="#">Seller tools</a>
+                    <a href="#">Fees</a>
+                    <a href="#">Guidelines</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <a href="#">Help center</a>
+                    <a href="#">Returns</a>
+                    <a href="#">Contact us</a>
+                    <a href="#">Trust & safety</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 MARKET. All rights reserved.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">AMEX</span>
+                    <span class="pay-pill">PAYPAL</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 2: EDITORIAL & INDIE ============ -->
+    <div class="landing design-2">
+        <div class="page-badge">02 · Editorial & indie</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">ATELIER<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Shop</a>
+                    <a href="#">Makers</a>
+                    <a href="#">Journal</a>
+                    <a href="#">About</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Handmade with care</span>
+                <h1>Objects with <em>stories,</em> made by real people.</h1>
+                <p>A curated marketplace for independent makers, artists, and small studios. Every purchase supports a craftsperson.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Explore the collection</button>
+                    <button class="btn-secondary">Meet the makers</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> Loved by 8,000+ collectors</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Hand-thrown Stoneware Vase</div>
+                            <div class="hero-card-meta">By Studio Terra · 1 of 6</div>
+                        </div>
+                        <div class="hero-card-price">$124</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> Maker verified</div>
+                <div class="floating-pill pill-2">📦 Plastic-free packaging</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Featured makers <small>Small-batch and one-of-a-kind</small></div>
+                <a href="#" class="see-all">View all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">One-of-a-kind</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Linen Bound Journal</div>
+                        <div class="product-meta">
+                            <span class="product-price">$48</span>
+                            <span class="product-rating"><span class="star">★</span> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">Small batch</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Natural Beeswax Candle</div>
+                        <div class="product-meta">
+                            <span class="product-price">$32</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Botanical Print No. 4</div>
+                        <div class="product-meta">
+                            <span class="product-price">$56</span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Raw Clay Mug Set</div>
+                        <div class="product-meta">
+                            <span class="product-price">$68</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">✋</div>
+                <div class="value-text">
+                    <h4>Made by hand</h4>
+                    <p>Every item is crafted by an independent maker, never mass-produced.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🌿</div>
+                <div class="value-text">
+                    <h4>Mindful materials</h4>
+                    <p>Natural, recycled, and low-impact materials wherever possible.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">💬</div>
+                <div class="value-text">
+                    <h4>Talk to the maker</h4>
+                    <p>Message artists directly about custom work, sizing, or care.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Are you a maker?</h3>
+                <p>Share your craft with collectors who value the story behind the object.</p>
+            </div>
+            <button class="btn">Apply to sell</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">ATELIER<span>.</span></div>
+                    <p>A curated marketplace for handmade, independent, and small-batch goods.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">New arrivals</a>
+                    <a href="#">Ceramics</a>
+                    <a href="#">Textiles</a>
+                    <a href="#">Paper goods</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Makers</h5>
+                    <a href="#">Apply to sell</a>
+                    <a href="#">Seller handbook</a>
+                    <a href="#">Pricing</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Studio</h5>
+                    <a href="#">Our story</a>
+                    <a href="#">Journal</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 ATELIER. Made with care.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">APPLE PAY</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 3: ECO & CIRCULAR ============ -->
+    <div class="landing design-3">
+        <div class="page-badge">03 · Eco & circular</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">REWILD<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Market</a>
+                    <a href="#">Stories</a>
+                    <a href="#">Impact</a>
+                    <a href="#">Sell</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Carbon-neutral marketplace</span>
+                <h1>Buy better. <em>Sell circular.</em> Live greener.</h1>
+                <p>Shop eco-friendly goods, pre-loved items, and local makers — every order offsets its footprint and supports reforestation.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Shop sustainable</button>
+                    <button class="btn-secondary">How it works</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> 50k+ planet-friendly orders</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Refillable Bamboo Bottle</div>
+                            <div class="hero-card-meta">Plastic-free · Carbon neutral</div>
+                        </div>
+                        <div class="hero-card-price">$38</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> 1 order = 1 tree</div>
+                <div class="floating-pill pill-2">♻️ Circular packaging</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Low-impact picks <small>Good for you, lighter on the planet</small></div>
+                <a href="#" class="see-all">Shop all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Refillable</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Solid Shampoo Bar</div>
+                        <div class="product-meta">
+                            <span class="product-price">$18</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">Pre-loved</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Vintage Denim Jacket</div>
+                        <div class="product-meta">
+                            <span class="product-price">$54 <s>$120</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Recycled Glass Tumbler</div>
+                        <div class="product-meta">
+                            <span class="product-price">$22</span>
+                            <span class="product-rating"><span class="star">★</span> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Local</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Beeswax Food Wraps</div>
+                        <div class="product-meta">
+                            <span class="product-price">$16</span>
+                            <span class="product-rating"><span class="star">★</span> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">🌱</div>
+                <div class="value-text">
+                    <h4>Carbon-neutral shipping</h4>
+                    <p>Every delivery is offset and packed in plastic-free materials.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">♻️</div>
+                <div class="value-text">
+                    <h4>Circular by design</h4>
+                    <p>Buy, resell, and recirculate — keep goods in use for longer.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🌍</div>
+                <div class="value-text">
+                    <h4>Verified impact</h4>
+                    <p>Track the trees planted and emissions saved with every order.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Sell with purpose</h3>
+                <p>Reach conscious buyers and list your sustainable or pre-loved goods.</p>
+            </div>
+            <button class="btn">Start selling</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">REWILD<span>.</span></div>
+                    <p>The circular marketplace for eco-friendly, pre-loved, and local goods.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">Zero waste</a>
+                    <a href="#">Pre-loved</a>
+                    <a href="#">Local makers</a>
+                    <a href="#">Refillables</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Impact</h5>
+                    <a href="#">Our mission</a>
+                    <a href="#">Impact report</a>
+                    <a href="#">Reforestation</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <a href="#">Help center</a>
+                    <a href="#">Returns</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 REWILD. For a lighter footprint.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">KLARNA</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 4: HIGH-VELOCITY DEALS ============ -->
+    <div class="landing design-4">
+        <div class="page-badge">04 · High-velocity deals</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">PULSE<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Hot deals</a>
+                    <a href="#">Ending soon</a>
+                    <a href="#">New drops</a>
+                    <a href="#">Brands</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Flash sale · ends tonight</span>
+                <h1>Deals that move <em>as fast as you do.</em></h1>
+                <p>Limited-stock drops, price drops, and flash sales from thousands of sellers — all in one high-energy marketplace.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Grab today's deals</button>
+                    <button class="btn-secondary">Browse categories</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> 1.2M+ deals claimed</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Smart Fitness Watch</div>
+                            <div class="hero-card-meta">Only 3 left at this price</div>
+                        </div>
+                        <div class="hero-card-price">$129</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> −40% today</div>
+                <div class="floating-pill pill-2">⏱️ Ends in 02:14:33</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Ending soon <small>Grab them before the timer hits zero</small></div>
+                <a href="#" class="see-all">All deals →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">-50%</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Noise-Cancelling Earbuds</div>
+                        <div class="product-meta">
+                            <span class="product-price">$59 <s>$119</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">-35%</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Portable Espresso Maker</div>
+                        <div class="product-meta">
+                            <span class="product-price">$39 <s>$60</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Almost gone</span></div>
+                    <div class="product-info">
+                        <div class="product-name">LED Desk Light</div>
+                        <div class="product-meta">
+                            <span class="product-price">$24</span>
+                            <span class="product-rating"><span class="star">★</span> 4.6</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">-25%</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Travel Backpack 25L</div>
+                        <div class="product-meta">
+                            <span class="product-price">$67 <s>$89</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">⚡</div>
+                <div class="value-text">
+                    <h4>Flash deals daily</h4>
+                    <p>New price drops and limited-stock drops every single day.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🏷️</div>
+                <div class="value-text">
+                    <h4>Real discounts, real stock</h4>
+                    <p>Verified sellers with transparent pricing and live inventory.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🔐</div>
+                <div class="value-text">
+                    <h4>Buyer protection</h4>
+                    <p>Fast refunds and secure checkout on every deal.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Got inventory to move?</h3>
+                <p>List a flash deal and reach buyers ready to buy right now.</p>
+            </div>
+            <button class="btn">List a deal</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">PULSE<span>.</span></div>
+                    <p>The fast-moving marketplace for deals, drops, and limited-stock finds.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">Today's deals</a>
+                    <a href="#">Ending soon</a>
+                    <a href="#">New drops</a>
+                    <a href="#">Categories</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Sell</h5>
+                    <a href="#">List a deal</a>
+                    <a href="#">Seller dashboard</a>
+                    <a href="#">Pricing</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <a href="#">Help center</a>
+                    <a href="#">Order status</a>
+                    <a href="#">Returns</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 PULSE. Deal responsibly.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">PAYPAL</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 5: TRUST ANCHOR ============ -->
+    <div class="landing design-5">
+        <div class="page-badge">05 · Trust anchor</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">SAFECART<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Buy</a>
+                    <a href="#">Sell</a>
+                    <a href="#">Security</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Verified sellers · protected payments</span>
+                <h1>Shop with <em>total confidence.</em></h1>
+                <p>Every seller is ID-verified and every payment is protected. SAFECART is built for marketplaces where trust comes first.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Start shopping securely</button>
+                    <button class="btn-secondary">How protection works</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> 4.9 · 50k+ protected orders</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Encrypted Card Reader</div>
+                            <div class="hero-card-meta">Verified seller · Buyer protected</div>
+                        </div>
+                        <div class="hero-card-price">$79</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> Payment protected</div>
+                <div class="floating-pill pill-2">🛡️ ID-verified sellers</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Trusted picks <small>From top-rated, verified sellers</small></div>
+                <a href="#" class="see-all">See all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Verified</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Secure Travel Adapter</div>
+                        <div class="product-meta">
+                            <span class="product-price">$29</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">Top rated</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Anti-Theft Laptop Bag</div>
+                        <div class="product-meta">
+                            <span class="product-price">$68 <s>$85</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Privacy Screen Filter</div>
+                        <div class="product-meta">
+                            <span class="product-price">$34</span>
+                            <span class="product-rating"><span class="star">★</span> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-info">
+                        <div class="product-name">RFID Card Sleeve</div>
+                        <div class="product-meta">
+                            <span class="product-price">$16</span>
+                            <span class="product-rating"><span class="star">★</span> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">🛡️</div>
+                <div class="value-text">
+                    <h4>Buyer protection</h4>
+                    <p>Full refund if your order doesn't arrive or isn't as described.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🔐</div>
+                <div class="value-text">
+                    <h4>Encrypted checkout</h4>
+                    <p>PCI-compliant payments with 3D Secure authentication.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">✅</div>
+                <div class="value-text">
+                    <h4>Verified sellers</h4>
+                    <p>Every seller passes ID and business verification before listing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Sell on a platform built on trust</h3>
+                <p>Get verified, reach buyers who value security, and grow with confidence.</p>
+            </div>
+            <button class="btn">Become a verified seller</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">SAFECART<span>.</span></div>
+                    <p>The marketplace where every transaction is protected and every seller is verified.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Buy</h5>
+                    <a href="#">All products</a>
+                    <a href="#">Top-rated sellers</a>
+                    <a href="#">Categories</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Sell</h5>
+                    <a href="#">Get verified</a>
+                    <a href="#">Seller tools</a>
+                    <a href="#">Fees</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Trust</h5>
+                    <a href="#">Buyer protection</a>
+                    <a href="#">Security center</a>
+                    <a href="#">Report an issue</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 SAFECART. Trust built in.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">AMEX</span>
+                    <span class="pay-pill">3D SECURE</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 6: CRAFT & EARTH ============ -->
+    <div class="landing design-6">
+        <div class="page-badge">06 · Craft & earth</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">HANDMADE<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Goods</a>
+                    <a href="#">Makers</a>
+                    <a href="#">Workshops</a>
+                    <a href="#">Journal</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Artisan marketplace</span>
+                <h1>Real craft. <em>Real makers.</em> Real stories.</h1>
+                <p>Discover handmade goods from independent artisans — from small-batch ceramics to hand-stitched leather and natural textiles.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Browse the workshop</button>
+                    <button class="btn-secondary">Meet the artisans</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> 3,200+ five-star makers</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Hand-Stitched Leather Tote</div>
+                            <div class="hero-card-meta">By Atelier Nord · Made to order</div>
+                        </div>
+                        <div class="hero-card-price">$210</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> Made to order</div>
+                <div class="floating-pill pill-2">🧵 Hand-finished</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">From the workshop <small>Small-batch, hand-finished goods</small></div>
+                <a href="#" class="see-all">Shop all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Handmade</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Walnut Serving Board</div>
+                        <div class="product-meta">
+                            <span class="product-price">$58</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">Limited</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Hand-Dyed Wool Throw</div>
+                        <div class="product-meta">
+                            <span class="product-price">$145 <s>$180</s></span>
+                            <span class="product-rating"><span class="star">★</span> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Beeswax Taper Candles</div>
+                        <div class="product-meta">
+                            <span class="product-price">$24</span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Stoneware Dinner Set</div>
+                        <div class="product-meta">
+                            <span class="product-price">$96</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">🪵</div>
+                <div class="value-text">
+                    <h4>Natural materials</h4>
+                    <p>Wood, clay, leather, wool, and linen sourced responsibly.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🤲</div>
+                <div class="value-text">
+                    <h4>Made by hand</h4>
+                    <p>Every piece is finished by an artisan, not a production line.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">📖</div>
+                <div class="value-text">
+                    <h4>Know the story</h4>
+                    <p>Each listing shares the maker, the method, and the materials.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Share your craft</h3>
+                <p>Join our community of artisans and reach collectors who value handmade.</p>
+            </div>
+            <button class="btn">Open your workshop</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">HANDMADE<span>.</span></div>
+                    <p>The artisan marketplace for handmade, small-batch, and craft-led goods.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">Ceramics</a>
+                    <a href="#">Leather</a>
+                    <a href="#">Textiles</a>
+                    <a href="#">Home</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Makers</h5>
+                    <a href="#">Apply to sell</a>
+                    <a href="#">Maker handbook</a>
+                    <a href="#">Commissions</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Workshop</h5>
+                    <a href="#">Our story</a>
+                    <a href="#">Journal</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 HANDMADE. Crafted, not manufactured.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">PAYPAL</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 7: CALM COASTAL ============ -->
+    <div class="landing design-7">
+        <div class="page-badge">07 · Calm coastal</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">TIDE<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Market</a>
+                    <a href="#">Sell</a>
+                    <a href="#">Journal</a>
+                    <a href="#">About</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Easy, calm marketplace</span>
+                <h1>Buying and selling, <em>beautifully simple.</em></h1>
+                <p>A refreshingly calm marketplace with clear pricing, fair fees, and a checkout that just works — for buyers and sellers alike.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Start shopping</button>
+                    <button class="btn-secondary">Why TIDE?</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> 4.8 from 9k+ calm shoppers</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Linen Beach Throw</div>
+                            <div class="hero-card-meta">Free returns · Ships in 2 days</div>
+                        </div>
+                        <div class="hero-card-price">$64</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> Free returns</div>
+                <div class="floating-pill pill-2">🌊 Fair fees</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Easy picks <small>Simple, useful things we love</small></div>
+                <a href="#" class="see-all">View all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Popular</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Glass Cold Brew Carafe</div>
+                        <div class="product-meta">
+                            <span class="product-price">$42</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">-20%</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Cotton Beach Towel</div>
+                        <div class="product-meta">
+                            <span class="product-price">$36 <s>$45</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Cork Yoga Mat</div>
+                        <div class="product-meta">
+                            <span class="product-price">$78</span>
+                            <span class="product-rating"><span class="star">★</span> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Sea Salt Body Scrub</div>
+                        <div class="product-meta">
+                            <span class="product-price">$22</span>
+                            <span class="product-rating"><span class="star">★</span> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">☀️</div>
+                <div class="value-text">
+                    <h4>Clear, fair pricing</h4>
+                    <p>No hidden fees — just simple pricing for buyers and sellers.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">↩️</div>
+                <div class="value-text">
+                    <h4>Easy returns</h4>
+                    <p>Return any item within 30 days with a single click.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">⚡</div>
+                <div class="value-text">
+                    <h4>Fast, calm support</h4>
+                    <p>Real humans, quick answers, zero runaround.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Sell the simple way</h3>
+                <p>List in minutes, keep more of what you earn, and get paid fast.</p>
+            </div>
+            <button class="btn">Start selling</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">TIDE<span>.</span></div>
+                    <p>A calm, fair marketplace for everyday goods — easy to shop, easy to sell.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">All products</a>
+                    <a href="#">New arrivals</a>
+                    <a href="#">Deals</a>
+                    <a href="#">Categories</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Sell</h5>
+                    <a href="#">Start selling</a>
+                    <a href="#">Fees</a>
+                    <a href="#">Seller guide</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <a href="#">Help center</a>
+                    <a href="#">Returns</a>
+                    <a href="#">Contact us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 TIDE. Simple by design.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">APPLE PAY</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 8: SOFT MINIMAL ============ -->
+    <div class="landing design-8">
+        <div class="page-badge">08 · Soft minimal</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">FORME<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Edit</a>
+                    <a href="#">Shop</a>
+                    <a href="#">Sell</a>
+                    <a href="#">Journal</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Curated essentials</span>
+                <h1>Fewer things. <em>Better chosen.</em></h1>
+                <p>A quiet, curated marketplace for design-led essentials — home, apparel, and objects with lasting quality.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Browse the edit</button>
+                    <button class="btn-secondary">Our philosophy</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> Handpicked by our curators</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Brushed Steel Kettle</div>
+                            <div class="hero-card-meta">Curated · 2-year warranty</div>
+                        </div>
+                        <div class="hero-card-price">$128</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> Curator picked</div>
+                <div class="floating-pill pill-2">✨ Lasting quality</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">The edit <small>Considered pieces, quietly beautiful</small></div>
+                <a href="#" class="see-all">View edit →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Curated</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Linen Napkin Set</div>
+                        <div class="product-meta">
+                            <span class="product-price">$44</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">Editor's pick</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Minimal Ceramic Bowl</div>
+                        <div class="product-meta">
+                            <span class="product-price">$38 <s>$50</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Merino Wool Scarf</div>
+                        <div class="product-meta">
+                            <span class="product-price">$72</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Glass Water Carafe</div>
+                        <div class="product-meta">
+                            <span class="product-price">$34</span>
+                            <span class="product-rating"><span class="star">★</span> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">🎯</div>
+                <div class="value-text">
+                    <h4>Curated, not crowded</h4>
+                    <p>Every product is reviewed and selected by our editors.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🌿</div>
+                <div class="value-text">
+                    <h4>Made to last</h4>
+                    <p>Durable materials and timeless design over trend-led disposables.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">📦</div>
+                <div class="value-text">
+                    <h4>Thoughtful delivery</h4>
+                    <p>Plastic-free packaging and carbon-neutral shipping as standard.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Have something worth curating?</h3>
+                <p>We partner with a small number of makers each season. Tell us about your work.</p>
+            </div>
+            <button class="btn">Pitch your brand</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">FORME<span>.</span></div>
+                    <p>A curated marketplace for design-led, lasting essentials.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">The edit</a>
+                    <a href="#">Home</a>
+                    <a href="#">Apparel</a>
+                    <a href="#">Objects</a>
+                </div>
+                <div class="footer-col">
+                    <h5>About</h5>
+                    <a href="#">Our philosophy</a>
+                    <a href="#">Curators</a>
+                    <a href="#">Journal</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <a href="#">Help center</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Returns</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 FORME. Quality over quantity.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">AMEX</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 9: MODERN SLATE ============ -->
+    <div class="landing design-9">
+        <div class="page-badge">09 · Modern slate</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">NOVA<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Trending</a>
+                    <a href="#">New</a>
+                    <a href="#">Categories</a>
+                    <a href="#">Sell</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Next-gen marketplace</span>
+                <h1>The marketplace for <em>what's next.</em></h1>
+                <p>Discover trending products, new drops, and independent brands — with a checkout built for speed and a UI built for clarity.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Explore trending</button>
+                    <button class="btn-secondary">For sellers</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> 4.9 from 20k+ shoppers</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Modular Desk Organizer</div>
+                            <div class="hero-card-meta">Trending · Ships today</div>
+                        </div>
+                        <div class="hero-card-price">$54</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> Trending #1</div>
+                <div class="floating-pill pill-2">⚡ Same-day dispatch</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Trending now <small>What everyone's buying this week</small></div>
+                <a href="#" class="see-all">See all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">#1 Trending</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Magnetic Phone Stand</div>
+                        <div class="product-meta">
+                            <span class="product-price">$32</span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">-25%</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Compact Mechanical Keyboard</div>
+                        <div class="product-meta">
+                            <span class="product-price">$89 <s>$119</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Smart Cable Organizer</div>
+                        <div class="product-meta">
+                            <span class="product-price">$18</span>
+                            <span class="product-rating"><span class="star">★</span> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">New drop</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Portable SSD 1TB</div>
+                        <div class="product-meta">
+                            <span class="product-price">$109</span>
+                            <span class="product-rating"><span class="star">★</span> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">🚀</div>
+                <div class="value-text">
+                    <h4>Fast checkout</h4>
+                    <p>One-page checkout with saved payment methods and express options.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">📦</div>
+                <div class="value-text">
+                    <h4>Same-day dispatch</h4>
+                    <p>Orders placed before 2pm ship the same day from local warehouses.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🏷️</div>
+                <div class="value-text">
+                    <h4>Price-match promise</h4>
+                    <p>Find it cheaper elsewhere? We'll match the price within 14 days.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Launch on NOVA</h3>
+                <p>Modern seller tools, fast payouts, and access to trend-hungry buyers.</p>
+            </div>
+            <button class="btn">Start selling</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">NOVA<span>.</span></div>
+                    <p>The modern marketplace for trending products and independent brands.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">Trending</a>
+                    <a href="#">New drops</a>
+                    <a href="#">Tech</a>
+                    <a href="#">Home</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Sell</h5>
+                    <a href="#">Start selling</a>
+                    <a href="#">Seller tools</a>
+                    <a href="#">Pricing</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <a href="#">Help center</a>
+                    <a href="#">Track order</a>
+                    <a href="#">Returns</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 NOVA. Built for what's next.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">APPLE PAY</span>
+                    <span class="pay-pill">PAYPAL</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============ PAGE 10: HERITAGE WARMTH ============ -->
+    <div class="landing design-10">
+        <div class="page-badge">10 · Heritage warmth</div>
+        <nav class="nav">
+            <div class="nav-left">
+                <div class="logo">HERITAGE<span>.</span></div>
+                <div class="nav-links">
+                    <a href="#">Goods</a>
+                    <a href="#">Stories</a>
+                    <a href="#">Sell</a>
+                    <a href="#">About</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🛒</div>
+                <button class="nav-cta">Sign in</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Est. 2012 · trusted marketplace</span>
+                <h1>Timeless goods, <em>thoughtfully traded.</em></h1>
+                <p>A heritage-inspired marketplace for well-made goods, vintage finds, and independent sellers with a story to tell.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Explore the collection</button>
+                    <button class="btn-secondary">Our story</button>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"></div>
+                    </div>
+                    <span><span class="trust-stars">★★★★★</span> 12 years, 100k+ happy buyers</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-img"></div>
+                    <div class="hero-card-row">
+                        <div>
+                            <div class="hero-card-title">Vintage Brass Desk Lamp</div>
+                            <div class="hero-card-meta">Restored · One of a kind</div>
+                        </div>
+                        <div class="hero-card-price">$148</div>
+                    </div>
+                </div>
+                <div class="floating-pill pill-1"><span class="pill-dot"></span> Restored vintage</div>
+                <div class="floating-pill pill-2">🏺 One of a kind</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">From the archive <small>Well-made, well-loved, well-traded</small></div>
+                <a href="#" class="see-all">Browse all →</a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">Vintage</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Leather-Bound Notebook</div>
+                        <div class="product-meta">
+                            <span class="product-price">$52</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag sale">Restored</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Mahogany Serving Tray</div>
+                        <div class="product-meta">
+                            <span class="product-price">$88 <s>$110</s></span>
+                            <span class="product-rating"><span class="star">★</span> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <div class="product-name">Brass Compass</div>
+                        <div class="product-meta">
+                            <span class="product-price">$46</span>
+                            <span class="product-rating"><span class="star">★</span> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-info">
+                        <div class="product-name">Wool Blanket</div>
+                        <div class="product-meta">
+                            <span class="product-price">$132</span>
+                            <span class="product-rating"><span class="star">★</span> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-strip">
+            <div class="value-item">
+                <div class="value-icon">🏺</div>
+                <div class="value-text">
+                    <h4>Curated with care</h4>
+                    <p>Every item is inspected for quality and provenance before listing.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🤝</div>
+                <div class="value-text">
+                    <h4>Fair to sellers</h4>
+                    <p>Transparent fees and fast payouts that respect independent traders.</p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">📜</div>
+                <div class="value-text">
+                    <h4>Stories included</h4>
+                    <p>Each listing tells you where the piece came from and how it was made.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h3>Have something worth passing on?</h3>
+                <p>List vintage, restored, or heritage goods with a story buyers will treasure.</p>
+            </div>
+            <button class="btn">Become a seller</button>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">HERITAGE<span>.</span></div>
+                    <p>A heritage-inspired marketplace for well-made goods and independent sellers.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">Vintage</a>
+                    <a href="#">Restored</a>
+                    <a href="#">Home</a>
+                    <a href="#">Accessories</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Sell</h5>
+                    <a href="#">Start selling</a>
+                    <a href="#">Seller guide</a>
+                    <a href="#">Fees</a>
+                </div>
+                <div class="footer-col">
+                    <h5>About</h5>
+                    <a href="#">Our story</a>
+                    <a href="#">Journal</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 HERITAGE. Timeless by design.</span>
+                <div class="payment-icons">
+                    <span class="pay-pill">VISA</span>
+                    <span class="pay-pill">MC</span>
+                    <span class="pay-pill">AMEX</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
