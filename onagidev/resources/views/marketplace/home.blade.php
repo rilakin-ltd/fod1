@@ -25,7 +25,6 @@
     <section class="mp-hero mp-hero--trust" aria-labelledby="mp-home-hero-heading">
         <div class="mp-container mp-hero-grid">
             <div class="mp-hero-content">
-                <span class="mp-hero-eyebrow">Verified sellers · safety first</span>
                 <h1 id="mp-home-hero-heading">
                     Shop with <em>total confidence.</em>
                 </h1>
