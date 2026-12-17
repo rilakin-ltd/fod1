@@ -18,7 +18,10 @@
         @for ($i = 5; $i >= 1; $i--)
             <label class="mp-star-picker-option">
                 <input type="radio" name="rating" value="{{ $i }}" {{ (int) old('rating', $existing?->rating ?? 0) === $i ? 'checked' : '' }} required>
-                <span>{{ $i }} ★</span>
+                <span class="mp-star-picker-label">
+                    <span class="mp-star-picker-value">{{ $i }}</span>
+                    <i data-lucide="star" class="mp-star-picker-star" aria-hidden="true"></i>
+                </span>
             </label>
         @endfor
     </fieldset>

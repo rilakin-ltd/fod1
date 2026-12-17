@@ -38,7 +38,7 @@
                     <a href="{{ route('marketplace.seller.dashboard') }}" class="mp-header-nav-link">Dashboard</a>
                 @endif
             @else
-                <a href="{{ route('marketplace.login') }}" class="mp-header-nav-link">Sign in</a>
+                <a href="{{ route('marketplace.login') }}" class="mp-header-nav-link mp-btn mp-btn-primary mp-nav-cta">Sign in</a>
             @endauth
             @include('partials.theme-toggle')
         </div>

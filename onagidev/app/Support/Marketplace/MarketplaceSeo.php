@@ -101,7 +101,7 @@ final class MarketplaceSeo
         ]);
 
         $titlePrimary = $headlineParts !== []
-            ? implode(' · ', $headlineParts).' — Kenya marketplace'
+            ? implode(' · ', $headlineParts).' - Kenya marketplace'
             : 'Products & services for sale in Kenya';
 
         $descriptionBits = ['Find deals from verified Kenyan sellers on FODM Marketplace.'];

@@ -33,7 +33,7 @@ class WelcomeAccountNotification extends Notification
         return [
             'kind' => 'welcome',
             'title' => 'Welcome to FODM Marketplace',
-            'message' => 'Your account is ready. Browse products, save favourites, and message sellers — or open a shop when you are ready to sell.',
+            'message' => 'Your account is ready. Browse products, save favourites, and message sellers - or open a shop when you are ready to sell.',
             'url' => route('marketplace.account'),
         ];
     }

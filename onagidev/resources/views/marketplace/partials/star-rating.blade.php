@@ -9,6 +9,10 @@
             $filled = $rating >= ($i - 0.25);
             $half = ! $filled && $rating >= ($i - 0.75);
         @endphp
-        <span class="mp-star {{ $filled ? 'is-filled' : ($half ? 'is-half' : '') }}" aria-hidden="true">★</span>
+        <i
+            data-lucide="star"
+            class="mp-star {{ $filled ? 'is-filled' : ($half ? 'is-half' : '') }}"
+            aria-hidden="true"
+        ></i>
     @endfor
 </span>

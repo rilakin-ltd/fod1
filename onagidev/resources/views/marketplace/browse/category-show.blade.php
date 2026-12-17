@@ -3,7 +3,7 @@
 @php
     use App\Support\Marketplace\MarketplaceSeo;
 
-    $pageTitle = $category['name'].' — products in Kenya';
+    $pageTitle = $category['name'].' - products in Kenya';
     $pageDescription = MarketplaceSeo::clip(
         'Shop '.$category['name'].' listings from Kenyan sellers. Compare prices, counties, and conditions on FODM Marketplace.'
     );

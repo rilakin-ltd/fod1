@@ -59,7 +59,7 @@ class MarketplaceCatalogueSampleSeeder extends Seeder
         $counties = County::query()->orderBy('sort_order')->get();
 
         if ($counties->isEmpty()) {
-            $this->command?->warn('No counties found — run KenyaCountiesSeeder first.');
+            $this->command?->warn('No counties found - run KenyaCountiesSeeder first.');
 
             return;
         }
@@ -174,7 +174,7 @@ class MarketplaceCatalogueSampleSeeder extends Seeder
                     'display_name' => $blueprint['display_name'],
                     'county_id' => $county->id,
                     'town' => $blueprint['town'],
-                    'description' => $blueprint['display_name'].' — sample shop for marketplace demo data across FODM categories.',
+                    'description' => $blueprint['display_name'].' - sample shop for marketplace demo data across FODM categories.',
                     'status' => SellerStatus::Active,
                     'verified_at' => now()->subDays(random_int(10, 120)),
                     'show_public_phone' => true,
@@ -274,7 +274,7 @@ class MarketplaceCatalogueSampleSeeder extends Seeder
             $shop->display_name.' lists this '.$kind.' in the',
             $categoryName.' category',
             '('.$categoryId.').',
-            'Sample listing generated for development — browse filters, category pages, and shop storefronts.',
+            'Sample listing generated for development - browse filters, category pages, and shop storefronts.',
             'Contact the seller via inbox for enquiries. Prices are indicative for demo purposes.',
         ]);
     }

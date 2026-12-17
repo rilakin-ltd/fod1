@@ -1,13 +1,13 @@
-# FODM Marketplace — Security operations
+# FODM Marketplace - Security operations
 
 ## Secrets and `.env.example`
 
 - **`.env`** and **`.env.local`** are gitignored.
-- **`/.env.example`** — production/cPanel template only (empty secrets).
-- **`/.env.local.example`** — localhost team template (XAMPP URLs, mail box names, local Google/Reverb). Put **mailbox passwords** in your private **`.env`** after copy; do not commit `.env`.
+- **`/.env.example`** - production/cPanel template only (empty secrets).
+- **`/.env.local.example`** - localhost team template (XAMPP URLs, mail box names, local Google/Reverb). Put **mailbox passwords** in your private **`.env`** after copy; do not commit `.env`.
 - If a secret was committed to Git, **rotate it** in the provider and update `.env` / server only.
 - **HostPinacle pull/deploy** does not overwrite server `.env` or auto-rotate `APP_KEY` (see `docs/CPANEL-GIT-DEPLOY.md`). Only `.env.example` templates update from Git.
-- `DEPLOY_RUN_SECRET` — long random; protects `POST /_deploy/run` on production. Disable by leaving unset.
+- `DEPLOY_RUN_SECRET` - long random; protects `POST /_deploy/run` on production. Disable by leaving unset.
 
 ## Annual external penetration test
 
@@ -32,11 +32,11 @@ php artisan marketplace:security-pen-test-reminder
 
 Recommended **in addition to** Laravel throttles:
 
-1. **Rate limiting rule** — e.g. 300 req/min per IP on `/*/marketplace/*` and login/register.
+1. **Rate limiting rule** - e.g. 300 req/min per IP on `/*/marketplace/*` and login/register.
 2. **Bot Fight Mode** or managed rules on auth endpoints.
-3. **WAF** — block known attack vectors; challenge suspicious ASNs on `POST /register`, `POST /login`, `POST /verify-email`.
+3. **WAF** - block known attack vectors; challenge suspicious ASNs on `POST /register`, `POST /login`, `POST /verify-email`.
 4. Set `TRUSTED_PROXIES=*` (or Cloudflare IP ranges) so `Request::ip()` uses `CF-Connecting-IP`.
-5. `EDGE_GLOBAL_RPM` — application safety net (default `240` per IP per minute).
+5. `EDGE_GLOBAL_RPM` - application safety net (default `240` per IP per minute).
 
 ## Turnstile (registration abuse)
 

@@ -65,7 +65,7 @@ return [
     |--------------------------------------------------------------------------
     | Kenya counties & constituencies (JSON)
     |--------------------------------------------------------------------------
-    | Source: VotePulse IEBC tables — https://votepulse.co.ke/kenya-elections/counties
+    | Source: VotePulse IEBC tables - https://votepulse.co.ke/kenya-elections/counties
     | Regenerate: python scripts/scrape_kenya_locations.py
     | Validate: php artisan marketplace:validate-kenya-locations
     */

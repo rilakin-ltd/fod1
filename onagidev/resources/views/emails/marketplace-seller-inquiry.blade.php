@@ -15,7 +15,7 @@ Message:
 {{ $message->body }}
 
 @if ($message->relationLoaded('attachments') && $message->attachments->isNotEmpty())
-Attachments: {{ $message->attachments->count() }} file(s) — open the chat to view.
+Attachments: {{ $message->attachments->count() }} file(s) - open the chat to view.
 @endif
 
 Open this chat:
@@ -24,4 +24,4 @@ Open this chat:
 Inbox:
 {{ $inboxUrl }}
 
-— FODM Marketplace
+- FODM Marketplace

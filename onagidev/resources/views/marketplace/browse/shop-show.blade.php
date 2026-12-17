@@ -5,7 +5,7 @@
 
     $shopUser = $shop->user;
     $shopLabel = $shop->isServiceOriented() ? 'Service provider' : 'Shop';
-    $pageTitle = $shop->display_name.' — '.$shopLabel.' in Kenya';
+    $pageTitle = $shop->display_name.' - '.$shopLabel.' in Kenya';
     $pageDescription = MarketplaceSeo::clip(
         $shop->description
             ?: $shop->display_name.' offers '.(int) ($shop->published_listings_count ?? 0).' listings'

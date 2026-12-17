@@ -41,7 +41,10 @@
     <meta name="twitter:site" content="{{ $twitterSite }}">
 @endif
 @include('partials.brand-font')
-<meta name="theme-color" content="#1B4332">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f8fafd">
 @include('marketplace.partials.structured-data')
 @include('marketplace.partials.styles')
 @include('partials.theme-styles')

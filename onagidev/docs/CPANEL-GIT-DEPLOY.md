@@ -16,29 +16,29 @@ git push origin main
 | Document root | HostPinacle often **locks** the domain to **`public_html`**. Deploy copies `deploy/hostpinacle/public_html-index.php` → `public_html/index.php` (full Laravel bootstrap, not a one-line `require`). |
 | Database | cPanel MySQL → credentials in server `.env` |
 | `.env` | **Once:** copy `.env.example` → `.env` on the server only; run `php artisan key:generate` once; fill `DB_*`, mail, OAuth, `DEPLOY_RUN_SECRET`, etc. **Never commit `.env`.** |
-| No edits in clone | Change **only** `.env` and `storage/` inside the repo — editing tracked PHP/views causes a **dirty tree** and disables Deploy |
+| No edits in clone | Change **only** `.env` and `storage/` inside the repo - editing tracked PHP/views causes a **dirty tree** and disables Deploy |
 
 ## `.env` and secrets on pull / deploy
 
-Git **does not update** `onagidev/.env` when you pull — the file is in `.gitignore` and lives only on the server (and in your private local copy).
+Git **does not update** `onagidev/.env` when you pull - the file is in `.gitignore` and lives only on the server (and in your private local copy).
 
 | Action | Touches production `.env`? |
 |--------|---------------------------|
-| `git pull` in `~/repositories/fod1` | **No** (unless `.env` was mistakenly committed to GitHub — never do that) |
-| **Deploy HEAD commit** / `.cpanel.yml` | **No** — deploy checks that `.env` exists and `APP_KEY` is set; it does **not** copy `.env.example` over `.env` or run `key:generate` |
-| `composer install` on the server | **No** — does not create `.env` (only `composer create-project` / local `composer setup` do) |
-| `git restore .` on tracked files | **No** — only resets tracked files (e.g. `.env.example`), not `.env` |
+| `git pull` in `~/repositories/fod1` | **No** (unless `.env` was mistakenly committed to GitHub - never do that) |
+| **Deploy HEAD commit** / `.cpanel.yml` | **No** - deploy checks that `.env` exists and `APP_KEY` is set; it does **not** copy `.env.example` over `.env` or run `key:generate` |
+| `composer install` on the server | **No** - does not create `.env` (only `composer create-project` / local `composer setup` do) |
+| `git restore .` on tracked files | **No** - only resets tracked files (e.g. `.env.example`), not `.env` |
 
 What **does** change on deploy: application code, `vendor/`, migrations, and **config/route caches** (`php artisan optimize`), which read the **existing** `.env` but do not edit it. After you change secrets in `.env`, run `php artisan config:clear` or redeploy so caches pick up new values.
 
 **Backup (recommended):** `cp ~/repositories/fod1/onagidev/.env ~/onagidev.env.backup` before the first deploy. Restore that file if you ever re-clone the repo.
 
-**Tracked templates:** `onagidev/.env.example` and `.env.local.example` **do** update from Git — they are empty templates, not your live secrets. Compare them manually when new keys are added; copy new variable *names* into server `.env` by hand.
+**Tracked templates:** `onagidev/.env.example` and `.env.local.example` **do** update from Git - they are empty templates, not your live secrets. Compare them manually when new keys are added; copy new variable *names* into server `.env` by hand.
 
-## Release (clean tree — cPanel Deploy)
+## Release (clean tree - cPanel Deploy)
 
 1. **Update from Remote**
-2. **Deploy HEAD commit** — runs `fod1/.cpanel.yml` (composer, migrate, storage:link, optimize)
+2. **Deploy HEAD commit** - runs `fod1/.cpanel.yml` (composer, migrate, storage:link, optimize)
 
 `.cpanel.yml` must live at **`fod1/.cpanel.yml`** on GitHub (not inside `onagidev/`).
 
@@ -60,6 +60,6 @@ cPanel requires **no modified tracked files** in the clone.
 
 ## Verify deploy
 
-- `storage/logs/cpanel-deploy.log` — new timestamp after Deploy  
+- `storage/logs/cpanel-deploy.log` - new timestamp after Deploy  
 - Site loads at `https://onagidev.net`  
 - `/_deploy/run` or logs if migrate failed

@@ -6,4 +6,4 @@ Your one-time sign-in code for FODM Marketplace is:
 
 This code expires in {{ $ttlMinutes }} minutes. If you did not try to sign in, you can ignore this email.
 
-— FODM Marketplace
+- FODM Marketplace

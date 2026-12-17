@@ -108,10 +108,10 @@ class SampleListingTitleBuilder
         $provider = $providers[abs(crc32($categoryId.'|svc|'.$seed)) % count($providers)];
 
         $formats = [
-            "{$provider} — {$categoryName}",
+            "{$provider} - {$categoryName}",
             "{$categoryName} (same-week booking)",
             "Residential & commercial {$categoryName}",
-            "Licensed {$categoryName} — {$provider}",
+            "Licensed {$categoryName} - {$provider}",
         ];
 
         return $formats[abs(crc32($categoryId.'|fmt|'.$seed)) % count($formats)];

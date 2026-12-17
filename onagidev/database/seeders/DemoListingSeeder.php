@@ -91,7 +91,7 @@ class DemoListingSeeder extends Seeder
                     'currency' => 'KES',
                     'county_id' => $countyId,
                     'town' => $town,
-                    'description' => $title . ' — sample listing for marketplace development and UI testing.',
+                    'description' => $title . ' - sample listing for marketplace development and UI testing.',
                     'price' => $price,
                     'price_type' => $priceType,
                     'condition' => $condition,

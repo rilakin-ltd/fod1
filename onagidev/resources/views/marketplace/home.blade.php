@@ -14,25 +14,68 @@
 @endphp
 
 @section('content')
-    <section class="mp-hero" aria-labelledby="mp-home-hero-heading">
-        <div class="mp-container">
-            <h1 id="mp-home-hero-heading">{{ config('marketplace.tagline') }}</h1>
-            <p class="mp-tagline">{{ config('marketplace.subtagline') }}</p>
-
-            <p class="mp-hero-org" style="font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:1rem;">
-                {{ config('marketplace.name') }}
-            </p>
-
-            <form action="{{ route('marketplace.products.index') }}" method="get" class="mp-hero-search-form">
-                <input
-                    type="search"
-                    name="q"
-                    class="mp-input"
-                    placeholder="What are you looking for?"
-                    aria-label="Search products"
-                    enterkeyhint="search"
-                >
-            </form>
+    @php
+        $heroListing = $recentListings->first();
+        if ($heroListing) {
+            $heroListing->loadMissing(['images', 'sellerProfile']);
+            $heroUrls = $heroListing->images->sortBy('sort_order')->map(fn ($img) => $img->url());
+            $heroCover = $heroUrls->first() ?? $heroListing->coverUrl();
+        }
+    @endphp
+    <section class="mp-hero mp-hero--trust" aria-labelledby="mp-home-hero-heading">
+        <div class="mp-container mp-hero-grid">
+            <div class="mp-hero-content">
+                <span class="mp-hero-eyebrow">Verified sellers · safety first</span>
+                <h1 id="mp-home-hero-heading">
+                    Shop with <em>total confidence.</em>
+                </h1>
+                <p class="mp-tagline">
+                    {{ config('marketplace.name') }} connects buyers and sellers across Kenya.
+                    Listings, messaging, and reviews - with clear safety guidance at every step.
+                </p>
+                <div class="mp-hero-actions">
+                    <a href="{{ route('marketplace.products.index') }}" class="mp-btn mp-btn-primary mp-btn-hero">Start shopping securely</a>
+                    <a href="{{ route('marketplace.pages.show', 'safety') }}" class="mp-btn mp-btn-outline mp-btn-hero">How protection works</a>
+                </div>
+                <p class="mp-hero-trust" role="note">
+                    <span class="mp-hero-trust-stars" aria-hidden="true">
+                        @for ($i = 0; $i < 5; $i++)
+                            <i data-lucide="star" class="mp-hero-trust-star"></i>
+                        @endfor
+                    </span>
+                    <span>Trusted marketplace · buyer–seller contact on your terms</span>
+                </p>
+            </div>
+            @if ($heroListing && $heroCover)
+                <aside class="mp-hero-visual" aria-label="Featured listing">
+                    <div class="mp-hero-floating-pill mp-hero-floating-pill--1">
+                        <span class="mp-hero-pill-dot" aria-hidden="true"></span>
+                        Direct seller contact
+                    </div>
+                    <div class="mp-hero-floating-pill mp-hero-floating-pill--2">
+                        <i data-lucide="shield-check" class="mp-hero-pill-icon" aria-hidden="true"></i>
+                        Safety centre guides
+                    </div>
+                    <a href="{{ route('marketplace.products.show', $heroListing->slug) }}" class="mp-hero-card">
+                        <div class="mp-hero-card-img">
+                            <img src="{{ $heroCover }}" alt="{{ $heroListing->title }}" loading="eager" decoding="async">
+                        </div>
+                        <div class="mp-hero-card-row">
+                            <div>
+                                <div class="mp-hero-card-title">{{ $heroListing->title }}</div>
+                                <div class="mp-hero-card-meta">
+                                    @if ($heroListing->sellerProfile?->display_name)
+                                        {{ $heroListing->sellerProfile->display_name }} · Listed on {{ config('marketplace.short_name') }}
+                                    @else
+                                        {{ $heroListing->metaLine() }}
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="mp-hero-card-price">{{ $heroListing->formattedPrice() }}</div>
+                        </div>
+                    </a>
+                </aside>
+            @endif
         </div>
     </section>
 
@@ -111,10 +154,10 @@
 
     <section class="mp-section" aria-labelledby="mp-home-cta-heading">
         <div class="mp-container">
-            <aside class="mp-cta">
+            <aside class="mp-cta mp-cta--band">
                 <h2 id="mp-home-cta-heading">Have something to sell?</h2>
                 <p>Create an account and list your products for free during our launch.</p>
-                <a href="{{ route('marketplace.register') }}" class="mp-btn mp-btn-primary">Get started</a>
+                <a href="{{ route('marketplace.register') }}" class="mp-btn mp-btn-primary mp-btn-hero">Get started</a>
             </aside>
         </div>
     </section>

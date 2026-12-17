@@ -175,7 +175,7 @@ Route::name('marketplace.')->group(function () {
         ->name('deploy.run');
 
     /*
-    | Public storefront — must stay last (single-segment seller slug).
+    | Public storefront - must stay last (single-segment seller slug).
     | e.g. /marketplace/tech-solutions-ke or https://onagidev.net/tech-solutions-ke
     */
     Route::get('/{slug}', [ListingBrowseController::class, 'shop'])

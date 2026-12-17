@@ -62,7 +62,7 @@ This app serves two surfaces from one Laravel codebase:
 Configure in `.env` (see `.env.example`):
 
 - **Production:** `DOMAIN_ROUTING=true`, `LANDING_DOMAIN`, `MARKETPLACE_DOMAIN`, `LANDING_URL`, `MARKETPLACE_URL`
-- **Local (single host / XAMPP):** `DOMAIN_ROUTING=false` — landing at `/`, marketplace at `/marketplace`
+- **Local (single host / XAMPP):** `DOMAIN_ROUTING=false` - landing at `/`, marketplace at `/marketplace`
 
 Marketplace config: `config/marketplace.php`. Domain URLs: `config/domains.php`.
 
@@ -72,7 +72,7 @@ Controllers live under `app/Http/Controllers/Marketplace/`.
 
 Before push: `php artisan deploy:readiness --fail` (from `onagidev/`).
 
-See **`docs/CPANEL-GIT-DEPLOY.md`** — `.cpanel.yml` at **`fod1/`** repo root, document root → `onagidev/public`, server `.env`, then **Update from Remote** + **Deploy HEAD commit** (requires clean Git tree).
+See **`docs/CPANEL-GIT-DEPLOY.md`** - `.cpanel.yml` at **`fod1/`** repo root, document root → `onagidev/public`, server `.env`, then **Update from Remote** + **Deploy HEAD commit** (requires clean Git tree).
 
 ### Phase 1 (foundation)
 
@@ -83,7 +83,7 @@ php artisan migrate
 php artisan db:seed
 ```
 
-This seeds all 47 Kenyan counties, marketplace categories, platform settings, and an admin user (`admin@onagidev.net` / `password` — change in production).
+This seeds all 47 Kenyan counties, marketplace categories, platform settings, and an admin user (`admin@onagidev.net` / `password` - change in production).
 
 Marketplace auth: register, login, account, and seller onboarding (`/seller/onboarding`) with real `seller_profiles` and public shop URLs at `/shops/{slug}`.
 

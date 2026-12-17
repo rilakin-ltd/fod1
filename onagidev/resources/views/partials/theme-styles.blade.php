@@ -2,26 +2,26 @@
     :root,
     html[data-theme='light'] {
         color-scheme: light;
-        --mp-input-bg: #eef2f0;
+        --mp-input-bg: #eaf0f8;
         --color-surface: #ffffff;
-        --color-heading: #081c15;
+        --color-heading: #102a43;
         --color-navbar-bg: #ffffff;
-        --color-navbar-text: #1b4332;
-        --color-navbar-muted: #4a6358;
+        --color-navbar-text: #102a43;
+        --color-navbar-muted: #486581;
 
-        --mp-auth-hero-bg: #081c15;
+        --mp-auth-hero-bg: #102a43;
         --mp-auth-hero-text: #ffffff;
-        --mp-auth-hero-muted: rgba(255, 255, 255, 0.55);
+        --mp-auth-hero-muted: rgba(248, 250, 253, 0.58);
         --mp-auth-sheet-bg: #ffffff;
-        --mp-auth-sheet-text: #1b4332;
-        --mp-auth-sheet-muted: #4a6358;
-        --mp-auth-label: #1b4332;
-        --mp-auth-field-border: rgba(27, 67, 50, 0.25);
-        --mp-auth-icon: #1b4332;
-        --mp-auth-btn-bg: #1b4332;
+        --mp-auth-sheet-text: #102a43;
+        --mp-auth-sheet-muted: #486581;
+        --mp-auth-label: #102a43;
+        --mp-auth-field-border: rgba(16, 42, 67, 0.18);
+        --mp-auth-icon: #e85d04;
+        --mp-auth-btn-bg: #e85d04;
         --mp-auth-btn-text: #ffffff;
-        --mp-auth-btn-hover-bg: #081c15;
-        --mp-auth-accent-link: #081c15;
+        --mp-auth-btn-hover-bg: #c2410c;
+        --mp-auth-accent-link: #c2410c;
     }
 
     html[data-theme='dark'] {
@@ -45,18 +45,23 @@
         --color-cyan: #2d6a4f;
         --color-white: #ffffff;
 
-        --mp-bg: #0a1210;
-        --mp-white: #141f1b;
-        --mp-input-bg: #1c2924;
-        --mp-midnight: #081c15;
+        --mp-bg: #0a1628;
+        --mp-white: #142033;
+        --mp-surface-alt: #1a2d47;
+        --mp-input-bg: #1a2d47;
+        --mp-midnight: #102a43;
         --mp-text-strong: var(--color-heading);
-        --mp-accent: var(--color-link);
-        --mp-success: var(--color-link);
-        --mp-slate: #c8d6ce;
-        --mp-muted: #91a398;
-        --mp-emerald: #1b4332;
-        --mp-emerald-dark: #081c15;
-        --mp-cyan: #2d6a4f;
+        --mp-accent: #ff8c2e;
+        --mp-accent-soft: rgba(255, 140, 46, 0.14);
+        --mp-accent-glow: rgba(255, 140, 46, 0.28);
+        --mp-success: #6bbf8a;
+        --mp-slate: #dce6f0;
+        --mp-muted: #8ba3b8;
+        --mp-emerald: #ff8c2e;
+        --mp-emerald-dark: #e85d04;
+        --mp-cyan: #60a5fa;
+        --mp-cta-band-bg: #102a43;
+        --mp-hero-bg: linear-gradient(160deg, #0a1628 0%, #142033 100%);
         --mp-border: rgba(255, 255, 255, 0.12);
         --mp-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
         --mp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
@@ -68,11 +73,11 @@
         --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
         --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
 
-        --color-link: #8fd4a8;
-        --color-link-hover: #c8edd6;
-        --mp-link: #8fd4a8;
+        --color-link: #ff8c2e;
+        --color-link-hover: #ffb366;
+        --mp-link: #ff8c2e;
 
-        --mp-auth-hero-bg: #081c15;
+        --mp-auth-hero-bg: #102a43;
         --mp-auth-hero-text: #ffffff;
         --mp-auth-hero-muted: rgba(255, 255, 255, 0.55);
         --mp-auth-sheet-bg: #141f1b;
@@ -80,11 +85,11 @@
         --mp-auth-sheet-muted: #91a398;
         --mp-auth-label: #c8edd6;
         --mp-auth-field-border: rgba(255, 255, 255, 0.22);
-        --mp-auth-icon: #8fd4a8;
-        --mp-auth-btn-bg: #2d6a4f;
+        --mp-auth-icon: #ff8c2e;
+        --mp-auth-btn-bg: #e85d04;
         --mp-auth-btn-text: #ffffff;
-        --mp-auth-btn-hover-bg: #1b4332;
-        --mp-auth-accent-link: #8fd4a8;
+        --mp-auth-btn-hover-bg: #c2410c;
+        --mp-auth-accent-link: #ff8c2e;
     }
 
     .theme-toggle-btn {
@@ -121,9 +126,9 @@
     /* ── Keep intentional dark brand surfaces unchanged ── */
     html[data-theme='dark'] .footer,
     html[data-theme='dark'] .mp-footer {
-        background: #081c15 !important;
-        color: rgba(255, 255, 255, 0.65);
-        border-top-color: rgba(255, 255, 255, 0.06);
+        background: var(--mp-white) !important;
+        color: var(--mp-muted);
+        border-top-color: var(--mp-border);
     }
     html[data-theme='dark'] .footer-brand {
         color: #ffffff;
@@ -135,28 +140,35 @@
         color: rgba(255, 255, 255, 0.3) !important;
     }
     html[data-theme='dark'] .mp-footer a {
-        color: rgba(255, 255, 255, 0.85);
+        color: var(--mp-slate);
     }
     html[data-theme='dark'] .mp-footer h4 {
-        color: #ffffff;
+        color: var(--color-heading);
     }
     html[data-theme='dark'] .mp-footer-copy {
-        border-top-color: rgba(255, 255, 255, 0.08);
+        border-top-color: var(--mp-border);
+        color: var(--mp-muted);
     }
 
     html[data-theme='dark'] .hero,
     html[data-theme='dark'] .page-hero,
     html[data-theme='dark'] .section-dark,
-    html[data-theme='dark'] .cta-section,
-    html[data-theme='dark'] .mp-hero {
-        background: #081c15;
+    html[data-theme='dark'] .cta-section {
+        background: #2d2a24;
         color: #ffffff;
+    }
+    html[data-theme='dark'] .mp-hero {
+        background: var(--mp-hero-bg);
+        color: var(--mp-slate);
+    }
+    html[data-theme='dark'] .mp-hero .mp-tagline {
+        color: var(--mp-muted);
     }
 
     html[data-theme='dark'] .mp-auth-overlay-track,
     html[data-theme='dark'] .mp-auth-card-side,
     html[data-theme='dark'] .mp-auth-overlay-wrap {
-        background: #1b4332;
+        background: #3a352e;
     }
 
     html[data-theme='dark'] .navbar.scrolled {

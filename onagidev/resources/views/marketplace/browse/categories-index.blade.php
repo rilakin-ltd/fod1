@@ -5,7 +5,7 @@
 
     $pageTitle = 'Marketplace categories';
     $pageDescription = MarketplaceSeo::clip(
-        'Explore every FODM category — electronics, agriculture, vehicles, services, property and more — to find products and providers across Kenya.'
+        'Explore every FODM category - electronics, agriculture, vehicles, services, property and more - to find products and providers across Kenya.'
     );
     $canonicalUrl = route('marketplace.categories.index', absolute: true);
 

@@ -37,13 +37,13 @@ class DeployReadinessCommand extends Command
         $htaccess = public_path('.htaccess');
         $htaccessBody = File::isReadable($htaccess) ? File::get($htaccess) : '';
         if (preg_match('/^\s*RewriteBase\s+\/fod1\/onagidev\/public\/?/m', $htaccessBody)) {
-            $failures[] = 'public/.htaccess has XAMPP RewriteBase — remove before production (see .env.local.example)';
+            $failures[] = 'public/.htaccess has XAMPP RewriteBase - remove before production (see .env.local.example)';
         } else {
             $this->components->info('public/.htaccess is production-safe (no XAMPP RewriteBase)');
         }
 
         if (File::isDirectory(public_path('marketplace'))) {
-            $failures[] = 'Remove public/marketplace/ folder — it blocks Laravel /marketplace routes on Apache';
+            $failures[] = 'Remove public/marketplace/ folder - it blocks Laravel /marketplace routes on Apache';
         } else {
             $this->components->info('No public/marketplace/ directory');
         }

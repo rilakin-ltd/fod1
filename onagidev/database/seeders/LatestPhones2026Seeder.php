@@ -27,7 +27,7 @@ class LatestPhones2026Seeder extends Seeder
 
         $nairobi = County::query()->where('slug', 'nairobi')->first();
         if (! $nairobi) {
-            $this->command?->warn('Nairobi county missing — run KenyaCountiesSeeder first.');
+            $this->command?->warn('Nairobi county missing - run KenyaCountiesSeeder first.');
 
             return;
         }
@@ -38,7 +38,7 @@ class LatestPhones2026Seeder extends Seeder
             ->get();
 
         if ($sellers->isEmpty()) {
-            $this->command?->warn('No phone shops found — run MarketplaceCatalogueSampleSeeder first.');
+            $this->command?->warn('No phone shops found - run MarketplaceCatalogueSampleSeeder first.');
 
             return;
         }
@@ -46,7 +46,7 @@ class LatestPhones2026Seeder extends Seeder
         $phones = [
             [
                 'slug' => 'iphone-17-pro-max-256gb-2026',
-                'title' => 'Apple iPhone 17 Pro Max 256GB — Natural Titanium',
+                'title' => 'Apple iPhone 17 Pro Max 256GB - Natural Titanium',
                 'category_id' => 'phones.mobile.smartphones.iphones',
                 'price' => 189_500,
                 'condition' => ListingCondition::New,
@@ -55,7 +55,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'iphone-17-128gb-2026',
-                'title' => 'Apple iPhone 17 128GB — Ultramarine',
+                'title' => 'Apple iPhone 17 128GB - Ultramarine',
                 'category_id' => 'phones.mobile.smartphones.iphones',
                 'price' => 124_000,
                 'condition' => ListingCondition::New,
@@ -64,7 +64,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'iphone-air-512gb-2027',
-                'title' => 'Apple iPhone Air 512GB — Cloud White (2027)',
+                'title' => 'Apple iPhone Air 512GB - Cloud White (2027)',
                 'category_id' => 'phones.mobile.smartphones.iphones',
                 'price' => 142_000,
                 'condition' => ListingCondition::New,
@@ -73,7 +73,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'galaxy-s26-ultra-512gb-2026',
-                'title' => 'Samsung Galaxy S26 Ultra 512GB — Titanium Grey',
+                'title' => 'Samsung Galaxy S26 Ultra 512GB - Titanium Grey',
                 'category_id' => 'phones.mobile.smartphones.android-phones',
                 'price' => 178_900,
                 'condition' => ListingCondition::New,
@@ -82,7 +82,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'galaxy-s26-plus-256gb-2026',
-                'title' => 'Samsung Galaxy S26+ 256GB — Mint Green',
+                'title' => 'Samsung Galaxy S26+ 256GB - Mint Green',
                 'category_id' => 'phones.mobile.smartphones.android-phones',
                 'price' => 138_500,
                 'condition' => ListingCondition::New,
@@ -91,7 +91,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'galaxy-z-fold-8-512gb-2026',
-                'title' => 'Samsung Galaxy Z Fold 8 512GB — Phantom Black',
+                'title' => 'Samsung Galaxy Z Fold 8 512GB - Phantom Black',
                 'category_id' => 'phones.mobile.smartphones.android-phones',
                 'price' => 245_000,
                 'condition' => ListingCondition::New,
@@ -100,7 +100,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'google-pixel-11-pro-256gb-2026',
-                'title' => 'Google Pixel 11 Pro 256GB — Obsidian',
+                'title' => 'Google Pixel 11 Pro 256GB - Obsidian',
                 'category_id' => 'phones.mobile.smartphones.android-phones',
                 'price' => 132_000,
                 'condition' => ListingCondition::New,
@@ -109,7 +109,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'xiaomi-16-ultra-512gb-2026',
-                'title' => 'Xiaomi 16 Ultra 512GB — Black (Leica)',
+                'title' => 'Xiaomi 16 Ultra 512GB - Black (Leica)',
                 'category_id' => 'phones.mobile.smartphones.android-phones',
                 'price' => 115_000,
                 'condition' => ListingCondition::New,
@@ -118,7 +118,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'tecno-phantom-v-fold-3-2026',
-                'title' => 'Tecno Phantom V Fold 3 256GB — Ceramic White',
+                'title' => 'Tecno Phantom V Fold 3 256GB - Ceramic White',
                 'category_id' => 'phones.mobile.smartphones.android-phones',
                 'price' => 89_500,
                 'condition' => ListingCondition::New,
@@ -127,7 +127,7 @@ class LatestPhones2026Seeder extends Seeder
             ],
             [
                 'slug' => 'samsung-galaxy-s26-128gb-used-2026',
-                'title' => 'Samsung Galaxy S26 128GB — Graphite (9/10, under 6 months)',
+                'title' => 'Samsung Galaxy S26 128GB - Graphite (9/10, under 6 months)',
                 'category_id' => 'phones.mobile.smartphones.android-phones',
                 'price' => 72_000,
                 'condition' => ListingCondition::Used,
@@ -147,10 +147,10 @@ class LatestPhones2026Seeder extends Seeder
             $listingType = $catalogue->listingTypeFor($phone['category_id']) ?? 'product';
 
             $description = implode("\n\n", [
-                'Genuine '.$phone['attributes']['brand'].' '.$phone['attributes']['model'].' — '.$phone['attributes']['storage'].', '.$phone['attributes']['os'].'.',
+                'Genuine '.$phone['attributes']['brand'].' '.$phone['attributes']['model'].' - '.$phone['attributes']['storage'].', '.$phone['attributes']['os'].'.',
                 '2026/27 model year stock. Sealed where new; full Kenyan warranty paperwork where applicable.',
                 'Pickup in '.$seller->town.' or CBD meet-up; same-day delivery within Nairobi on request.',
-                'Message before paying — verify IMEI and bundle inclusions.',
+                'Message before paying - verify IMEI and bundle inclusions.',
             ]);
 
             $listing = Listing::query()->updateOrCreate(

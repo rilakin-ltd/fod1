@@ -1,5 +1,5 @@
 #!/bin/bash
-# HostPinacle: document root locked to ~/public_html — run from onagidev/ after git pull.
+# HostPinacle: document root locked to ~/public_html - run from onagidev/ after git pull.
 set -euo pipefail
 
 HOME_DIR="${HOME:-/home6/onagidev}"
@@ -19,7 +19,7 @@ fi
 
 PHP=/usr/local/bin/php
 if ! grep -q '^APP_KEY=base64:' .env; then
-  echo "APP_KEY missing in .env — run: php artisan key:generate (once, on the server only)."
+  echo "APP_KEY missing in .env - run: php artisan key:generate (once, on the server only)."
   exit 1
 fi
 
