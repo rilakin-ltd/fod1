@@ -56,8 +56,8 @@ This app serves two surfaces from one Laravel codebase:
 
 | Surface | Production domain | Views | Routes |
 |--------|-------------------|-------|--------|
-| FOD landing | `www.onagidev.net` | `resources/views/landingpage/` | `routes/landing.php` |
-| FODM marketplace | `onagidev.net` | `resources/views/marketplace/` | `routes/marketplace.php` |
+| FOD landing | `onagidev.net` | `resources/views/landingpage/` | `routes/landing.php` |
+| FODM marketplace | `lunamart.onagidev.net` | `resources/views/marketplace/` | `routes/marketplace.php` |
 
 Configure in `.env` (see `.env.example`):
 

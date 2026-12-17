@@ -47,7 +47,7 @@ What **does** change on deploy: application code, `vendor/`, migrations, and **c
 Set `DEPLOY_RUN_SECRET` in server `.env`, then after pull:
 
 ```bash
-curl -X POST "https://onagidev.net/_deploy/run" -H "X-Deploy-Token: YOUR_SECRET"
+curl -X POST "https://lunamart.onagidev.net/_deploy/run" -H "X-Deploy-Token: YOUR_SECRET"
 ```
 
 ## Clean working tree (so Deploy enables)
@@ -61,5 +61,5 @@ cPanel requires **no modified tracked files** in the clone.
 ## Verify deploy
 
 - `storage/logs/cpanel-deploy.log` - new timestamp after Deploy  
-- Site loads at `https://onagidev.net`  
+- Landing at `https://onagidev.net`, marketplace at `https://lunamart.onagidev.net`  
 - `/_deploy/run` or logs if migrate failed

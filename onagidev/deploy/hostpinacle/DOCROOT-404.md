@@ -51,7 +51,9 @@ If your docroot from Step 1 is **not** `public_html`, tell HostPinacle or change
 
 ## URLs (production `DOMAIN_ROUTING=true`)
 
-- Marketplace: **https://onagidev.net/** (not `…/marketplace` - that path redirects to `/` after deploy)
-- Landing: **https://www.onagidev.net/** (must use the same docroot or its own bridge)
+- Landing: **https://onagidev.net/**
+- Marketplace: **https://lunamart.onagidev.net/** (not `…/marketplace` on that host - that path redirects to `/` after deploy)
 
-If you see Laravel’s “Page not found” with the marketplace header, the app is running; use the URLs above or fix the exact link (e.g. Google OAuth callback: `https://onagidev.net/auth/google/callback`).
+Both hostnames must share the same document root (`public_html` with deploy bridge). cPanel → **Create Domain** → subdomain **lunamart.onagidev.net** → **Share document root with onagidev.net**.
+
+If you see Laravel’s “Page not found” with the marketplace header, the app is running; fix `.env` `LANDING_DOMAIN` / `MARKETPLACE_DOMAIN` or OAuth (e.g. Google callback: `https://lunamart.onagidev.net/auth/google/callback`).
