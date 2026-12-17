@@ -44,6 +44,132 @@
             box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.22), 0 24px 48px -16px rgba(0, 0, 0, 0.08);
         }
 
+        /* pros / cons on hover */
+        .palette-insight {
+            position: absolute;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem 2rem;
+            background: rgba(12, 16, 22, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: #f1f5f9;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+            pointer-events: none;
+            overflow-y: auto;
+        }
+
+        @media (hover: hover) {
+            .landing:hover .palette-insight {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+        }
+
+        .palette-insight-panel {
+            width: 100%;
+            max-width: 680px;
+            text-align: left;
+        }
+
+        .palette-insight-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.35rem;
+        }
+
+        .palette-insight-lead {
+            font-size: 0.78rem;
+            color: rgba(241, 245, 249, 0.65);
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .palette-insight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem 2rem;
+        }
+
+        @media (max-width: 640px) {
+            .palette-insight-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .palette-insight h4 {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.55rem;
+        }
+
+        .palette-insight h4.pros-title {
+            color: #6ee7b7;
+        }
+
+        .palette-insight h4.cons-title {
+            color: #fca5a5;
+        }
+
+        .palette-insight ul {
+            list-style: none;
+            font-size: 0.8rem;
+            line-height: 1.55;
+            color: rgba(241, 245, 249, 0.92);
+        }
+
+        .palette-insight li {
+            position: relative;
+            padding-left: 1rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .palette-insight li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(241, 245, 249, 0.45);
+        }
+
+        .palette-insight-dismiss {
+            margin-top: 1.25rem;
+            font-size: 0.72rem;
+            color: rgba(241, 245, 249, 0.5);
+        }
+
+        .palette-hover-hint {
+            display: none;
+        }
+
+        @media (hover: hover) {
+            .palette-hover-hint {
+                display: block;
+                position: absolute;
+                top: 1.2rem;
+                right: 1.2rem;
+                z-index: 21;
+                font-size: 0.65rem;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: rgba(30, 30, 35, 0.45);
+                pointer-events: none;
+            }
+        }
+
         /* page number badge floating top-left */
         .page-badge {
             position: absolute;
@@ -262,6 +388,15 @@
             background: var(--surface-alt);
             border: 2px solid var(--bg);
             margin-left: -8px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .trust-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .trust-avatar:first-child {
@@ -306,11 +441,24 @@
             overflow: hidden;
         }
 
+        .hero-card-img img,
+        .product-img > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
         .hero-card-img::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 60%);
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 55%);
+            opacity: 0.45;
         }
 
         .hero-card-row {
@@ -439,6 +587,7 @@
             position: absolute;
             top: 0.7rem;
             left: 0.7rem;
+            z-index: 2;
             background: var(--accent);
             color: var(--accent-text, #fff);
             font-size: 0.6rem;
@@ -1008,6 +1157,33 @@
     <!-- ============ PAGE 1: CLASSIC MARKETPLACE ============ -->
     <div class="landing design-1">
         <div class="page-badge">01 · Classic marketplace</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 01 · Classic marketplace">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">01 · Classic marketplace</div>
+                <p class="palette-insight-lead">Safe, familiar e-commerce layout — good default for a general multi-seller marketplace.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Instantly readable hierarchy (nav → hero → grid)</li>
+                    <li>High-contrast orange CTA suits conversion-focused flows</li>
+                    <li>Scales from few categories to large catalogues</li>
+                    <li>Neutral base; easy to white-label per seller</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>Looks similar to many global marketplaces</li>
+                    <li>Less emotional storytelling for community brands</li>
+                    <li>Orange-heavy UI can feel “discount” if overused</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">MARKET<span>.</span></div>
@@ -1036,17 +1212,17 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> 4.9 from 12k reviews</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Wireless Headphones</div>
@@ -1067,7 +1243,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Popular</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Popular</span></div>
                     <div class="product-info">
                         <div class="product-name">Minimal Leather Wallet</div>
                         <div class="product-meta">
@@ -1077,7 +1253,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">-30%</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1514431164387-4f9337c08554?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">-30%</span></div>
                     <div class="product-info">
                         <div class="product-name">Ceramic Pour-Over</div>
                         <div class="product-meta">
@@ -1087,7 +1263,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Organic Cotton Tee</div>
                         <div class="product-meta">
@@ -1097,7 +1273,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">New</span></div>
                     <div class="product-info">
                         <div class="product-name">Smart Desk Lamp</div>
                         <div class="product-meta">
@@ -1184,6 +1360,33 @@
     <!-- ============ PAGE 2: EDITORIAL & INDIE ============ -->
     <div class="landing design-2">
         <div class="page-badge">02 · Editorial & indie</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 02 · Editorial & indie">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">02 · Editorial & indie</div>
+                <p class="palette-insight-lead">Magazine-like tone for makers, artists, and small studios.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Strong “human behind the product” positioning</li>
+                    <li>Warm cream palette feels curated, not corporate</li>
+                    <li>Encourages browsing and discovery over search-only</li>
+                    <li>Differentiates from mass-market giants</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>Weaker urgency for deal-driven shoppers</li>
+                    <li>Needs rich photography and seller stories to work</li>
+                    <li>Can feel slow if catalogue grows very large</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">ATELIER<span>.</span></div>
@@ -1212,16 +1415,16 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> Loved by 8,000+ collectors</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1578746350265-3a6ccda44e04?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Hand-thrown Stoneware Vase</div>
@@ -1242,7 +1445,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">One-of-a-kind</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">One-of-a-kind</span></div>
                     <div class="product-info">
                         <div class="product-name">Linen Bound Journal</div>
                         <div class="product-meta">
@@ -1252,7 +1455,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">Small batch</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1603006905003-6f793b2d64f7?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">Small batch</span></div>
                     <div class="product-info">
                         <div class="product-name">Natural Beeswax Candle</div>
                         <div class="product-meta">
@@ -1262,7 +1465,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1513519245088-0eaff26d1a8e?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Botanical Print No. 4</div>
                         <div class="product-meta">
@@ -1272,7 +1475,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">New</span></div>
                     <div class="product-info">
                         <div class="product-name">Raw Clay Mug Set</div>
                         <div class="product-meta">
@@ -1356,6 +1559,33 @@
     <!-- ============ PAGE 3: ECO & CIRCULAR ============ -->
     <div class="landing design-3">
         <div class="page-badge">03 · Eco & circular</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 03 · Eco & circular">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">03 · Eco & circular</div>
+                <p class="palette-insight-lead">Values-led palette aligned with sustainability, reuse, and local trade.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Forest green builds trust for eco / pre-loved listings</li>
+                    <li>Calm background reduces visual fatigue</li>
+                    <li>Fits FODM “build Nyanza” / circular economy narrative</li>
+                    <li>Badges (refillable, pre-loved) feel on-brand</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>May imply smaller assortment if not balanced</li>
+                    <li>Less punch for flash sales or electronics</li>
+                    <li>Green palette needs careful contrast for accessibility</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">REWILD<span>.</span></div>
@@ -1384,17 +1614,17 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> 50k+ planet-friendly orders</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Refillable Bamboo Bottle</div>
@@ -1415,7 +1645,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Refillable</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Refillable</span></div>
                     <div class="product-info">
                         <div class="product-name">Solid Shampoo Bar</div>
                         <div class="product-meta">
@@ -1425,7 +1655,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">Pre-loved</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">Pre-loved</span></div>
                     <div class="product-info">
                         <div class="product-name">Vintage Denim Jacket</div>
                         <div class="product-meta">
@@ -1435,7 +1665,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1523363376076-494f83f3416b?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Recycled Glass Tumbler</div>
                         <div class="product-meta">
@@ -1445,7 +1675,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Local</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Local</span></div>
                     <div class="product-info">
                         <div class="product-name">Beeswax Food Wraps</div>
                         <div class="product-meta">
@@ -1529,6 +1759,33 @@
     <!-- ============ PAGE 4: HIGH-VELOCITY DEALS ============ -->
     <div class="landing design-4">
         <div class="page-badge">04 · High-velocity deals</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 04 · High-velocity deals">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">04 · High-velocity deals</div>
+                <p class="palette-insight-lead">Promotion-first skin for flash sales, countdowns, and clearance.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Sale tags and crimson accents drive click-through</li>
+                    <li>Clear “deal hunter” mental model</li>
+                    <li>Works well with limited-stock messaging</li>
+                    <li>High energy for campaigns and seasonality</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>Can erode premium or handmade positioning</li>
+                    <li>Repeat visitors may tune out constant “sale” noise</li>
+                    <li>Harder to signal long-term seller relationships</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">PULSE<span>.</span></div>
@@ -1557,16 +1814,16 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> 1.2M+ deals claimed</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Smart Fitness Watch</div>
@@ -1587,7 +1844,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">-50%</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a509?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">-50%</span></div>
                     <div class="product-info">
                         <div class="product-name">Noise-Cancelling Earbuds</div>
                         <div class="product-meta">
@@ -1597,7 +1854,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">-35%</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">-35%</span></div>
                     <div class="product-info">
                         <div class="product-name">Portable Espresso Maker</div>
                         <div class="product-meta">
@@ -1607,7 +1864,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Almost gone</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1524488532931-07a30e14ddb7?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Almost gone</span></div>
                     <div class="product-info">
                         <div class="product-name">LED Desk Light</div>
                         <div class="product-meta">
@@ -1617,7 +1874,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">-25%</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">-25%</span></div>
                     <div class="product-info">
                         <div class="product-name">Travel Backpack 25L</div>
                         <div class="product-meta">
@@ -1701,6 +1958,33 @@
     <!-- ============ PAGE 5: TRUST ANCHOR ============ -->
     <div class="landing design-5">
         <div class="page-badge">05 · Trust anchor</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 05 · Trust anchor">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">05 · Trust anchor</div>
+                <p class="palette-insight-lead">Security- and credibility-first — payments, verification, buyer protection.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Deep blue signals reliability for first-time buyers</li>
+                    <li>Orange accent keeps primary actions visible</li>
+                    <li>Ideal for OTP, escrow, and verified-seller messaging</li>
+                    <li>Professional tone for B2B-ish categories</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>Can feel corporate or bank-like</li>
+                    <li>Less warmth for community / diaspora storytelling</li>
+                    <li>Requires real trust proof (badges, policies) to earn it</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">SAFECART<span>.</span></div>
@@ -1729,17 +2013,17 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> 4.9 · 50k+ protected orders</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Encrypted Card Reader</div>
@@ -1760,7 +2044,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Verified</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a22?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Verified</span></div>
                     <div class="product-info">
                         <div class="product-name">Secure Travel Adapter</div>
                         <div class="product-meta">
@@ -1770,7 +2054,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">Top rated</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">Top rated</span></div>
                     <div class="product-info">
                         <div class="product-name">Anti-Theft Laptop Bag</div>
                         <div class="product-meta">
@@ -1780,7 +2064,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Privacy Screen Filter</div>
                         <div class="product-meta">
@@ -1790,7 +2074,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1601784551446-20c9a07bd851?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">New</span></div>
                     <div class="product-info">
                         <div class="product-name">RFID Card Sleeve</div>
                         <div class="product-meta">
@@ -1874,6 +2158,33 @@
     <!-- ============ PAGE 6: CRAFT & EARTH ============ -->
     <div class="landing design-6">
         <div class="page-badge">06 · Craft & earth</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 06 · Craft & earth">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">06 · Craft & earth</div>
+                <p class="palette-insight-lead">Tactile, artisan marketplace — agriculture, food, crafts, local producers.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Earthy palette matches produce, textiles, and workshops</li>
+                    <li>Feels local and authentic for Nyanza sellers</li>
+                    <li>Supports “handmade / small batch” tags naturally</li>
+                    <li>Warm without feeling old-fashioned</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>Overlaps visually with Editorial (#2) and Heritage (#10)</li>
+                    <li>Heavy reliance on product photography quality</li>
+                    <li>May under-serve tech or digital goods categories</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">HANDMADE<span>.</span></div>
@@ -1902,16 +2213,16 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> 3,200+ five-star makers</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1563013543-6961f640ed58?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Hand-Stitched Leather Tote</div>
@@ -1932,7 +2243,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Handmade</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1615485290382-441e4d15628a?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Handmade</span></div>
                     <div class="product-info">
                         <div class="product-name">Walnut Serving Board</div>
                         <div class="product-meta">
@@ -1942,7 +2253,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">Limited</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">Limited</span></div>
                     <div class="product-info">
                         <div class="product-name">Hand-Dyed Wool Throw</div>
                         <div class="product-meta">
@@ -1952,7 +2263,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1584100936593-27b1c2ceb80c?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Beeswax Taper Candles</div>
                         <div class="product-meta">
@@ -1962,7 +2273,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">New</span></div>
                     <div class="product-info">
                         <div class="product-name">Stoneware Dinner Set</div>
                         <div class="product-meta">
@@ -2046,6 +2357,33 @@
     <!-- ============ PAGE 7: CALM COASTAL ============ -->
     <div class="landing design-7">
         <div class="page-badge">07 · Calm coastal</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 07 · Calm coastal">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">07 · Calm coastal</div>
+                <p class="palette-insight-lead">Relaxed lifestyle tone — wellness, home, leisure, services.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Teal + amber feels fresh and approachable</li>
+                    <li>Low stress UI for longer browse sessions</li>
+                    <li>Good for services, tourism-adjacent listings</li>
+                    <li>Soft contrast is easy on the eyes</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>Weak sense of urgency vs deals palette (#4)</li>
+                    <li>Cool-warm mix can muddy brand if icons clash</li>
+                    <li>Less authoritative for high-ticket B2B items</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">TIDE<span>.</span></div>
@@ -2074,16 +2412,16 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> 4.8 from 9k+ calm shoppers</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d12836?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Linen Beach Throw</div>
@@ -2104,7 +2442,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Popular</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1517704974616-8360a8c26590?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Popular</span></div>
                     <div class="product-info">
                         <div class="product-name">Glass Cold Brew Carafe</div>
                         <div class="product-meta">
@@ -2114,7 +2452,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">-20%</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1501780363824-12c740fb3144?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">-20%</span></div>
                     <div class="product-info">
                         <div class="product-name">Cotton Beach Towel</div>
                         <div class="product-meta">
@@ -2124,7 +2462,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Cork Yoga Mat</div>
                         <div class="product-meta">
@@ -2134,7 +2472,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">New</span></div>
                     <div class="product-info">
                         <div class="product-name">Sea Salt Body Scrub</div>
                         <div class="product-meta">
@@ -2218,6 +2556,33 @@
     <!-- ============ PAGE 8: SOFT MINIMAL ============ -->
     <div class="landing design-8">
         <div class="page-badge">08 · Soft minimal</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 08 · Soft minimal">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">08 · Soft minimal</div>
+                <p class="palette-insight-lead">Quiet, content-forward layout with lots of breathing room.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Minimal chrome; products and photos dominate</li>
+                    <li>Easy to map to a design system / components</li>
+                    <li>Modern without trendy gradients or clutter</li>
+                    <li>Flexible for both physical goods and services</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>Subtle personality — needs strong brand voice elsewhere</li>
+                    <li>Can look empty before catalogue is populated</li>
+                    <li>Rust accent may not stand out on small mobile CTAs</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">FORME<span>.</span></div>
@@ -2246,16 +2611,16 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> Handpicked by our curators</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Brushed Steel Kettle</div>
@@ -2276,7 +2641,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Curated</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1616597119415-fe7ad3d3b5c7?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Curated</span></div>
                     <div class="product-info">
                         <div class="product-name">Linen Napkin Set</div>
                         <div class="product-meta">
@@ -2286,7 +2651,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">Editor's pick</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1578504917775-e306d2c1e379?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">Editor's pick</span></div>
                     <div class="product-info">
                         <div class="product-name">Minimal Ceramic Bowl</div>
                         <div class="product-meta">
@@ -2296,7 +2661,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Merino Wool Scarf</div>
                         <div class="product-meta">
@@ -2306,7 +2671,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">New</span></div>
                     <div class="product-info">
                         <div class="product-name">Glass Water Carafe</div>
                         <div class="product-meta">
@@ -2390,6 +2755,33 @@
     <!-- ============ PAGE 9: MODERN SLATE ============ -->
     <div class="landing design-9">
         <div class="page-badge">09 · Modern slate</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 09 · Modern slate">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">09 · Modern slate</div>
+                <p class="palette-insight-lead">Tech-forward marketplace — gadgets, tools, pro sellers, dashboards.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Slate + vivid orange reads “capable” and current</li>
+                    <li>Pairs well with seller workspace / analytics UI</li>
+                    <li>Strong grid density for SKUs and specs</li>
+                    <li>Appeals to younger, mobile-first buyers</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>Cool gray can feel impersonal for community brands</li>
+                    <li>Orange accent is common in SaaS (less unique)</li>
+                    <li>Less heritage warmth for FOD-specific storytelling</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">NOVA<span>.</span></div>
@@ -2418,17 +2810,17 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> 4.9 from 20k+ shoppers</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1555529669-9d24585b62d9?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Modular Desk Organizer</div>
@@ -2449,7 +2841,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">#1 Trending</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1587822185623-988aafdf9791?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">#1 Trending</span></div>
                     <div class="product-info">
                         <div class="product-name">Magnetic Phone Stand</div>
                         <div class="product-meta">
@@ -2459,7 +2851,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">-25%</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1587829741301-dc58b5311283?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">-25%</span></div>
                     <div class="product-info">
                         <div class="product-name">Compact Mechanical Keyboard</div>
                         <div class="product-meta">
@@ -2469,7 +2861,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Smart Cable Organizer</div>
                         <div class="product-meta">
@@ -2479,7 +2871,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">New drop</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1597872200959-86b782728ea1?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">New drop</span></div>
                     <div class="product-info">
                         <div class="product-name">Portable SSD 1TB</div>
                         <div class="product-meta">
@@ -2564,6 +2956,33 @@
     <!-- ============ PAGE 10: HERITAGE WARMTH ============ -->
     <div class="landing design-10">
         <div class="page-badge">10 · Heritage warmth</div>
+        <div class="palette-hover-hint">Hover for pros &amp; cons</div>
+        <div class="palette-insight" role="dialog" aria-label="Palette review: 10 · Heritage warmth">
+            <div class="palette-insight-panel">
+                <div class="palette-insight-title">10 · Heritage warmth</div>
+                <p class="palette-insight-lead">Vintage, restored goods, and sellers with provenance — “archive” shopping.</p>
+                <div class="palette-insight-grid">
+                    <div>
+                        <h4 class="pros-title">Pros</h4>
+                        <ul>
+                    <li>Terracotta + cream supports stories and restoration</li>
+                    <li>Strong fit for collectibles, antiques, legacy crafts</li>
+                    <li>Aligns with FOD heritage and diaspora nostalgia</li>
+                    <li>Distinct from generic “startup marketplace” look</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cons-title">Cons</h4>
+                        <ul>
+                    <li>May skew older demographic if not balanced</li>
+                    <li>Less native for fast-moving consumer electronics</li>
+                    <li>Typography and ornament must stay restrained to avoid kitsch</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="palette-insight-dismiss">Move cursor away to preview the layout</p>
+            </div>
+        </div>
         <nav class="nav">
             <div class="nav-left">
                 <div class="logo">HERITAGE<span>.</span></div>
@@ -2592,17 +3011,17 @@
                 </div>
                 <div class="hero-trust">
                     <div class="trust-avatars">
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
-                        <div class="trust-avatar"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
+                        <div class="trust-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <span><span class="trust-stars">★★★★★</span> 12 years, 100k+ happy buyers</span>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="hero-card">
-                    <div class="hero-card-img"></div>
+                    <div class="hero-card-img"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="hero-card-row">
                         <div>
                             <div class="hero-card-title">Vintage Brass Desk Lamp</div>
@@ -2623,7 +3042,7 @@
             </div>
             <div class="product-grid">
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">Vintage</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">Vintage</span></div>
                     <div class="product-info">
                         <div class="product-name">Leather-Bound Notebook</div>
                         <div class="product-meta">
@@ -2633,7 +3052,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag sale">Restored</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1615485290382-441e4d15628a?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag sale">Restored</span></div>
                     <div class="product-info">
                         <div class="product-name">Mahogany Serving Tray</div>
                         <div class="product-meta">
@@ -2643,7 +3062,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9a38f8?w=500&q=80" alt="" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <div class="product-name">Brass Compass</div>
                         <div class="product-meta">
@@ -2653,7 +3072,7 @@
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-img"><span class="tag">New</span></div>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1584100936593-27b1c2ceb80c?w=500&q=80" alt="" loading="lazy" decoding="async"><span class="tag">New</span></div>
                     <div class="product-info">
                         <div class="product-name">Wool Blanket</div>
                         <div class="product-meta">
