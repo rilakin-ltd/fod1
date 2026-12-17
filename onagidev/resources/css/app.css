@@ -14,14 +14,14 @@
    FOD Design System
    ============================================= */
 :root {
-  /* Colors */
-  --color-midnight: #1F2A44;
-  --color-emerald: #00A859;
-  --color-royal: #2D5AA0;
-  --color-cyan: #00BFFF;
-  --color-cloud: #F8FAFC;
-  --color-white: #FFFFFF;
-  --color-text: #334155;
+  /* Colors (FOD jungle green, aligned with landing + legacy marketplace) */
+  --color-midnight: #081C15;
+  --color-emerald: #1B4332;
+  --color-royal: #1B4332;
+  --color-cyan: #2D6A4F;
+  --color-cloud: #ffffff;
+  --color-white: #ffffff;
+  --color-text: #1B4332;
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -31,7 +31,7 @@
   --space-xl: 4rem;
 
   /* Typography */
-  --font-main: 'Inter', system-ui, sans-serif;
+  --font-main: 'Merriweather', Georgia, serif;
   --text-base: 16px;
   --text-h1: 2.5rem;
   --text-h2: 2rem;
@@ -72,8 +72,8 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--color-cyan);
-  color: var(--color-midnight);
+  background-color: var(--color-emerald);
+  color: var(--color-white);
 }
 
 .btn-primary:hover {

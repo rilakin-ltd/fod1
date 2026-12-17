@@ -475,8 +475,9 @@
     </style>
     @include('landingpage.partials.responsive')
     @include('partials.theme-styles')
+    @include('landingpage.partials.jungle-theme')
 </head>
-<body>
+<body class="fod-landing">
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -486,7 +487,7 @@
 
 <header class="page-hero">
     <div class="container">
-        <span class="section-label section-label-light" style="color:var(--color-emerald);background:rgba(0,168,89,0.12);border-color:rgba(0,168,89,0.25);">Who We Are</span>
+        <span class="section-label section-label-light" style="color:var(--color-emerald);background:rgba(45,106,79,0.2);border-color:rgba(255,255,255,0.2);">Who We Are</span>
         <h1>Progressive, Inclusive, and Resilient</h1>
         <div class="page-hero-intro">
             <p>

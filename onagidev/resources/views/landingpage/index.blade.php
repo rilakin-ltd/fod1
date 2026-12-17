@@ -994,8 +994,9 @@
     </style>
     @include('landingpage.partials.responsive')
     @include('partials.theme-styles')
+    @include('landingpage.partials.jungle-theme')
 </head>
-<body>
+<body class="fod-landing">
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 

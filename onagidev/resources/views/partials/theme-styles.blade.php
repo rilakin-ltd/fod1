@@ -124,7 +124,6 @@
     html[data-theme='dark'] .theme-toggle-btn .theme-icon-sun { display: block; }
 
     /* ── Keep intentional dark brand surfaces unchanged ── */
-    html[data-theme='dark'] .footer,
     html[data-theme='dark'] .mp-footer {
         background: var(--mp-white) !important;
         color: var(--mp-muted);
