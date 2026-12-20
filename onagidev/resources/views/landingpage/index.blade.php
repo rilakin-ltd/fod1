@@ -1037,7 +1037,7 @@
     @foreach($heroSlides as $index => $slide)
     <div class="hero-slide{{ $index === 0 ? ' active' : '' }}" data-slide="{{ $index }}">
         <div class="hero-slide-bg" aria-hidden="true">
-            <img src="/{{ ltrim($slide['image'], '/') }}" alt="{{ $slide['heading'] }}, {{ $slide['label'] }}, Forum for Onagi Development" width="1920" height="1080" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" @if($index === 0) fetchpriority="high" @endif>
+            <img src="{{ asset($slide['image']) }}" alt="{{ $slide['heading'] }}, {{ $slide['label'] }}, Forum for Onagi Development" width="1920" height="1080" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" @if($index === 0) fetchpriority="high" @endif>
             <div class="hero-slide-overlay"></div>
             <div class="hero-grid"></div>
         </div>

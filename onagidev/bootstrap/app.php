@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         using: function () {
+            Route::middleware('web')->group(base_path('routes/static-assets.php'));
+
             if (config('domains.routing_enabled')) {
                 Route::middleware('web')
                     ->domain(config('domains.landing'))
