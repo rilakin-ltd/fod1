@@ -123,6 +123,48 @@
     html[data-theme='dark'] .theme-toggle-btn .theme-icon-moon { display: none; }
     html[data-theme='dark'] .theme-toggle-btn .theme-icon-sun { display: block; }
 
+    /* LunaMart: light bluish header bar on dark mode (trust palette) */
+    html[data-theme='dark'] body.mp-body .mp-header {
+        --mp-header-bg: #f8fafd;
+        --mp-header-border: #dce6f0;
+        --mp-text-strong: #102a43;
+        --mp-midnight: #102a43;
+        --mp-slate: #102a43;
+        --mp-muted: #486581;
+        --mp-bg: #eaf0f8;
+        --mp-surface-alt: #eaf0f8;
+        --mp-input-bg: #eaf0f8;
+        --mp-white: #ffffff;
+        --mp-border: #dce6f0;
+        background: var(--mp-header-bg);
+        border-bottom-color: var(--mp-header-border);
+        color: var(--mp-text-strong);
+    }
+    html[data-theme='dark'] body.mp-body .mp-header .mp-header-nav-link {
+        color: var(--mp-text-strong);
+    }
+    html[data-theme='dark'] body.mp-body .mp-header .mp-header-nav-link:hover {
+        background: var(--mp-bg);
+        color: var(--mp-midnight);
+    }
+    html[data-theme='dark'] body.mp-body .mp-header .mp-input {
+        background: var(--mp-input-bg);
+        color: var(--mp-text-strong);
+        border-color: var(--mp-header-border);
+    }
+    html[data-theme='dark'] body.mp-body .mp-header .mp-input:focus {
+        background: var(--mp-white);
+    }
+    html[data-theme='dark'] body.mp-body .mp-header .theme-toggle-btn {
+        background: var(--mp-white);
+        border-color: var(--mp-header-border);
+        color: var(--mp-text-strong);
+    }
+    html[data-theme='dark'] body.mp-body .mp-header .theme-toggle-btn:hover {
+        border-color: var(--mp-emerald-dark);
+        color: var(--mp-emerald-dark);
+    }
+
     /* ── Keep intentional dark brand surfaces unchanged ── */
     html[data-theme='dark'] .mp-footer {
         background: var(--mp-white) !important;

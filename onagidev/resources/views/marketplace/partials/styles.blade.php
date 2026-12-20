@@ -84,8 +84,8 @@
         top: 0; left: 0; right: 0;
         z-index: 100;
         height: var(--mp-header-h);
-        background: var(--mp-white);
-        border-bottom: 1px solid var(--mp-border);
+        background: var(--mp-header-bg, var(--mp-white));
+        border-bottom: 1px solid var(--mp-header-border, var(--mp-border));
     }
     .mp-header-inner {
         display: flex;
