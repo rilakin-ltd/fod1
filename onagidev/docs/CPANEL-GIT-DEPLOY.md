@@ -63,3 +63,27 @@ cPanel requires **no modified tracked files** in the clone.
 - `storage/logs/cpanel-deploy.log` - new timestamp after Deploy  
 - Landing at `https://onagidev.net`, marketplace at `https://lunamart.onagidev.net`  
 - `/_deploy/run` or logs if migrate failed
+
+## After changing domain `.env` (landing vs lunamart)
+
+Laravel **route cache** stores the old `MARKETPLACE_DOMAIN` / `LANDING_DOMAIN` until you rebuild. Symptom: marketplace chrome but **404 on home** on the new host.
+
+On the server (or run **Deploy HEAD commit** after pull):
+
+```bash
+cd ~/repositories/fod1/onagidev
+php artisan config:clear
+php artisan route:clear
+php artisan optimize
+```
+
+Confirm server `.env`:
+
+```env
+LANDING_DOMAIN=onagidev.net
+MARKETPLACE_DOMAIN=lunamart.onagidev.net
+LANDING_URL=https://onagidev.net
+MARKETPLACE_URL=https://lunamart.onagidev.net
+APP_URL=https://lunamart.onagidev.net
+DOMAIN_ROUTING=true
+```

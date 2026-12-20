@@ -13,6 +13,8 @@ deployment:
     - /usr/local/bin/php $DEPLOYPATH/artisan migrate --force --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan storage:link --force --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan marketplace:validate-category-catalogue --warm-cache
+    - /usr/local/bin/php $DEPLOYPATH/artisan config:clear --no-interaction
+    - /usr/local/bin/php $DEPLOYPATH/artisan route:clear --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan optimize --no-interaction
     - /usr/local/bin/php $DEPLOYPATH/artisan event:cache
     - /bin/sed "s|__LARAVEL_ROOT__|$DEPLOYPATH|g" $DEPLOYPATH/deploy/hostpinacle/public_html-index.php > $WEBROOT/index.php
