@@ -20,7 +20,10 @@ deployment:
     - /bin/sed "s|__LARAVEL_ROOT__|$DEPLOYPATH|g" $DEPLOYPATH/deploy/hostpinacle/public_html-index.php > $WEBROOT/index.php
     - /bin/cp -f $DEPLOYPATH/deploy/hostpinacle/public_html.htaccess $WEBROOT/.htaccess
     - /bin/ln -sfn $DEPLOYPATH/storage/app/public $WEBROOT/storage
+    - /bin/mkdir -p $WEBROOT/images $WEBROOT/landingpage/imgs
+    - /bin/cp -rf $DEPLOYPATH/public/images/. $WEBROOT/images/
+    - /bin/cp -rf $DEPLOYPATH/public/landingpage/imgs/. $WEBROOT/landingpage/imgs/
     - /bin/ln -sfn $DEPLOYPATH/public/landingpage $WEBROOT/landingpage
-    - /bin/ln -sfn $DEPLOYPATH/public/images $WEBROOT/images
+    - test -f $DEPLOYPATH/public/images/lunamart-logo.png || (/bin/echo "Missing LunaMart logo in public/images - git pull?" && exit 1)
     - /bin/ln -sfn $DEPLOYPATH/public/favicon.svg $WEBROOT/favicon.svg
     - /bin/date >> $DEPLOYPATH/storage/logs/cpanel-deploy.log

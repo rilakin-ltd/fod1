@@ -62,8 +62,11 @@ cPanel requires **no modified tracked files** in the clone.
 
 - `storage/logs/cpanel-deploy.log` - new timestamp after Deploy  
 - Landing at `https://onagidev.net`, marketplace at `https://lunamart.onagidev.net`  
-- Landing hero images: `https://onagidev.net/landingpage/imgs/brian-kungu-rmvuk5sWP7c-unsplash.jpg` should return **200** (deploy symlinks `public/landingpage` into `public_html`; Laravel also serves these paths from `public/` if the symlink is missing)  
-- `/_deploy/run` or logs if migrate failed
+- Landing hero images: `https://onagidev.net/landingpage/imgs/brian-kungu-rmvuk5sWP7c-unsplash.jpg` should return **200** (deploy copies `public/landingpage/imgs` into `public_html`; Laravel routes serve them if files are missing from the docroot)  
+- LunaMart branding: `https://lunamart.onagidev.net/images/lunamart-logo.png` and `/images/lunamart-favicon-32.png` should return **200** (deploy copies `public/images/`; routes are cacheable via `StaticAssetController`)  
+- `/_deploy/run` or logs if migrate failed  
+
+**Logo/favicon 404 on lunamart:** run **Deploy HEAD commit** so `public/images` is copied and routes are rebuilt (`route:clear` then `optimize`). If deploy fails on `Missing LunaMart logo`, run `git pull` in the repo so `public/images/lunamart-logo.png` exists on the server.
 
 ## After changing domain `.env` (landing vs lunamart)
 

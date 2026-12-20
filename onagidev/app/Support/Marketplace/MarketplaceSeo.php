@@ -102,6 +102,12 @@ final class MarketplaceSeo
         return self::marketplaceOrigin().$path;
     }
 
+    /** Absolute URL for a file under Laravel public/ (logo, favicon, OG image). */
+    public static function publicAsset(string $relativePath): string
+    {
+        return self::absoluteUrl($relativePath);
+    }
+
     public static function organizationId(): string
     {
         return self::marketplaceOrigin().'/#organization';

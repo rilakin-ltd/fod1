@@ -1,8 +1,11 @@
+@php
+    use App\Support\Marketplace\MarketplaceSeo;
+@endphp
 <header class="mp-header">
     <div class="mp-container mp-header-inner">
         <a href="{{ route('marketplace.home') }}" class="mp-brand">
             <img
-                src="{{ asset(config('marketplace.nav.logo', 'images/lunamart-logo.png')) }}"
+                src="{{ MarketplaceSeo::publicAsset(config('marketplace.nav.logo', 'images/lunamart-logo.png')) }}"
                 alt="{{ config('marketplace.short_name', 'LunaMart') }}"
                 class="mp-brand-logo"
                 width="220"
