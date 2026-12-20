@@ -305,10 +305,10 @@
         color: var(--color-link-hover);
     }
 
-    html[data-theme='dark'] #main-content a:not(.btn):not(.btn-white):not(.navbar-brand):not(.navbar-links a):not(.mp-btn) {
+    html[data-theme='dark'] body:not(.fod-landing) #main-content a:not(.btn):not(.btn-white):not(.navbar-brand):not(.navbar-links a):not(.mp-btn) {
         color: var(--color-link);
     }
-    html[data-theme='dark'] #main-content a:not(.btn):not(.btn-white):not(.navbar-brand):not(.navbar-links a):hover {
+    html[data-theme='dark'] body:not(.fod-landing) #main-content a:not(.btn):not(.btn-white):not(.navbar-brand):not(.navbar-links a):hover {
         color: var(--color-link-hover);
     }
 
@@ -325,22 +325,22 @@
         color: var(--color-heading) !important;
     }
 
-    html[data-theme='dark'] #main-content .section:not(.section-dark) :is(h1, h2, h3, h4, h5, h6),
-    html[data-theme='dark'] #main-content :is(.pillar-card, .sector-card, .sector-cluster-card, .about-card, .track-card, .county-card, .welfare-card, .info-card, .issue-card, .core-card, .roadmap-card, .highlight-box) :is(h1, h2, h3, h4, h5, h6),
-    html[data-theme='dark'] #main-content :is(.about-card, .highlight-box, .info-card, .issue-card) strong,
-    html[data-theme='dark'] #main-content .stat-value,
-    html[data-theme='dark'] #main-content .hero-stat-value {
+    html[data-theme='dark'] body:not(.fod-landing) #main-content .section:not(.section-dark) :is(h1, h2, h3, h4, h5, h6),
+    html[data-theme='dark'] body:not(.fod-landing) #main-content :is(.pillar-card, .sector-card, .sector-cluster-card, .about-card, .track-card, .county-card, .welfare-card, .info-card, .issue-card, .core-card, .roadmap-card, .highlight-box) :is(h1, h2, h3, h4, h5, h6),
+    html[data-theme='dark'] body:not(.fod-landing) #main-content :is(.about-card, .highlight-box, .info-card, .issue-card) strong,
+    html[data-theme='dark'] body:not(.fod-landing) #main-content .stat-value,
+    html[data-theme='dark'] body:not(.fod-landing) #main-content .hero-stat-value {
         color: var(--color-heading);
     }
 
-    html[data-theme='dark'] #main-content .section:not(.section-dark) p,
-    html[data-theme='dark'] #main-content .section:not(.section-dark) li,
-    html[data-theme='dark'] #main-content :is(.pillar-card, .sector-card, .about-card, .track-card, .welfare-card, .info-card, .issue-card, .disclaimer) p,
-    html[data-theme='dark'] #main-content :is(.pillar-card, .sector-card, .about-card, .track-card, .welfare-card, .info-card, .issue-card) li {
+    html[data-theme='dark'] body:not(.fod-landing) #main-content .section:not(.section-dark) p,
+    html[data-theme='dark'] body:not(.fod-landing) #main-content .section:not(.section-dark) li,
+    html[data-theme='dark'] body:not(.fod-landing) #main-content :is(.pillar-card, .sector-card, .about-card, .track-card, .welfare-card, .info-card, .issue-card, .disclaimer) p,
+    html[data-theme='dark'] body:not(.fod-landing) #main-content :is(.pillar-card, .sector-card, .about-card, .track-card, .welfare-card, .info-card, .issue-card) li {
         color: var(--color-text-muted);
     }
 
-    html[data-theme='dark'] .section-label {
+    html[data-theme='dark'] body:not(.fod-landing) .section-label {
         color: var(--color-link);
     }
 

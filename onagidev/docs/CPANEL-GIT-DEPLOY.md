@@ -62,6 +62,7 @@ cPanel requires **no modified tracked files** in the clone.
 
 - `storage/logs/cpanel-deploy.log` - new timestamp after Deploy  
 - Landing at `https://onagidev.net`, marketplace at `https://lunamart.onagidev.net`  
+- Landing hero images: `https://onagidev.net/landingpage/imgs/brian-kungu-rmvuk5sWP7c-unsplash.jpg` should return 200 (deploy copies `public/landingpage/` into `public_html`)  
 - `/_deploy/run` or logs if migrate failed
 
 ## After changing domain `.env` (landing vs lunamart)

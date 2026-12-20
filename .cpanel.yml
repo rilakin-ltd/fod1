@@ -20,4 +20,7 @@ deployment:
     - /bin/sed "s|__LARAVEL_ROOT__|$DEPLOYPATH|g" $DEPLOYPATH/deploy/hostpinacle/public_html-index.php > $WEBROOT/index.php
     - /bin/cp -f $DEPLOYPATH/deploy/hostpinacle/public_html.htaccess $WEBROOT/.htaccess
     - /bin/ln -sfn $DEPLOYPATH/storage/app/public $WEBROOT/storage
+    - /bin/mkdir -p $WEBROOT/landingpage/imgs
+    - /bin/cp -f $DEPLOYPATH/public/landingpage/imgs/*.jpg $WEBROOT/landingpage/imgs/
+    - /bin/cp -f $DEPLOYPATH/public/favicon.svg $WEBROOT/favicon.svg
     - /bin/date >> $DEPLOYPATH/storage/logs/cpanel-deploy.log
