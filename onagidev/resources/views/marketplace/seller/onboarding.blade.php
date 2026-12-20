@@ -9,7 +9,7 @@
         <div class="mp-container mp-auth-wrap" style="max-width:720px;">
             <h1 class="mp-page-title">Set up your seller profile</h1>
             <p class="mp-breadcrumb">
-                Create your public shop on FODM. Retailers list products; consultants, graduates, and other professionals can offer services too.
+                Create your public shop on {{ config('marketplace.short_name') }}. Retailers list products; consultants, graduates, and other professionals can offer services too.
             </p>
 
             <form method="post" action="{{ route('marketplace.seller.onboarding.store') }}" class="mp-form-card">

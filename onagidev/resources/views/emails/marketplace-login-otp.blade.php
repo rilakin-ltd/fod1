@@ -1,9 +1,9 @@
 Hello{{ $user->name ? ' '.$user->name : '' }},
 
-Your one-time sign-in code for FODM Marketplace is:
+Your one-time sign-in code for {{ config('marketplace.seo.site_name', 'LunaMart') }} is:
 
 {{ $code }}
 
 This code expires in {{ $ttlMinutes }} minutes. If you did not try to sign in, you can ignore this email.
 
-- FODM Marketplace
+- {{ config('marketplace.seo.site_name', 'LunaMart') }}

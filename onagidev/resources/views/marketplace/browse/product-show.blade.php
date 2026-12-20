@@ -98,7 +98,7 @@
                         'isOwner' => $isOwner,
                         'shareUrl' => route('marketplace.products.show', $listing->slug, absolute: true),
                         'shareTitle' => $listing->title,
-                        'shareText' => $listing->title.' on FODM',
+                        'shareText' => $listing->title.' on '.config('marketplace.short_name'),
                     ])
 
                     @php

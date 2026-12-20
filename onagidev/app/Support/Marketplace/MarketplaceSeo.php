@@ -29,7 +29,7 @@ final class MarketplaceSeo
 
     public static function title(string $primary): string
     {
-        $suffix = (string) config('marketplace.short_name', 'FODM');
+        $suffix = (string) config('marketplace.short_name', 'LunaMart');
 
         return $primary.' | '.$suffix;
     }
@@ -104,7 +104,7 @@ final class MarketplaceSeo
             ? implode(' · ', $headlineParts).' - Kenya marketplace'
             : 'Products & services for sale in Kenya';
 
-        $descriptionBits = ['Find deals from verified Kenyan sellers on FODM Marketplace.'];
+        $descriptionBits = ['Find deals from verified Kenyan sellers on '.config('marketplace.short_name', 'LunaMart').'.'];
         if ($query !== '') {
             $descriptionBits[] = 'Results matching '.$query.'.';
         }
@@ -164,7 +164,7 @@ final class MarketplaceSeo
         return [
             '@type' => 'Organization',
             'name' => (string) config('marketplace.organization.parent', config('marketplace.name')),
-            'alternateName' => (string) config('marketplace.short_name', 'FODM'),
+            'alternateName' => (string) config('marketplace.short_name', 'LunaMart'),
             'url' => route('marketplace.home', absolute: true),
         ];
     }

@@ -34,8 +34,10 @@ class SellerShopCreatedNotification extends Notification
                 : "Shop “{$shopName}” submitted for review")
             ->greeting($greeting);
 
+        $brand = (string) config('marketplace.short_name', 'LunaMart');
+
         if ($this->activeImmediately) {
-            $message->line("Your seller profile “{$shopName}” is active on FODM Marketplace.")
+            $message->line("Your seller profile “{$shopName}” is active on {$brand}.")
                 ->line('You can add listings, manage your storefront, and start connecting with buyers.')
                 ->action('Seller dashboard', route('marketplace.seller.dashboard'));
         } else {
@@ -44,7 +46,7 @@ class SellerShopCreatedNotification extends Notification
                 ->action('View account', route('marketplace.account'));
         }
 
-        return $message->line('Thank you for building with FODM.');
+        return $message->line('Thank you for building with '.$brand.'.');
     }
 
     public function toArray(object $notifiable): array

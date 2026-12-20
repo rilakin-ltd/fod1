@@ -5,7 +5,7 @@
 
     $pageTitle = 'Shops & service providers in Kenya';
     $pageDescription = MarketplaceSeo::clip(
-        'Discover Kenyan shops, retailers, wholesalers, consultants and service providers on FODM. Compare listings, ratings, and counties before you enquire.'
+        'Discover Kenyan shops, retailers, wholesalers, consultants and service providers on '.config('marketplace.short_name').'. Compare listings, ratings, and counties before you enquire.'
     );
     $canonicalUrl = route('marketplace.shops.index', absolute: true);
 

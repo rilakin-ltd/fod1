@@ -5,7 +5,7 @@
 
     $pageTitle = $category['name'].' - products in Kenya';
     $pageDescription = MarketplaceSeo::clip(
-        'Shop '.$category['name'].' listings from Kenyan sellers. Compare prices, counties, and conditions on FODM Marketplace.'
+        'Shop '.$category['name'].' listings from Kenyan sellers. Compare prices, counties, and conditions on '.config('marketplace.short_name').'.'
     );
     $canonicalUrl = route('marketplace.categories.show', $category['slug'], absolute: true);
 

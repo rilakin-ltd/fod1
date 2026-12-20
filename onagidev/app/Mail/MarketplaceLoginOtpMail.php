@@ -26,9 +26,9 @@ class MarketplaceLoginOtpMail extends Mailable
         return new Envelope(
             from: new Address(
                 (string) config('mail.identities.otp.address', 'otp@onagidev.net'),
-                (string) config('mail.identities.otp.name', 'FODM'),
+                (string) config('mail.identities.otp.name', config('marketplace.short_name', 'LunaMart')),
             ),
-            subject: 'Your FODM sign-in code',
+            subject: 'Your '.config('marketplace.short_name', 'LunaMart').' sign-in code',
         );
     }
 

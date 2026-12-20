@@ -109,17 +109,17 @@ return [
         'otp' => [
             'mailer' => 'smtp_otp',
             'address' => env('MAIL_OTP_ADDRESS', 'otp@onagidev.net'),
-            'name' => env('MAIL_OTP_NAME', 'FODM'),
+            'name' => env('MAIL_OTP_NAME', 'LunaMart'),
         ],
         'notification' => [
             'mailer' => 'smtp_notification',
             'address' => env('MAIL_NOTIFICATION_ADDRESS', 'notifications@onagidev.net'),
-            'name' => env('MAIL_NOTIFICATION_NAME', 'FODM'),
+            'name' => env('MAIL_NOTIFICATION_NAME', 'LunaMart'),
         ],
         'inquiry' => [
             'mailer' => 'smtp_inquiry',
             'address' => env('MAIL_INQUIRY_ADDRESS', 'inquiry@onagidev.net'),
-            'name' => env('MAIL_INQUIRY_NAME', 'FODM Enquiries'),
+            'name' => env('MAIL_INQUIRY_NAME', 'LunaMart Enquiries'),
         ],
     ],
 

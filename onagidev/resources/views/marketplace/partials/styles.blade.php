@@ -95,15 +95,27 @@
     }
     .mp-brand {
         display: flex;
-        flex-direction: column;
+        align-items: center;
         flex-shrink: 0;
         color: var(--mp-text-strong, var(--mp-midnight));
         text-decoration: none;
-        line-height: 1.15;
+        line-height: 1;
     }
-    .mp-brand:hover { text-decoration: none; }
-    .mp-brand strong { font-size: 0.95rem; font-weight: 800; }
-    .mp-brand span { font-size: 0.7rem; color: var(--mp-muted); font-weight: 500; }
+    .mp-brand:hover { text-decoration: none; opacity: 0.92; }
+    .mp-brand-logo {
+        display: block;
+        width: auto;
+        height: 2rem;
+        max-width: min(220px, 42vw);
+        object-fit: contain;
+        object-position: left center;
+    }
+    @media (min-width: 768px) {
+        .mp-brand-logo {
+            height: 2.625rem;
+            max-width: 240px;
+        }
+    }
     .mp-header-search {
         flex: 1;
         display: none;

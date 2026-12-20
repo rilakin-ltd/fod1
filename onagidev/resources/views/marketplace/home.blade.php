@@ -4,7 +4,7 @@
     use App\Support\Marketplace\MarketplaceSeo;
 
     $pageDescription = MarketplaceSeo::clip(
-        'Browse products, machinery, farm supplies, and professional services from sellers in every Kenyan county. List free during the FODM launch.'
+        'Browse products, machinery, farm supplies, and professional services from sellers in every Kenyan county. List free during the LunaMart launch.'
     );
     $canonicalUrl = route('marketplace.home', absolute: true);
     $structuredData = [

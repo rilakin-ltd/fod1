@@ -5,7 +5,7 @@
 
     $pageTitle = 'Browse listings by county';
     $pageDescription = MarketplaceSeo::clip(
-        'Find products and services listed in each Kenyan county. Drill down by location on the Forum of Onagi Development Marketplace.'
+        'Find products and services listed in each Kenyan county. Drill down by location on '.config('marketplace.short_name').'.'
     );
     $canonicalUrl = route('marketplace.locations.index', absolute: true);
     $pageRobots = 'noindex, follow';

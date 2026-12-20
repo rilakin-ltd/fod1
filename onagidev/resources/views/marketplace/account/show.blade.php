@@ -80,7 +80,7 @@
             @else
                 <div class="mp-cta" style="margin-top:1.25rem;text-align:left;">
                     <h3>Become a seller</h3>
-                    <p>Set up your profile to sell products or offer professional services on FODM.</p>
+                    <p>Set up your profile to sell products or offer professional services on {{ config('marketplace.short_name') }}.</p>
                     <a href="{{ route('marketplace.seller.onboarding') }}" class="mp-btn mp-btn-primary">Start seller onboarding</a>
                 </div>
             @endif

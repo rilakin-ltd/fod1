@@ -25,7 +25,7 @@
             <div>
                 <h4>Information</h4>
                 <ul>
-                    <li><a href="{{ route('marketplace.pages.show', 'about') }}">About FODM</a></li>
+                    <li><a href="{{ route('marketplace.pages.show', 'about') }}">About {{ config('marketplace.short_name') }}</a></li>
                     <li><a href="{{ $landingUrl }}">FOD website</a></li>
                     <li><a href="{{ route('marketplace.pages.show', 'safety') }}">Safety centre</a></li>
                     <li><a href="{{ route('marketplace.pages.show', 'contact') }}">Contact</a></li>

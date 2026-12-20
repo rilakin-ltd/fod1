@@ -32,3 +32,25 @@ Route::get('/landingpage/imgs/{filename}', function (string $filename) {
         'Cache-Control' => 'public, max-age=31536000, immutable',
     ]);
 })->where('filename', '.+')->name('static.landing-hero-image');
+
+Route::get('/images/{filename}', function (string $filename) {
+    $filename = basename($filename);
+    if (! preg_match('/\.(png|jpe?g|svg|webp)$/i', $filename)) {
+        abort(404);
+    }
+
+    $path = public_path('images/'.$filename);
+    abort_unless(is_file($path), 404);
+
+    $mime = match (strtolower(pathinfo($filename, PATHINFO_EXTENSION))) {
+        'svg' => 'image/svg+xml',
+        'webp' => 'image/webp',
+        'jpg', 'jpeg' => 'image/jpeg',
+        default => 'image/png',
+    };
+
+    return response()->file($path, [
+        'Content-Type' => $mime,
+        'Cache-Control' => 'public, max-age=31536000, immutable',
+    ]);
+})->where('filename', '.+')->name('static.public-image');

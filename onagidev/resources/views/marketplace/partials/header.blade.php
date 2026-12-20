@@ -1,8 +1,14 @@
 <header class="mp-header">
     <div class="mp-container mp-header-inner">
         <a href="{{ route('marketplace.home') }}" class="mp-brand">
-            <strong>{{ config('marketplace.nav.title') }}</strong>
-            <span>{{ config('marketplace.nav.subtitle') }}</span>
+            <img
+                src="{{ asset(config('marketplace.nav.logo', 'images/lunamart-logo.png')) }}"
+                alt="{{ config('marketplace.short_name', 'LunaMart') }}"
+                class="mp-brand-logo"
+                width="220"
+                height="{{ (int) config('marketplace.nav.logo_height', 42) }}"
+                decoding="async"
+            >
         </a>
 
         <div class="mp-header-search">

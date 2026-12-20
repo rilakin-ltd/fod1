@@ -19,4 +19,12 @@ class LandingStaticAssetsTest extends TestCase
         $this->get('/landingpage/imgs/../.env')->assertNotFound();
         $this->get('/landingpage/imgs/missing.jpg')->assertNotFound();
     }
+
+    public function test_marketplace_logo_is_served_from_public_images(): void
+    {
+        $response = $this->get('/images/lunamart-logo.png');
+
+        $response->assertOk();
+        $response->assertHeader('Content-Type', 'image/png');
+    }
 }

@@ -65,7 +65,7 @@ class EmailOtpVerificationController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(route('marketplace.account'))
-            ->with('status', 'Email verified. Welcome to FODM Marketplace.');
+            ->with('status', 'Email verified. Welcome to '.config('marketplace.short_name', 'LunaMart').'.');
     }
 
     public function resend(EmailLoginOtpService $otpService): RedirectResponse

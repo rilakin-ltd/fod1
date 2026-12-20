@@ -10,7 +10,7 @@
         $shop->description
             ?: $shop->display_name.' offers '.(int) ($shop->published_listings_count ?? 0).' listings'
                 .($shop->county?->name ? ' in '.$shop->county->name.' County' : ' across Kenya')
-                .'. '.$shop->seller_type->label().' on FODM Marketplace.'
+                .'. '.$shop->seller_type->label().' on '.config('marketplace.short_name').'.'
     );
     $canonicalUrl = route('marketplace.shops.show', $shop->slug, absolute: true);
     $ogImage = $shop->publicCoverUrl() ?: $shop->publicAvatarUrl() ?: MarketplaceSeo::defaultImage();
@@ -95,7 +95,7 @@
                     @include('marketplace.partials.share-trigger', [
                         'url' => route('marketplace.shops.show', $shop->slug, absolute: true),
                         'title' => $shop->display_name,
-                        'text' => $shop->display_name.' on FODM Marketplace',
+                        'text' => $shop->display_name.' on '.config('marketplace.short_name'),
                         'class' => 'mp-save-btn mp-shop-stats-share-btn',
                         'iconOnly' => false,
                     ])

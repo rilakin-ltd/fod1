@@ -1,7 +1,7 @@
 @php
     use App\Support\Marketplace\MarketplaceSeo;
 
-    $mpName = (string) config('marketplace.short_name', 'FODM');
+    $mpName = (string) config('marketplace.short_name', 'LunaMart');
     $siteName = (string) config('marketplace.seo.site_name', config('marketplace.name'));
     $title = ($pageTitle ?? null)
         ? MarketplaceSeo::title($pageTitle)

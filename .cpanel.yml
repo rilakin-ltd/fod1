@@ -21,5 +21,6 @@ deployment:
     - /bin/cp -f $DEPLOYPATH/deploy/hostpinacle/public_html.htaccess $WEBROOT/.htaccess
     - /bin/ln -sfn $DEPLOYPATH/storage/app/public $WEBROOT/storage
     - /bin/ln -sfn $DEPLOYPATH/public/landingpage $WEBROOT/landingpage
+    - /bin/ln -sfn $DEPLOYPATH/public/images $WEBROOT/images
     - /bin/ln -sfn $DEPLOYPATH/public/favicon.svg $WEBROOT/favicon.svg
     - /bin/date >> $DEPLOYPATH/storage/logs/cpanel-deploy.log

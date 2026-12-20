@@ -1,6 +1,6 @@
 Hello,
 
-You have a new enquiry on FODM Marketplace.
+You have a new enquiry on {{ config('marketplace.seo.site_name', 'LunaMart') }}.
 
 From: {{ $buyer->name }} ({{ $buyer->email }})
 @if ($listing)
@@ -24,4 +24,4 @@ Open this chat:
 Inbox:
 {{ $inboxUrl }}
 
-- FODM Marketplace
+- {{ config('marketplace.seo.site_name', 'LunaMart') }}
