@@ -45,7 +45,7 @@
             </div>
             <div class="strategy-card">
                 <h4>Revival of Collapsed Enterprises</h4>
-                <p>A broad strategic commitment to reviving stalled and collapsed economic enterprises, ginneries, breweries, textile industries, and other productive assets across the region.</p>
+                <p>A broad strategic commitment to reviving stalled and collapsed economic enterprises - ginneries, breweries, textile industries, and other productive assets across the region.</p>
             </div>
             <div class="strategy-card">
                 <h4>Expert &amp; Professional Clusters</h4>

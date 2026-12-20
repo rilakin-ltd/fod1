@@ -31,7 +31,7 @@
             ])
         @else
             <div class="mp-review-modal-guest">
-                <p class="mp-review-modal-guest-text">Sign in to share 1–5 stars and an optional comment about your experience as a customer.</p>
+                <p class="mp-review-modal-guest-text">Sign in to share 1-5 stars and an optional comment about your experience as a customer.</p>
                 <a href="{{ route('marketplace.login') }}" class="mp-btn mp-btn-primary mp-btn-block">Sign in to review</a>
             </div>
         @endif

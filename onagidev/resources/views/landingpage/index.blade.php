@@ -12,7 +12,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
     <style>
-        /* ── Design Tokens ── */
+        /* Design Tokens */
         :root {
             --color-midnight: #081C15;
             --color-midnight-soft: #0B3D2E;
@@ -41,7 +41,7 @@
             --shadow-glow-emerald: none;
         }
 
-        /* ── Base ── */
+        /* Base */
         html { scroll-behavior: smooth; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -59,7 +59,7 @@
             letter-spacing: -0.02em;
         }
 
-        /* ── Navbar ── */
+        /* Navbar */
         .navbar {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -130,7 +130,7 @@
             color: var(--color-midnight) !important;
         }
 
-        /* ── Hero ── */
+        /* Hero */
         .hero {
             background: var(--color-midnight);
             min-height: 100vh;
@@ -297,7 +297,7 @@
             letter-spacing: 0.02em;
         }
 
-        /* ── Buttons ── */
+        /* Buttons */
         .btn-primary {
             padding: 0.9375rem 2rem;
             border-radius: 100px;
@@ -358,7 +358,7 @@
             transform: none;
         }
 
-        /* ── Section Labels ── */
+        /* Section Labels */
         .section-label {
             display: inline-flex;
             align-items: center;
@@ -386,7 +386,7 @@
             border-radius: 2px;
         }
 
-        /* ── Sections ── */
+        /* Sections */
         .section { padding: 6.5rem 0; }
         .section-alt {
             background: var(--color-cloud);
@@ -416,7 +416,7 @@
             font-size: 1.05rem;
         }
 
-        /* ── About Cards ── */
+        /* About Cards */
         .about-card {
             padding: 2.25rem;
             background: var(--color-white);
@@ -456,7 +456,7 @@
             margin-bottom: 2.25rem;
         }
 
-        /* ── Icons ── */
+        /* Icons */
         .plain-icon {
             color: var(--color-text-muted);
             stroke: currentColor;
@@ -481,7 +481,7 @@
             color: var(--color-text-muted);
         }
 
-        /* ── Pillar cards ── */
+        /* Pillar cards */
         .pillars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -505,7 +505,7 @@
         .pillar-card h4 { font-weight: 700; color: var(--color-midnight); margin-bottom: 0.5rem; font-size: 1.05rem; }
         .pillar-card p  { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.65; }
 
-        /* ── Partnership cards ── */
+        /* Partnership cards */
         .partner-card {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--color-border-light);
@@ -533,7 +533,7 @@
         .transparency-note p { color: rgba(255, 255, 255, 0.55); font-size: 0.925rem; line-height: 1.7; }
         .transparency-note strong { color: var(--color-white); }
 
-        /* ── Track cards ── */
+        /* Track cards */
         .track-card {
             background: var(--color-white);
             border-radius: var(--radius-lg);
@@ -585,7 +585,7 @@
         .disclaimer i { color: var(--color-text-muted); flex-shrink: 0; margin-top: 2px; }
         .disclaimer p { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.65; margin: 0; }
 
-        /* ── Sector cards ── */
+        /* Sector cards */
         .sectors-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -607,7 +607,7 @@
         .sector-card h3 { font-weight: 700; color: var(--color-midnight); margin-bottom: 0.625rem; font-size: 1.05rem; }
         .sector-card p  { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; }
 
-        /* ── Vision & genesis ── */
+        /* Vision & genesis */
         .vision-banner {
             text-align: center;
             padding: 2.5rem 2rem;
@@ -647,7 +647,7 @@
         }
         .info-card strong { color: var(--color-midnight); }
 
-        /* ── Strategy ── */
+        /* Strategy */
         .issues-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -704,7 +704,7 @@
             line-height: 1.7;
         }
 
-        /* ── Sector clusters ── */
+        /* Sector clusters */
         .sectors-clusters-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -764,7 +764,7 @@
         }
         .highlight-box strong { color: var(--color-midnight); }
 
-        /* ── Counties ── */
+        /* Counties */
         .county-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -819,7 +819,7 @@
         }
         .county-list-compact li { font-size: 0.85rem; }
 
-        /* ── Welfare cards ── */
+        /* Welfare cards */
         .welfare-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -840,7 +840,7 @@
         .welfare-card h4 { font-weight: 700; color: var(--color-midnight); margin-bottom: 0.5rem; font-size: 1.05rem; }
         .welfare-card p  { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; }
 
-        /* ── CTA ── */
+        /* CTA */
         .cta-section {
             background: var(--color-emerald);
             padding: 6rem 0;
@@ -886,7 +886,7 @@
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
         }
 
-        /* ── Footer ── */
+        /* Footer */
         .footer {
             background: var(--color-midnight);
             padding: 3.5rem 0 2.5rem;
@@ -931,7 +931,7 @@
             color: rgba(255, 255, 255, 0.3) !important;
         }
 
-        /* ── Animations ── */
+        /* Animations */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -980,7 +980,7 @@
             top: 1rem;
         }
 
-        /* ── Layout ── */
+        /* Layout */
         .container {
             max-width: 1280px;
             margin: 0 auto;
@@ -1098,7 +1098,7 @@
         <div class="section-header section-header-dark reveal">
             <span class="section-label section-label-cyan">The Institutional Engine</span>
             <h2>FOD &amp; Rilakin International</h2>
-            <p style="color:rgba(255,255,255,0.55);">Two complementary entities working in tandem, one governing, one growing.</p>
+            <p style="color:rgba(255,255,255,0.55);">Two complementary entities working in tandem - one governing, one growing.</p>
         </div>
 
         <div class="grid-2-col reveal reveal-stagger">
@@ -1159,7 +1159,7 @@
                         Subscription (Kitty)
                     </div>
                 </h3>
-                <p>Contribute to the <strong>Members' Kitty</strong> without equity risk. Governed by the Law of Contract Act, a safe, accessible entry point for all members.</p>
+                <p>Contribute to the <strong>Members' Kitty</strong> without equity risk. Governed by the Law of Contract Act - a safe, accessible entry point for all members.</p>
                 <ul class="track-list">
                     <li><i data-lucide="check-circle" style="width:16px;height:16px;"></i> No equity risk</li>
                     <li><i data-lucide="check-circle" style="width:16px;height:16px;"></i> Access to welfare benefits</li>

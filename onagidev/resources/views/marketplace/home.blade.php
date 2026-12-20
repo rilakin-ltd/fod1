@@ -42,7 +42,7 @@
                             <i data-lucide="star" class="mp-hero-trust-star"></i>
                         @endfor
                     </span>
-                    <span>Trusted marketplace · buyer–seller contact on your terms</span>
+                    <span>Trusted marketplace · buyer-seller contact on your terms</span>
                 </p>
             </div>
             @if ($heroListing && $heroCover)

@@ -149,10 +149,10 @@
         color: var(--mp-muted);
     }
 
-    html[data-theme='dark'] .hero,
-    html[data-theme='dark'] .page-hero,
-    html[data-theme='dark'] .section-dark,
-    html[data-theme='dark'] .cta-section {
+    html[data-theme='dark'] body:not(.fod-landing) .hero,
+    html[data-theme='dark'] body:not(.fod-landing) .page-hero,
+    html[data-theme='dark'] body:not(.fod-landing) .section-dark,
+    html[data-theme='dark'] body:not(.fod-landing) .cta-section {
         background: #2d2a24;
         color: #ffffff;
     }
@@ -658,8 +658,8 @@
     html[data-theme='dark'] {
         --color-midnight-text: var(--color-heading);
     }
-    html[data-theme='dark'] .section:not(.section-dark) :is(.about-card, .pillar-card, .sector-card, .track-card, .welfare-card, .info-card, .issue-card, .highlight-box, .core-card, .roadmap-card, .county-card) :is(h3, h4, strong),
-    html[data-theme='dark'] .section:not(.section-dark) .stat-label {
+    html[data-theme='dark'] body:not(.fod-landing) .section:not(.section-dark) :is(.about-card, .pillar-card, .sector-card, .track-card, .welfare-card, .info-card, .issue-card, .highlight-box, .core-card, .roadmap-card, .county-card) :is(h3, h4, strong),
+    html[data-theme='dark'] body:not(.fod-landing) .section:not(.section-dark) .stat-label {
         color: var(--color-heading);
     }
     html[data-theme='dark'] .navbar:not(.scrolled) .navbar-brand,

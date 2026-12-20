@@ -14,7 +14,7 @@
                     <h3>Our Origin</h3>
                 </div>
                 <p>
-                    FOD was founded at the historic <strong>2017 Galamoro meeting at Enigma Resort, Kisumu</strong>, a gathering that laid the foundation for a non-political forum focused on critical discussion, economic empowerment, and social transformation of the Onagi community.
+                    FOD was founded at the historic <strong>2017 Galamoro meeting at Enigma Resort, Kisumu</strong> - a gathering that laid the foundation for a non-political forum focused on critical discussion, economic empowerment, and social transformation of the Onagi community.
                 </p>
             </div>
             <div class="about-card about-card-royal">

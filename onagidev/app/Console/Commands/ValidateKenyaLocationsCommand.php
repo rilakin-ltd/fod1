@@ -68,7 +68,7 @@ class ValidateKenyaLocationsCommand extends Command
         sort($countyCodes);
         $expectedCounties = array_map(fn (int $n) => str_pad((string) $n, 3, '0', STR_PAD_LEFT), range(1, 47));
         if ($countyCodes !== $expectedCounties) {
-            $this->error('County codes are not 001–047 in order.');
+            $this->error('County codes are not 001-047 in order.');
 
             return self::FAILURE;
         }
@@ -88,7 +88,7 @@ class ValidateKenyaLocationsCommand extends Command
         sort($constituencyCodes);
         $expectedConstituencies = array_map(fn (int $n) => str_pad((string) $n, 3, '0', STR_PAD_LEFT), range(1, 290));
         if ($constituencyCodes !== $expectedConstituencies) {
-            $this->error('Constituency codes are not 001–290 exactly once.');
+            $this->error('Constituency codes are not 001-290 exactly once.');
 
             return self::FAILURE;
         }

@@ -10,7 +10,7 @@
         <h2 class="mp-seller-review-form-title">{{ $existing ? 'Update your review' : 'Rate this seller' }}</h2>
         <p class="mp-field-hint">Share 1-5 stars based on your experience as a customer.</p>
     @else
-        <p class="mp-field-hint mp-seller-review-form-hint">Share 1–5 stars based on your experience as a customer.</p>
+        <p class="mp-field-hint mp-seller-review-form-hint">Share 1-5 stars based on your experience as a customer.</p>
     @endunless
 
     <fieldset class="mp-star-picker">

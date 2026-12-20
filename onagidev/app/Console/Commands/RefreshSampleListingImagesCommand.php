@@ -10,7 +10,7 @@ class RefreshSampleListingImagesCommand extends Command
 {
     protected $signature = 'marketplace:refresh-sample-images
         {--slug=* : Slug SQL LIKE pattern (* = all catalogue listings)}
-        {--images=1 : Images per listing (1–3)}
+        {--images=1 : Images per listing (1-3)}
         {--limit=0 : Max listings (0 = all)}';
 
     protected $description = 'Attach category-relevant photos to listings (Openverse search by category/title)';
