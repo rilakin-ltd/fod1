@@ -6,10 +6,17 @@
     $pageDescription = MarketplaceSeo::clip(
         'Browse products, machinery, farm supplies, and professional services from sellers in every Kenyan county. List free during the LunaMart launch.'
     );
-    $canonicalUrl = route('marketplace.home', absolute: true);
+    $canonicalUrl = MarketplaceSeo::marketplaceRoute('marketplace.home');
+    $ogImage = MarketplaceSeo::defaultImage();
+    $ogImageAlt = (string) config('marketplace.seo.og_image_alt');
     $structuredData = [
         MarketplaceSeo::websiteSchema(),
         MarketplaceSeo::organizationGraph(),
+        MarketplaceSeo::webPageSchema(
+            (string) config('marketplace.seo.default_title'),
+            (string) config('marketplace.seo.default_description'),
+            $canonicalUrl,
+        ),
     ];
 @endphp
 

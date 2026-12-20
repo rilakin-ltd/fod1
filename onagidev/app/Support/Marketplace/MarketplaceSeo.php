@@ -46,7 +46,49 @@ final class MarketplaceSeo
             return self::absoluteUrl($configured);
         }
 
-        return asset((string) config('marketplace.favicon', 'images/lunamart-favicon-32.png'));
+        return self::absoluteUrl((string) config('marketplace.favicon', 'images/lunamart-favicon-32.png'));
+    }
+
+    public static function logoImageUrl(): string
+    {
+        $configured = config('marketplace.seo.logo_image');
+        if (is_string($configured) && $configured !== '') {
+            return self::absoluteUrl($configured);
+        }
+
+        return self::defaultImage();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function logoImageObject(): array
+    {
+        return [
+            '@type' => 'ImageObject',
+            'url' => self::logoImageUrl(),
+            'width' => (int) config('marketplace.seo.logo_width', 512),
+            'height' => (int) config('marketplace.seo.logo_height', 512),
+        ];
+    }
+
+    /**
+     * Public origin for marketplace assets and JSON-LD (subdomain in production).
+     */
+    public static function marketplaceOrigin(): string
+    {
+        if (filter_var(config('domains.routing_enabled'), FILTER_VALIDATE_BOOLEAN)) {
+            $configured = rtrim((string) config('domains.marketplace_url', ''), '/');
+            if ($configured !== '') {
+                return $configured;
+            }
+        }
+
+        $prefix = trim((string) config('domains.marketplace_path_prefix', 'marketplace'), '/');
+
+        return $prefix !== ''
+            ? rtrim(url($prefix), '/')
+            : rtrim(url('/'), '/');
     }
 
     public static function absoluteUrl(string $url): string
@@ -55,7 +97,31 @@ final class MarketplaceSeo
             return $url;
         }
 
-        return url($url);
+        $path = '/'.ltrim($url, '/');
+
+        return self::marketplaceOrigin().$path;
+    }
+
+    public static function organizationId(): string
+    {
+        return self::marketplaceOrigin().'/#organization';
+    }
+
+    public static function websiteId(): string
+    {
+        return self::marketplaceOrigin().'/#website';
+    }
+
+    public static function marketplaceRoute(string $name, array $parameters = []): string
+    {
+        if (filter_var(config('domains.routing_enabled'), FILTER_VALIDATE_BOOLEAN)) {
+            $root = self::marketplaceOrigin();
+            $path = parse_url(route($name, $parameters, absolute: false), PHP_URL_PATH) ?? '/';
+
+            return rtrim($root, '/').($path === '/' ? '' : $path);
+        }
+
+        return route($name, $parameters, absolute: true);
     }
 
     /**
@@ -143,16 +209,18 @@ final class MarketplaceSeo
         return [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
+            '@id' => self::websiteId(),
             'name' => (string) config('marketplace.seo.site_name', config('marketplace.name')),
-            'url' => route('marketplace.home', absolute: true),
+            'url' => self::marketplaceOrigin(),
             'description' => self::defaultDescription(),
-            'inLanguage' => (string) config('marketplace.seo.locale', 'en-KE'),
-            'publisher' => self::organizationSchema(),
+            'inLanguage' => str_replace('_', '-', (string) config('marketplace.seo.locale', 'en_KE')),
+            'image' => self::defaultImage(),
+            'publisher' => ['@id' => self::organizationId()],
             'potentialAction' => [
                 '@type' => 'SearchAction',
                 'target' => [
                     '@type' => 'EntryPoint',
-                    'urlTemplate' => route('marketplace.products.index', absolute: true).'?q={search_term_string}',
+                    'urlTemplate' => self::marketplaceRoute('marketplace.products.index').'?q={search_term_string}',
                 ],
                 'query-input' => 'required name=search_term_string',
             ],
@@ -161,17 +229,75 @@ final class MarketplaceSeo
 
     public static function organizationSchema(): array
     {
+        $siteName = (string) config('marketplace.seo.site_name', config('marketplace.name'));
+
         return [
             '@type' => 'Organization',
-            'name' => (string) config('marketplace.organization.parent', config('marketplace.name')),
+            '@id' => self::organizationId(),
+            'name' => $siteName,
             'alternateName' => (string) config('marketplace.short_name', 'LunaMart'),
-            'url' => route('marketplace.home', absolute: true),
+            'url' => self::marketplaceOrigin(),
+            'description' => self::defaultDescription(),
+            'logo' => self::logoImageObject(),
+            'image' => self::defaultImage(),
+            'parentOrganization' => [
+                '@type' => 'Organization',
+                'name' => (string) config('marketplace.organization.parent', 'Forum for Onagi Development'),
+                'alternateName' => (string) config('marketplace.organization.parent_short', 'FOD'),
+            ],
         ];
     }
 
     public static function organizationGraph(): array
     {
         return array_merge(['@context' => 'https://schema.org'], self::organizationSchema());
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function webPageSchema(string $name, string $description, string $url): array
+    {
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebPage',
+            '@id' => $url.'#webpage',
+            'url' => $url,
+            'name' => $name,
+            'description' => self::clip($description, 500),
+            'isPartOf' => ['@id' => self::websiteId()],
+            'about' => ['@id' => self::organizationId()],
+            'primaryImageOfPage' => [
+                '@type' => 'ImageObject',
+                'url' => self::defaultImage(),
+                'width' => (int) config('marketplace.seo.og_image_width', 1200),
+                'height' => (int) config('marketplace.seo.og_image_height', 630),
+            ],
+            'inLanguage' => str_replace('_', '-', (string) config('marketplace.seo.locale', 'en_KE')),
+        ];
+    }
+
+    /**
+     * @return array<int, array{name: string, url: string}>
+     */
+    public static function sitemapEntries(): array
+    {
+        $entries = [
+            ['name' => 'Home', 'url' => self::marketplaceRoute('marketplace.home')],
+            ['name' => 'Products', 'url' => self::marketplaceRoute('marketplace.products.index')],
+            ['name' => 'Categories', 'url' => self::marketplaceRoute('marketplace.categories.index')],
+            ['name' => 'Shops', 'url' => self::marketplaceRoute('marketplace.shops.index')],
+            ['name' => 'Locations', 'url' => self::marketplaceRoute('marketplace.locations.index')],
+        ];
+
+        foreach (array_keys((array) config('marketplace.static_pages', [])) as $slug) {
+            $entries[] = [
+                'name' => (string) $slug,
+                'url' => self::marketplaceRoute('marketplace.pages.show', ['slug' => $slug]),
+            ];
+        }
+
+        return $entries;
     }
 
     /**

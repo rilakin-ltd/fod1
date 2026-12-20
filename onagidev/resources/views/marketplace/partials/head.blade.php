@@ -13,7 +13,12 @@
     $canonical = $canonicalUrl ?? url()->current();
     $robots = $pageRobots ?? (string) config('marketplace.seo.robots', 'index, follow');
     $ogType = $ogType ?? 'website';
-    $ogImage = MarketplaceSeo::absoluteUrl($ogImage ?? MarketplaceSeo::defaultImage());
+    $ogImage = isset($ogImage)
+        ? MarketplaceSeo::absoluteUrl($ogImage)
+        : MarketplaceSeo::defaultImage();
+    $ogImageAlt = $ogImageAlt ?? (string) config('marketplace.seo.og_image_alt', config('marketplace.tagline'));
+    $ogImageWidth = (int) ($ogImageWidth ?? config('marketplace.seo.og_image_width', 1200));
+    $ogImageHeight = (int) ($ogImageHeight ?? config('marketplace.seo.og_image_height', 630));
     $ogLocale = str_replace('_', '-', (string) config('marketplace.seo.locale', 'en_KE'));
     $twitterSite = (string) config('marketplace.seo.twitter_site', '');
 @endphp
@@ -34,11 +39,16 @@
 <meta property="og:type" content="{{ $ogType }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:secure_url" content="{{ $ogImage }}">
+<meta property="og:image:width" content="{{ $ogImageWidth }}">
+<meta property="og:image:height" content="{{ $ogImageHeight }}">
+<meta property="og:image:alt" content="{{ $ogImageAlt }}">
 <meta property="og:locale" content="{{ $ogLocale }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
+<meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
 @if ($twitterSite !== '')
     <meta name="twitter:site" content="{{ $twitterSite }}">
 @endif

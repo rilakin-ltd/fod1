@@ -27,6 +27,7 @@ use App\Http\Controllers\Marketplace\Seller\TeamController;
 use App\Http\Controllers\Marketplace\Seller\WorkspaceController;
 use App\Http\Controllers\Deploy\RunController;
 use App\Http\Controllers\Marketplace\SellerOnboardingController;
+use App\Support\Marketplace\MarketplaceSeo;
 use Illuminate\Support\Facades\Route;
 
 // Production apex hosts marketplace at /, not /marketplace (local XAMPP uses the prefix instead).
@@ -40,6 +41,33 @@ if (config('domains.routing_enabled')) {
 
 Route::name('marketplace.')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
+
+    Route::get('/robots.txt', function () {
+        $sitemap = route('marketplace.sitemap', absolute: true);
+        $content = implode("\n", [
+            'User-agent: *',
+            'Allow: /',
+            '',
+            'Sitemap: '.$sitemap,
+        ]);
+
+        return response($content, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    })->name('robots');
+
+    Route::get('/sitemap.xml', function () {
+        $urls = MarketplaceSeo::sitemapEntries();
+        $lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ];
+        foreach ($urls as $entry) {
+            $loc = htmlspecialchars($entry['url'], ENT_XML1 | ENT_COMPAT, 'UTF-8');
+            $lines[] = '  <url><loc>'.$loc.'</loc></url>';
+        }
+        $lines[] = '</urlset>';
+
+        return response(implode("\n", $lines), 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    })->name('sitemap');
 
     Route::get('/products', [ListingBrowseController::class, 'index'])->name('products.index');
     Route::get('/products/results', [ListingBrowseController::class, 'results'])
