@@ -30,9 +30,9 @@
 <meta name="description" content="{{ $description }}">
 <meta name="robots" content="{{ $robots }}">
 <link rel="canonical" href="{{ $canonical }}">
-<link rel="icon" href="{{ MarketplaceSeo::publicAsset(config('marketplace.favicon')) }}" type="image/png" sizes="32x32">
-<link rel="icon" href="{{ MarketplaceSeo::publicAsset(config('marketplace.favicon_16')) }}" type="image/png" sizes="16x16">
-<link rel="apple-touch-icon" href="{{ MarketplaceSeo::publicAsset(config('marketplace.favicon_apple')) }}">
+<link rel="icon" href="{{ MarketplaceSeo::publicAsset(config('marketplace.favicon'), 'images/lunamart-favicon-32.png') }}" type="image/png" sizes="32x32">
+<link rel="icon" href="{{ MarketplaceSeo::publicAsset(config('marketplace.favicon_16'), 'images/lunamart-favicon-16.png') }}" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="{{ MarketplaceSeo::publicAsset(config('marketplace.favicon_apple'), 'images/apple-touch-icon.png') }}">
 <meta property="og:site_name" content="{{ $siteName }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">

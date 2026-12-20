@@ -103,8 +103,13 @@ final class MarketplaceSeo
     }
 
     /** Absolute URL for a file under Laravel public/ (logo, favicon, OG image). */
-    public static function publicAsset(string $relativePath): string
+    public static function publicAsset(?string $relativePath, string $default = 'images/lunamart-favicon-32.png'): string
     {
+        $relativePath = trim((string) ($relativePath ?? $default));
+        if ($relativePath === '') {
+            $relativePath = $default;
+        }
+
         return self::absoluteUrl($relativePath);
     }
 

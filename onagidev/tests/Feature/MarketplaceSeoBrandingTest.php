@@ -8,6 +8,16 @@ use Tests\TestCase;
 
 class MarketplaceSeoBrandingTest extends TestCase
 {
+    public function test_public_asset_accepts_null_config_and_uses_fallback(): void
+    {
+        Config::set('domains.routing_enabled', true);
+        Config::set('domains.marketplace_url', 'https://lunamart.onagidev.net');
+
+        $url = MarketplaceSeo::publicAsset(null, 'images/lunamart-favicon-32.png');
+
+        $this->assertSame('https://lunamart.onagidev.net/images/lunamart-favicon-32.png', $url);
+    }
+
     public function test_absolute_image_urls_use_configured_marketplace_origin(): void
     {
         Config::set('domains.routing_enabled', true);
