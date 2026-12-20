@@ -27,4 +27,12 @@ class LandingStaticAssetsTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'image/png');
     }
+
+    public function test_marketplace_favicon_png_is_served(): void
+    {
+        $response = $this->get('/images/lunamart-favicon-32.png');
+
+        $response->assertOk();
+        $response->assertHeader('Content-Type', 'image/png');
+    }
 }

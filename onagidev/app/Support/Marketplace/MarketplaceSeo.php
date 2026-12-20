@@ -46,7 +46,7 @@ final class MarketplaceSeo
             return self::absoluteUrl($configured);
         }
 
-        return asset('favicon.svg');
+        return asset((string) config('marketplace.favicon', 'images/lunamart-favicon-32.png'));
     }
 
     public static function absoluteUrl(string $url): string

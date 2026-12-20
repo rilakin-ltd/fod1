@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -8,7 +9,38 @@ use Illuminate\Support\Facades\Route;
 | them (and favicon) so the landing hero works after deploy without extra docroot files.
 */
 
-Route::get('/favicon.svg', function () {
+Route::get('/favicon.ico', function (Request $request) {
+    $path = public_path('favicon.svg');
+
+    if (config('domains.routing_enabled')
+        && $request->getHost() === config('domains.marketplace')) {
+        $path = public_path((string) config('marketplace.favicon', 'images/lunamart-favicon-32.png'));
+
+        return response()->file($path, [
+            'Content-Type' => 'image/png',
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    }
+
+    abort_unless(is_file($path), 404);
+
+    return response()->file($path, [
+        'Content-Type' => 'image/svg+xml',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->name('static.favicon-ico');
+
+Route::get('/favicon.svg', function (Request $request) {
+    if (config('domains.routing_enabled')
+        && $request->getHost() === config('domains.marketplace')) {
+        $path = public_path((string) config('marketplace.favicon', 'images/lunamart-favicon-32.png'));
+
+        return response()->file($path, [
+            'Content-Type' => 'image/png',
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    }
+
     $path = public_path('favicon.svg');
     abort_unless(is_file($path), 404);
 
